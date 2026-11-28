@@ -3,33 +3,6 @@
   "note": "Every raster asset on the page and where it came from. Edit index.html figure captions and this file together.",
   "assets": [
     {
-      "id": "deck-s045",
-      "file": "images/deck-s045.png",
-      "kind": "deck",
-      "feature": "Defender agent posture",
-      "view": "Agent page: risk level, blast radius, attack surface graph, recommendations",
-      "used_in": "#s7-3",
-      "keywords": [
-        "defender",
-        "posture",
-        "blast radius",
-        "attack surface",
-        "recommendations"
-      ],
-      "source": {
-        "deck": "FSI NL Agent 365 event 02.09.pptx",
-        "deck_location": "OneDrive/Dev/Agent 365 Front-End Slides/",
-        "slide": 45,
-        "slide_title": "Assess agent exposure and prioritize remediation based on risk factors, blast radius, crit",
-        "media_in_pptx": "ppt/media/image192.png",
-        "extracted_copy": "deck-screenshots/s045-*.png"
-      },
-      "crop": null,
-      "downscaled_to_max_width": 1600,
-      "tenant_note": "demo tenant data, approved by marketing",
-      "replace_when": "a newer deck or blog shows this view with changed UI or a GA label"
-    },
-    {
       "id": "deck-s046",
       "file": "images/deck-s046.png",
       "kind": "deck",
@@ -901,23 +874,6 @@
       "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
     },
     {
-      "id": "learn-xdr-setup",
-      "file": "images/learn-xdr-setup.png",
-      "kind": "learn",
-      "feature": "Enable security for AI agents",
-      "view": "Enable security for AI agents",
-      "used_in": "#s7-3",
-      "keywords": [],
-      "source": {
-        "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai",
-        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/get-started-defender-security-for-ai/security-for-ai-setup-checklist.png",
-        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
-      },
-      "crop": null,
-      "downscaled_to_max_width": 1600,
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
-    },
-    {
       "id": "learn-xdr-detection-types",
       "file": "images/learn-xdr-detection-types.png",
       "kind": "learn",
@@ -1060,6 +1016,55 @@
       "replaces": "deck-s061",
       "replaced_on": "2026-09-21",
       "replace_when": "the Learn page replaces the image or the layout changes"
+    },
+    {
+      "id": "learn-xdr-agent-details",
+      "file": "images/learn-xdr-agent-details.png",
+      "kind": "learn",
+      "feature": "Defender agent inventory and posture",
+      "view": "AI Agents (preview), Agents tab: inventory by platform, publish status, risk level and risk indicators; details pane for a Copilot Studio agent with risk level, Active Threat indicator, alert and recommendation counts",
+      "used_in": "#s7-3",
+      "keywords": [
+        "defender",
+        "inventory",
+        "posture",
+        "risk level",
+        "risk indicators",
+        "details pane"
+      ],
+      "source": {
+        "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory",
+        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-inventory/ai-agent-details-pane.png",
+        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
+      },
+      "crop": null,
+      "downscaled_to_max_width": 1600,
+      "replaces": "deck-s045",
+      "replaced_on": "2026-11-28",
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+    },
+    {
+      "id": "learn-xdr-prompt-evidence",
+      "file": "images/learn-xdr-prompt-evidence.png",
+      "kind": "learn",
+      "feature": "Real-time protection: prompt evidence collection",
+      "view": "Settings, Security for AI, Prompt evidence collection: the Enabled toggle and the note that sensitive data and secrets are redacted",
+      "used_in": "#s7-3",
+      "keywords": [
+        "defender",
+        "real-time protection",
+        "prompt evidence",
+        "redaction",
+        "settings"
+      ],
+      "source": {
+        "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection",
+        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-real-time-protection/prompt-evidence-collection.png",
+        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
+      },
+      "crop": "x0 y0 1000x240 of 1277x491: remove empty space to the right of and below the setting",
+      "downscaled_to_max_width": null,
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
     }
   ]
 }

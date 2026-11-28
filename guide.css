@@ -253,6 +253,36 @@ section.top > *:nth-child(4){animation-delay:.24s}
 .lmap .plane li b{color:var(--accent-2)}
 .lmap .enforce li{border-block-start:3px solid var(--ink)}
 @media (max-width:860px){.lmap .run ul,.lmap .enforce ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* dated strip (7.3): four steps in date order on one line, then the two outcomes. HTML, not SVG, so the text wraps on a phone, where the line turns to run down the left edge. */
+.dline{max-width:min(100%,960px)}
+.dline .frame{padding:0;overflow:hidden}
+.dline ol{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dline ol li{position:relative;margin:0;padding:1.9rem .9rem 1rem;border-inline-end:1px solid var(--rule);display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;line-height:1.45;color:var(--ink-2)}
+.dline ol li:last-child{border-inline-end:0}
+.dline ol li::before{content:"";position:absolute;inset-block-start:.95rem;inset-inline:0;border-block-start:2px solid var(--ink)}
+.dline ol li::after{content:"";position:absolute;inset-block-start:calc(.95rem - 5px);inset-inline-start:.9rem;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.dline i{font:600 .64rem var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dline b{color:var(--ink);font-size:.92rem;line-height:1.3}
+.dline .act{background:var(--accent-soft)}
+.dline .act i{color:var(--accent)}
+.dline .act::after{background:var(--accent);border-color:var(--accent)}
+.dline .cut::after{background:var(--ink)}
+.dline .cut b{font-family:var(--serif);font-size:1.05rem}
+.dline .after{display:grid;grid-template-columns:10rem minmax(0,1fr);border-block-start:1px solid var(--rule)}
+.dline .k{margin:0;max-width:none;padding:.85rem .9rem;font:700 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-inline-end:1px solid var(--rule)}
+.dline .after ul{list-style:none;margin:0;padding:.7rem;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.dline .after li{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.82rem;line-height:1.45;color:var(--ink-2)}
+.dline .after li.audit{border-style:dashed;border-color:var(--ink-3)}
+@media (max-width:760px){
+  .dline ol{grid-template-columns:1fr}
+  .dline ol li{border-inline-end:0;border-block-end:1px solid var(--rule);padding:.8rem .9rem .8rem 2.4rem}
+  .dline ol li:last-child{border-block-end:0}
+  .dline ol li::before{inset-block:0;inset-inline:1.1rem auto;border-block-start:0;border-inline-start:2px solid var(--ink)}
+  .dline ol li::after{inset-block-start:1rem;inset-inline-start:calc(1.1rem - 5px)}
+  .dline .after{grid-template-columns:1fr}
+  .dline .k{border-inline-end:0;border-block-end:1px solid var(--rule);padding:.6rem .9rem}
+  .dline .after ul{grid-template-columns:1fr}
+}
 @media (max-width:620px){.lmap .band{grid-template-columns:1fr}.lmap .k{border-inline-end:0;border-block-end:1px solid var(--rule);padding:.6rem .8rem}.lmap .plane ul,.lmap .run ul,.lmap .enforce ul{grid-template-columns:1fr}}
 /* CA explorer */
 .ca .pat{display:flex;gap:.5rem;flex-wrap:wrap;margin-block-end:.6rem}

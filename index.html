@@ -892,16 +892,30 @@
   <h3>7.3 Threats <span class="badge" data-badge="defender-core"></span></h3>
   <h4>Enabling Defender for agents</h4>
   <p>Onboarding to Agent 365 <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai" target="_blank" rel="noopener">enables Security for AI</a> automatically. Confirm at Settings, Security for AI, Get started, where one step remains. Connect the Microsoft 365 connector with Entra ID management events and Microsoft 365 activities selected; without it, alerts and incidents for Copilot Studio agents do not reach the portal. Copilot Studio real-time protection had its own onboarding on the same page, in which a Power Platform administrator received a generated URL and returned an App ID. That onboarding retires on 23 December 2026, and automatic tenant-level onboarding is rolling out in public preview from 22 November 2026. Security Administrator is required.</p>
-  <figure class="shot ">
-    <div class="frame"><div class="imgwrap"><img src="images/learn-xdr-setup.png" width="1600" height="986" alt="Security for AI setup checklist in the Defender portal" loading="lazy"></div></div>
-    <figcaption><b class="fn"></b> The setup checklist: Agent 365 done automatically and the Microsoft 365 connector to connect. The Copilot Studio step shown is the onboarding that retires on 23 December 2026.<span class="src">Source: <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai" target="_blank" rel="noopener">Microsoft Learn, Enable security for AI agents</a>, CC BY 4.0. Asset <code>learn-xdr-setup</code>.</span></figcaption>
+  <figure class="dline" id="fig-rtp-deadline" data-tier="defender-rtp-mcs">
+    <div class="frame">
+      <ol aria-label="Copilot Studio real-time protection: the change of onboarding, in date order">
+        <li><i>Until now</i><b>Old onboarding</b><span>A Power Platform administrator completes it by hand. Blocking is switched on there.</span></li>
+        <li><i>22 November 2026</i><b>Automatic onboarding starts</b><span>Tenant-level, rolling out in public preview for supported Copilot Studio agents.</span></li>
+        <li class="act"><i>Before 23 December</i><b>Your move</b><span>Switch the old onboarding off, then re-create and enable your blocking rules.</span></li>
+        <li class="cut"><i>23 December 2026</i><b>Old onboarding retires</b><span>Blocking settings do not migrate.</span></li>
+      </ol>
+      <div class="after">
+        <p class="k">After 23 December</p>
+        <ul>
+          <li><b>An enabled blocking rule covers the agent</b><span>Matching tool calls are blocked.</span></li>
+          <li class="audit"><b>No enabled blocking rule</b><span>Audit mode: alerts are raised and nothing is blocked.</span></li>
+        </ul>
+      </div>
+    </div>
+    <figcaption><b class="fn"></b> Copilot Studio real-time protection changes its onboarding, and blocking does not carry over by itself. <span class="src">Source: <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection" target="_blank" rel="noopener">Microsoft Learn, Real-time protection</a>, dates as published there.</span></figcaption>
   </figure>
 
   <h4>Inventory and posture</h4>
   <p><a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory" target="_blank" rel="noopener">Assets, AI agents</a> lists agents from Copilot Studio, Foundry, Microsoft 365, supported non-Microsoft platforms and endpoints, each with risk level, indicators, recommendation count and active alerts. <span data-tier="defender-posture"><a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment" target="_blank" rel="noopener">Posture risk</a> is <span class="st" data-st="defender-posture"></span>. Indicators include weak instructions, high usage, indirect prompt injection exposure, privileged business-system access and active threat; local agents add critical device, critical user, vulnerable device and privileged development access. Risk level and recommendations are computed separately, so a high-risk agent may have none and a low-risk agent may have one.</span> <code>AgentsInfo</code> stores snapshots; use <code>arg_max(Timestamp, *) by AgentId</code> for current state.</p>
   <figure class="shot " data-tier="defender-posture">
-    <div class="frame"><div class="imgwrap"><img src="images/deck-s045.png" width="1600" height="900" alt="Defender agent page for a Finance Data Analysis Agent: high risk, blast radius, attack surface graph, twelve recommendations" loading="lazy"><span class="co" style="left:24%;top:17%">1</span><span class="co" style="left:47%;top:60%">2</span><span class="co" style="left:81%;top:52%">3</span></div></div>
-    <figcaption><b class="fn"></b> One agent in Defender: risk level and factors, active alerts, the attack surface graph to its tools and MCP servers, and prioritised recommendations. <span class="colist"><b>1</b> Risk factors <b>2</b> Attack surface graph <b>3</b> Recommendations</span> <span class="src">Source: workshop deck, slide 45, demo tenant. Asset <code>deck-s045</code>.</span></figcaption>
+    <div class="frame"><div class="imgwrap"><img src="images/learn-xdr-agent-details.png" width="1600" height="754" alt="Defender AI agents inventory with the details pane open for a Copilot Studio agent: high risk, an Active Threat indicator and twenty alerts" loading="lazy"><span class="co" style="left:94%;top:17%">1</span><span class="co" style="left:95%;top:24%">2</span><span class="co" style="left:95%;top:74%">3</span></div></div>
+    <figcaption><b class="fn"></b> The inventory with one agent's details pane open: its risk level and indicator, the routes onward, and its alert and recommendation counts. <span class="colist"><b>1</b> Risk level and indicator <b>2</b> Agent page, hunting, map <b>3</b> Alerts and recommendations</span> <span class="src">Source: <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory" target="_blank" rel="noopener">Microsoft Learn, Discover AI agents and assess security posture</a>, CC BY 4.0. Asset <code>learn-xdr-agent-details</code>.</span></figcaption>
   </figure>
 
   <h4>Real-time protection</h4>
@@ -926,6 +940,10 @@
     <figcaption><b class="fn"></b> The four detection types a blocking rule can carry. <span class="src">Source: <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection" target="_blank" rel="noopener">Microsoft Learn, Real-time protection</a>, CC BY 4.0. Asset <code>learn-xdr-detection-types</code>.</span></figcaption>
   </figure>
   </div>
+  <figure class="shot ">
+    <div class="frame"><div class="imgwrap"><img src="images/learn-xdr-prompt-evidence.png" width="1000" height="240" alt="Prompt evidence collection setting in the Defender portal, enabled, with a note that sensitive data and secrets are redacted" loading="lazy"></div></div>
+    <figcaption><b class="fn"></b> Prompt evidence collection for cloud agents. The snippets it adds to alerts are redacted; the device setting in <a href="#s7-4">7.4</a> sends content unredacted. <span class="src">Source: <a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection" target="_blank" rel="noopener">Microsoft Learn, Real-time protection</a>, CC BY 4.0. Asset <code>learn-xdr-prompt-evidence</code>.</span></figcaption>
+  </figure>
 
   <h4>Detection, investigation and hunting</h4>
   <p><span data-tier="defender-nrt"><a href="https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection" target="_blank" rel="noopener">Near-real-time detection</a> is <span class="st" data-st="defender-nrt"></span>. Defender analyses observability data for jailbreak, indirect prompt injection, malicious content propagation, secret leakage, evasion, LLM reconnaissance and suspicious user or IP access, and correlates alerts into incidents with blast radius. Foundry detection covers published agents only.</span> Six hunting tables cover agents: <code>AlertInfo</code> and <code>AlertEvidence</code>, <code>CloudAppEvents</code> for observability data, <code>AgentsInfo</code> for inventory, and <code>BehaviorInfo</code> and <code>BehaviorEntities</code> for protection events.</p>

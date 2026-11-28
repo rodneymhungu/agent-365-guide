@@ -4,7 +4,7 @@ Every screenshot on the page, where it came from, and where it is used. Generate
 
 | Id | Used in | Feature and view | Source | Crop |
 | --- | --- | --- | --- | --- |
-| `deck-s045` | #s7-3 | Defender agent posture: Agent page: risk level, blast radius, attack surface graph, recommendations | Deck `FSI NL Agent 365 event 02.09.pptx`, slide 45 (`ppt/media/image192.png`) | none, downscaled to 1600px |
+| `learn-xdr-agent-details` | #s7-3 | Defender agent inventory and posture: AI Agents (preview) inventory with the details pane for a Copilot Studio agent | [Learn](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory) image `ai-agent-details-pane.png`, CC BY 4.0. Replaced `deck-s045` on 28 November 2026 | none, downscaled to 1600px |
 | `deck-s046` | #s7-3 | Defender incidents: Incidents and alerts tab for an agent | Deck `FSI NL Agent 365 event 02.09.pptx`, slide 46 (`ppt/media/image193.png`) | none, downscaled to 1600px |
 | `deck-s047` | #s7-3 | Defender incident graph: Attack story with incident graph across agent, user and URL | Deck `FSI NL Agent 365 event 02.09.pptx`, slide 47 (`ppt/media/image194.png`) | none, downscaled to 1600px |
 | `deck-s048` | #s7-3 | Defender advanced hunting: AgentsInfo query for MCP tools with maker credentials | Deck `FSI NL Agent 365 event 02.09.pptx`, slide 48 (`ppt/media/image195.png`) | none, downscaled to 1600px |
@@ -45,7 +45,7 @@ Every screenshot on the page, where it came from, and where it is used. Generate
 | `learn-a365-registry-sync` | #s5-4 | Connected platforms: Connected platforms | [Learn](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms) image `platform-registry-sync.png`, CC BY 4.0 | none, downscaled to 1600px |
 | `learn-a365-sdk-integration` | #s5-4 | Agent 365 SDK overview: Agent 365 SDK overview | [Learn](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk) image `integration-model.png`, CC BY 4.0 | none, downscaled to 1600px |
 | `learn-mde-block-toast` | #s7-4 | Set up AI agent runtime protection: Set up AI agent runtime protection | [Learn](https://learn.microsoft.com/en-us/defender-endpoint/configure-ai-agent-runtime-protection) image `ai-runtime-agent-block-and-toast.png`, CC BY 4.0 | none, downscaled to 1600px |
-| `learn-xdr-setup` | #s7-3 | Enable security for AI agents: Enable security for AI agents | [Learn](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai) image `security-for-ai-setup-checklist.png`, CC BY 4.0 | none, downscaled to 1600px |
+| `learn-xdr-prompt-evidence` | #s7-3 | Real-time protection: prompt evidence collection setting | [Learn](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection) image `prompt-evidence-collection.png`, CC BY 4.0 | x0 y0 1000×240 of 1277×491: remove empty space beside and below the setting |
 | `learn-xdr-detection-types` | #s7-3 | Real-time protection: detection types: Real-time protection: detection types | [Learn](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection) image `create-rule-detection-types.png`, CC BY 4.0 | none, downscaled to 1600px |
 | `learn-gsa-prompt-shield` | #s7-5 | Prompt injection protection architecture: Prompt injection protection architecture | [Learn](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-ai-prompt-injection-protection) image `prompt-shield-architecture.png`, CC BY 4.0 | none, downscaled to 1600px |
 | `learn-gsa-mcp-tools` | #s7-5 | MCP firewall: discovered tools: MCP firewall: discovered tools | [Learn](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-mcp-firewall) image `mcp-discovered-tools.png`, CC BY 4.0 | none, downscaled to 1600px |
@@ -67,3 +67,5 @@ chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1200,630 --v
 ```
 
 Prefer the Learn original where it shows the same view as a deck slide: it is CC BY 4.0, full resolution, and carries no baked-in callouts. Keep a deck slide when Learn has no matching view or the Learn version contradicts the prose (checked 21 September 2026: 27 slides kept, 3 replaced).
+
+Checked again on 28 November 2026. `deck-s045` went: it was a design mock, with misspelt interface labels, and Learn's inventory screenshot shows the shipped view. `learn-xdr-setup` went without a replacement screenshot: Learn removed the setup checklist image when the Copilot Studio onboarding step left the page, and the figure in its place is drawn in the page, so it has no entry here.
