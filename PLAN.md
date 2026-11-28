@@ -35,12 +35,12 @@ no pull request is waiting.
   post went out that day. Rodney to say; if it did, mark
   `distribution/2026-11-10-linkedin-post.md` `**Status: posted` with its
   link, so the next digest draft starts from that date.
-- **Next post.** A feed post led by the 23 December deadline, with the status
-  board as its image. The cover `distribution/2026-11-09-linkedin-cover-board.png`
-  was rendered on 10 November and the board has changed since, so render it
-  again first. The draft in the 23 November digest leads with a Learn page
+- **Next post, drafted.** `distribution/2026-11-28-linkedin-post.md`: a feed
+  post led by the 23 December deadline, with the dated strip from 7.3 as its
+  image, `distribution/2026-11-28-linkedin-cover.png`. Post it, then tell
+  Claude the link. The draft in the 23 November digest leads with a Learn page
   rename and a documentation discrepancy, which `distribution/README.md`
-  keeps out of posts; do not post it as it is.
+  keeps out of posts; do not post that one.
 - **Open, small.** The 7.3 screenshot is still the old checklist, and its
   caption says so. The digest has no web search key (issue #10). Not checked
   again on 28 November: the pages the 23 November drift report listed as
@@ -271,6 +271,8 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 28 November 2026 | 4 | Feed post drafted in `distribution/2026-11-28-linkedin-post.md`, 1,225 characters, three changes: the 23 December retirement of the old Copilot Studio onboarding for Defender real-time protection, with blocking settings that do not migrate; the unredacted prompt evidence device setting in Defender for Endpoint runtime protection; the service description's core and premium split. Image: the 7.3 dated strip under a title, `distribution/2026-11-28-linkedin-cover.png`, 1920 by 1080. It assumes the 10 November post went out, so repeats nothing from it. Not yet posted. Writing review: three notes, none applied. | this pull request |
+| 28 November 2026 | Images | Every image checked: the nineteen Learn-sourced ones against their Learn pages by file name, shape and date, and twenty of the forty-two looked at against the guide's text. Fixed in 7.3: the setup checklist screenshot, which showed the retiring Copilot Studio step and which Learn has removed, gives way to a dated strip built in the page (`#fig-rtp-deadline`); the workshop agent page, a design mock with misspelt labels, gives way to Learn's inventory screenshot with the details pane open; Learn's prompt evidence collection screenshot is new. Still to fix: the Registry sync name in the two 5.1 screenshots, the old SDK diagram in 5.4, the replaced tools registry image in 6.5, and the Shadow AI page in 5.5, which needs a capture from Rodney's tenant. The strip's first label, "Until now", and the strip itself need rewording after 23 December. | #91 |
 | 28 November 2026 | 2 | A note under the 2.1 licensing table for the Audit and eDiscovery row, which the service description prints as core Yes, premium No: the core column is what a Microsoft cloud subscription already includes, so the capability is there with or without the add-on. Both pages. Plan brought up to date for 18 and 28 November, with the visitor rows for the weeks of 9 and 16 November. | this pull request |
 | 28 November 2026 | 3 | Two status moves, by hand, each on its live Learn page: multi-tenant agent management from early preview to preview (its Learn page is titled preview and says public preview), Agent 365 Business Analytics from early preview to Frontier preview (every Business Analytics row in the service description is labelled Frontier public preview). Cost Management stays at early preview. Neither is a move to GA. | #89 |
 | 28 November 2026 | 3 | Reviewed the 23 November drift pull request, each of its eleven edits against the live Learn page, and merged it with one review commit. Kept: Copilot Studio onboarding for Defender real-time protection retires on 23 December 2026, blocking settings do not migrate, automatic tenant-level onboarding in public preview from 22 November (7.3); one Intune and Defender profile for agent-native event inspection, network inspection and prompt evidence collection, with prompt evidence sent unredacted and default-on planned, and two preview known issues (7.4); sixty-six Windows tools in the support matrix and the Global Secure Access discovery rewrite (5.5); the multi-tenant Learn page (5.1); the service description's core and premium columns (2.1); the on-behalf-of rule scoped to hosted confidential-client agents (6.8). Corrected: one setup step remains in 7.3, not two; the 7.3 sentence that said the Copilot Studio step had left the Get started page; a single-instance agent ID uses a credential configured on the blueprint (6.8); a sentence about the documentation cut from 7.4; shadow AI sync and the OpenClaw block need E5 or E7 in the premium column too. In `guide.js`, the plan selector's base message no longer says rules work without the add-on, the E5-only row is counted apart, and the six rows of the prerequisites table are no longer counted or greyed as capabilities. Review date 28 November. Not checked again: the pages the drift report listed as needing no edit. | #83, #88 |
