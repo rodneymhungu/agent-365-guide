@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "23 November 2026",
+  reviewed: "28 November 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,12 +41,12 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
-    { date: "23 November 2026", section: "s7-3", text: "Copilot Studio onboarding for Defender real-time protection is retiring on 23 December 2026, blocking settings do not migrate and must be re-created, and automatic tenant-level onboarding begins public preview on 22 November. Alerts for Copilot Studio agents still need the Microsoft 365 connector. Get started page and real-time protection page cited." },
-    { date: "23 November 2026", section: "s7-4", text: "The Intune and Defender portal runtime protection profile now carries network inspection and prompt evidence collection, so the PowerShell script is gone from the guide. A new device setting sends prompts and tool calls unredacted; preview known issues on Audit-mode alert titles and Claude Code noted. Runtime protection configuration page cited." },
-    { date: "23 November 2026", section: "s5-5", text: "The support matrix grew to sixty-six Windows tools (Droid CLI, Factory App, Kimi Work, Replit Agent); Global Secure Access agent discovery now builds its inventory from acquired traffic and marks agents managed when Agent 365 governs them. AI agent support matrix and Global Secure Access agent discovery pages cited." },
-    { date: "23 November 2026", section: "s5-1", text: "Multi-tenant agent management now has a Learn page, a public preview, with no extra licence to view and manage and an Agent 365 licence to view risk and activity. Manage agents across multiple tenants page cited." },
-    { date: "23 November 2026", section: "s2-1", text: "The service description now splits capabilities into core and premium columns: rules-based lifecycle automation moves to premium, tenant-wide tool controls and Microsoft agent insights to core, and Business Analytics and Cost Management are listed. Microsoft Agent 365 service description cited." },
-    { date: "23 November 2026", section: "s6-8", text: "Learn scoped the on-behalf-of flow and the no-interactive-flow rule to confidential-client agents, and a managed identity now authenticates through a federated identity credential. Agent on-behalf-of flow page cited." },
+    { date: "28 November 2026", section: "s7-3", text: "Copilot Studio onboarding for Defender real-time protection is retiring on 23 December 2026, blocking settings do not migrate and must be re-created, and automatic tenant-level onboarding begins public preview on 22 November. Alerts for Copilot Studio agents still need the Microsoft 365 connector. Get started page and real-time protection page cited." },
+    { date: "28 November 2026", section: "s7-4", text: "The Intune and Defender portal runtime protection profile now carries network inspection and prompt evidence collection, so network inspection no longer needs a PowerShell script. A new device setting sends prompts and tool calls unredacted; preview known issues on Audit-mode alert titles and Claude Code noted. Runtime protection configuration page cited." },
+    { date: "28 November 2026", section: "s5-5", text: "The support matrix grew to sixty-six Windows tools (Droid CLI, Factory App, Kimi Work, Replit Agent); Global Secure Access agent discovery now builds its inventory from acquired traffic and marks agents managed when Agent 365 governs them. AI agent support matrix and Global Secure Access agent discovery pages cited." },
+    { date: "28 November 2026", section: "s5-1", text: "Multi-tenant agent management now has a Learn page, a public preview, with no extra licence to view and manage and an Agent 365 licence to view risk and activity. Manage agents across multiple tenants page cited." },
+    { date: "28 November 2026", section: "s2-1", text: "The service description now splits capabilities into core and premium columns: rules-based lifecycle automation moves to premium, tenant-wide tool controls and Microsoft agent insights to core, and Business Analytics and Cost Management are listed. Microsoft Agent 365 service description cited." },
+    { date: "28 November 2026", section: "s6-8", text: "Learn scoped the on-behalf-of flow and the no-interactive-flow rule to confidential-client agents, and a managed identity now authenticates through a federated identity credential. Agent on-behalf-of flow page cited." },
     { date: "18 November 2026", section: "s7-4", text: "The Beta Channel step is gone from runtime protection's prerequisites: the setup page asks only for current platform and engine updates, and the July 2026 Defender what's new says vendor-supported event interfaces work with standard update channels. Setup page and what's new cited." },
     { date: "18 November 2026", section: "s6-5", text: "Learn renamed the tools registry page: manage-tools-for-agent now redirects to agent-tools-overview under the Agent 365 documentation, and the guide's links follow. Tools page overview cited." },
     { date: "18 November 2026", section: "s7-4", text: "Microsoft's Ignite post calls runtime protection generally available on Windows; the Learn overview page, refreshed the same 17 November, still carries the preview title and the Defender what's new has no GA entry, so the capability keeps its preview label. Ignite post and both Learn pages cited." },
