@@ -28,13 +28,11 @@ no pull request is waiting.
   guide as early previews; two have since moved, above. Runtime protection
   stays at preview: the Ignite post says GA on Windows, the Learn pages and
   the Defender what's new do not.
-- **No post is logged since about 26 October, but one may have gone out.**
-  The 10 November feed post is still marked draft. The 16 November digest
-  shows 29 visitors in the week of 9 November, 22 from LinkedIn, 14 of them
-  on 10 November, every one on chapter 10. Claude's reading, unconfirmed: a
-  post went out that day. Rodney to say; if it did, mark
-  `distribution/2026-11-10-linkedin-post.md` `**Status: posted` with its
-  link, so the next digest draft starts from that date.
+- **The 10 November feed post went out** (Rodney, 28 November), with the
+  status board as its image. It is marked posted; its link and LinkedIn's
+  analytics are not recorded. The 16 November digest shows 29 visitors in the
+  week of 9 November, 22 from LinkedIn, 14 of them on 10 November, every one
+  on chapter 10. The next digest draft starts from 10 November.
 - **Next post, drafted.** `distribution/2026-11-28-linkedin-post.md`: a feed
   post led by the 23 December deadline, with the dated strip from 7.3 as its
   image, `distribution/2026-11-28-linkedin-cover.png`. Post it, then tell
@@ -225,7 +223,7 @@ week's focus.
 | 19 October 2026 | 34 | direct 15, LinkedIn 9, Teams 2 | From the 26 October digest. No post. Most opened: 10 (15), 4.1 and 2.1 (7 each). |
 | 26 October 2026 | 66 | LinkedIn 49 (web 45, app 4), direct 8, Teams 3, Substack 1 | From the 2 November digest. The best week so far: 36 visitors on 26 October alone, 62 of the 66 on chapter 10. Source: the 25 October feed post with the chapter 4 map, posted about 26 October and logged on 10 November. |
 | 2 November 2026 | 15 | direct 10, LinkedIn 3 | From the 9 November digest. No post. Chapter 10 took 11 of the 15. |
-| 9 November 2026 | 29 | LinkedIn 22 (web 21, app 1), direct 5, Teams 2 | From the 16 November digest. 14 visitors on 10 November; all 29 opened chapter 10, with 2.1 next at 5. No post is logged for this week and the 10 November draft is still marked unposted; see "Where Rodney left off, 28 November". |
+| 9 November 2026 | 29 | LinkedIn 22 (web 21, app 1), direct 5, Teams 2 | From the 16 November digest. 14 visitors on 10 November; all 29 opened chapter 10, with 2.1 next at 5. Source: the 10 November feed post with the status board image, confirmed by Rodney on 28 November. |
 | 16 November 2026 | 6 | LinkedIn 6, direct 1, github.com 1 | From the 23 November digest. No post. Chapter 10 most opened. The Ignite update went live on 18 November. |
 
 ## The weekly rotation
@@ -271,7 +269,8 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
-| 28 November 2026 | 4 | Feed post drafted in `distribution/2026-11-28-linkedin-post.md`, 1,225 characters, three changes: the 23 December retirement of the old Copilot Studio onboarding for Defender real-time protection, with blocking settings that do not migrate; the unredacted prompt evidence device setting in Defender for Endpoint runtime protection; the service description's core and premium split. Image: the 7.3 dated strip under a title, `distribution/2026-11-28-linkedin-cover.png`, 1920 by 1080. It assumes the 10 November post went out, so repeats nothing from it. Not yet posted. Writing review: three notes, none applied. | this pull request |
+| 28 November 2026 | 4 | The 10 November feed post logged as posted, about 10 November, with the status board image, on Rodney's word on 28 November. Link and LinkedIn analytics not recorded. GoatCounter, from the 16 November digest: 29 visitors in the week of 9 November against 15 the week before, 22 from LinkedIn, 14 on 10 November, all 29 on chapter 10. Against the 26 October post's week: 66 visitors, 49 from LinkedIn. The article drafted for 9 November is marked not sent. | `distribution/2026-11-10-linkedin-post.md` |
+| 28 November 2026 | 4 | Feed post drafted in `distribution/2026-11-28-linkedin-post.md`, 1,225 characters, three changes: the 23 December retirement of the old Copilot Studio onboarding for Defender real-time protection, with blocking settings that do not migrate; the unredacted prompt evidence device setting in Defender for Endpoint runtime protection; the service description's core and premium split. Image: the 7.3 dated strip under a title, `distribution/2026-11-28-linkedin-cover.png`, 1920 by 1080. It repeats nothing from the 10 November post. Not yet posted. Writing review: three notes, none applied. | this pull request |
 | 28 November 2026 | Images | Every image checked: the nineteen Learn-sourced ones against their Learn pages by file name, shape and date, and twenty of the forty-two looked at against the guide's text. Fixed in 7.3: the setup checklist screenshot, which showed the retiring Copilot Studio step and which Learn has removed, gives way to a dated strip built in the page (`#fig-rtp-deadline`); the workshop agent page, a design mock with misspelt labels, gives way to Learn's inventory screenshot with the details pane open; Learn's prompt evidence collection screenshot is new. Still to fix: the Registry sync name in the two 5.1 screenshots, the old SDK diagram in 5.4, the replaced tools registry image in 6.5, and the Shadow AI page in 5.5, which needs a capture from Rodney's tenant. The strip's first label, "Until now", and the strip itself need rewording after 23 December. | #91 |
 | 28 November 2026 | 2 | A note under the 2.1 licensing table for the Audit and eDiscovery row, which the service description prints as core Yes, premium No: the core column is what a Microsoft cloud subscription already includes, so the capability is there with or without the add-on. Both pages. Plan brought up to date for 18 and 28 November, with the visitor rows for the weeks of 9 and 16 November. | this pull request |
 | 28 November 2026 | 3 | Two status moves, by hand, each on its live Learn page: multi-tenant agent management from early preview to preview (its Learn page is titled preview and says public preview), Agent 365 Business Analytics from early preview to Frontier preview (every Business Analytics row in the service description is labelled Frontier public preview). Cost Management stays at early preview. Neither is a move to GA. | #89 |

@@ -24,12 +24,10 @@ Posted:
 
 Built 28 November 2026 from the `changes` entries dated 18 and 28 November.
 
-It assumes the 10 November post went out, which is not confirmed: that file is
-still marked draft, but the 16 November digest shows 22 LinkedIn visitors in
-the week of 9 November, all on chapter 10. So this post repeats nothing from
-it. If the 10 November post never went out, its four changes (discovery GA,
-inventory is not proof of use, the Intune template, the outbound IP addresses)
-are still unposted: post that one first, or mark it superseded.
+The 10 November post went out (Rodney, 28 November), so this one repeats
+nothing from it: discovery GA, inventory is not proof of use, the Intune
+template and the outbound IP addresses are spent, and so is the status board
+as an image.
 
 Left for the next post or the changelog: multi-tenant agent management in
 public preview and its licence terms, the two runtime protection known issues

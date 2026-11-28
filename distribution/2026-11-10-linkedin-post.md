@@ -1,10 +1,11 @@
 # LinkedIn feed post, 10 November 2026
 
-**Status: draft, not posted.** The same shape as the 26 October feed post,
+**Status: posted, about 10 November 2026.** Rodney confirmed on 28 November
+that it went out; the link and LinkedIn's analytics are not recorded yet. The same shape as the 26 October feed post,
 which outperformed the 6 October article on every measure (see
 `2026-10-25-linkedin-post.md`). It carries the four strongest changes from
 the article drafted in `2026-11-09-linkedin.md`; post one or the other, not
-both.
+both. The post went out, so the article did not.
 
 ## Pick this up in three steps
 
@@ -19,7 +20,9 @@ both.
 3. When it is live, tell Claude "posted, <url>", which fills the Posted line
    below and the focus 4 row in `PLAN.md`.
 
-Posted:
+Posted: about 10 November 2026, as a feed post with the status board image. Link not recorded.
+The 16 November digest counted 22 LinkedIn visitors in the week of 9 November,
+14 visitors on 10 November alone, all 29 of the week on chapter 10.
 
 Built 10 November 2026 from the `changes` entries dated 6 to 10 November.
 Left for the article or the changelog: the provider-billed observability
