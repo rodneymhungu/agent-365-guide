@@ -281,10 +281,11 @@
   /* --- Plan selector --- */
   part('plan selector', () => {
   const planBtns=[...document.querySelectorAll('.plan button')], planMsg=document.getElementById('planmsg');
-  const licRows=[...document.querySelectorAll('#s2-1 .tbl tbody tr')];
-  function setPlan(p){ planBtns.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.plan===p))); let un=0;
-    licRows.forEach(tr=>{ const base = tr.children[2].textContent.trim()==='Yes'; const ok = p==='base' ? base : true; tr.classList.toggle('unlock', ok); tr.classList.toggle('locked', !ok); if(ok) un++; });
-    planMsg.textContent = p==='base' ? `${un} of ${licRows.length} capabilities. The registry, basic actions, rules and registry sync work without the add-on; everything else needs Agent 365.` : p==='addon' ? `All ${licRows.length} capabilities. E5 already includes Entra ID P2, so Conditional Access and ID Governance for agents need nothing more. Network controls for local agents on devices need Entra Internet Access.` : `All ${licRows.length} capabilities. E7 bundles Agent 365 with the Entra Suite, so the identity and network dependencies are included.`; }
+  const licRows=[...document.querySelectorAll('#s2-1 .plan + .tbl tbody tr')]; /* the licence table only; the prerequisites table further down is also a .tbl */
+  function setPlan(p){ planBtns.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.plan===p))); let un=0, e5=0;
+    /* A core cell reads Yes, No or "E5 only". On the base plan an E5-only row is neither unlocked nor locked: it depends on which base plan the reader holds, so it is counted apart. */
+    licRows.forEach(tr=>{ const core = tr.children[2].textContent.trim(); const base = core==='Yes'; const onE5 = p==='base' && /^E5/.test(core); const ok = p==='base' ? base : true; tr.classList.toggle('unlock', ok); tr.classList.toggle('locked', !ok && !onE5); if(ok) un++; if(onE5) e5++; });
+    planMsg.textContent = p==='base' ? `${un} of ${licRows.length} capabilities${e5 ? `, and ${e5} more with E5` : ''}. The registry, basic actions, Connected platforms sync, tool controls, audit and usage insights for Microsoft agents work without the add-on; rules, policy templates and the rest need Agent 365.` : p==='addon' ? `All ${licRows.length} capabilities. E5 already includes Entra ID P2, so Conditional Access and ID Governance for agents need nothing more. Network controls for local agents on devices need Entra Internet Access.` : `All ${licRows.length} capabilities. E7 bundles Agent 365 with the Entra Suite, so the identity and network dependencies are included.`; }
   planBtns.forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.plan))); if(planBtns.length) setPlan('base');
   });
 
