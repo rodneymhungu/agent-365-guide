@@ -7,6 +7,45 @@ the section "How an agent picks this up" at the bottom.
 
 Started 21 September 2026. Reviewed every Monday alongside the weekly digest.
 
+## Where Rodney left off, 28 November 2026
+
+Read this first when you come back. The guide is current to 28 November and
+no pull request is waiting.
+
+- **Drift, 23 November.** All eleven edits checked on the live Learn pages on
+  28 November and kept, with six corrections; see the log. The one with a
+  deadline: Copilot Studio onboarding for Defender real-time protection
+  retires on 23 December 2026 and blocking rules do not migrate (7.3).
+- **Two statuses moved by hand.** Multi-tenant agent management to preview
+  and Agent 365 Business Analytics to Frontier preview, each on what its
+  Learn page says. Cost Management stays at early preview: Learn lists it
+  with no preview label and the Ignite post calls it a preview.
+- **The licensing table follows the service description's core and premium
+  columns** (2.1). The plan selector reads the licence table only and counts
+  the E5-only row apart. A note under the table explains the Audit and
+  eDiscovery row, which Learn prints as core Yes, premium No.
+- **Ignite, 18 November.** Nine capabilities announced at Ignite are in the
+  guide as early previews; two have since moved, above. Runtime protection
+  stays at preview: the Ignite post says GA on Windows, the Learn pages and
+  the Defender what's new do not.
+- **No post is logged since about 26 October, but one may have gone out.**
+  The 10 November feed post is still marked draft. The 16 November digest
+  shows 29 visitors in the week of 9 November, 22 from LinkedIn, 14 of them
+  on 10 November, every one on chapter 10. Claude's reading, unconfirmed: a
+  post went out that day. Rodney to say; if it did, mark
+  `distribution/2026-11-10-linkedin-post.md` `**Status: posted` with its
+  link, so the next digest draft starts from that date.
+- **Next post.** A feed post led by the 23 December deadline, with the status
+  board as its image. The cover `distribution/2026-11-09-linkedin-cover-board.png`
+  was rendered on 10 November and the board has changed since, so render it
+  again first. The draft in the 23 November digest leads with a Learn page
+  rename and a documentation discrepancy, which `distribution/README.md`
+  keeps out of posts; do not post it as it is.
+- **Open, small.** The 7.3 screenshot is still the old checklist, and its
+  caption says so. The digest has no web search key (issue #10). Not checked
+  again on 28 November: the pages the 23 November drift report listed as
+  needing no edit.
+
 ## Where Rodney left off, 10 November 2026
 
 Read this first when you come back. One pull request carries everything from
@@ -186,6 +225,8 @@ week's focus.
 | 19 October 2026 | 34 | direct 15, LinkedIn 9, Teams 2 | From the 26 October digest. No post. Most opened: 10 (15), 4.1 and 2.1 (7 each). |
 | 26 October 2026 | 66 | LinkedIn 49 (web 45, app 4), direct 8, Teams 3, Substack 1 | From the 2 November digest. The best week so far: 36 visitors on 26 October alone, 62 of the 66 on chapter 10. Source: the 25 October feed post with the chapter 4 map, posted about 26 October and logged on 10 November. |
 | 2 November 2026 | 15 | direct 10, LinkedIn 3 | From the 9 November digest. No post. Chapter 10 took 11 of the 15. |
+| 9 November 2026 | 29 | LinkedIn 22 (web 21, app 1), direct 5, Teams 2 | From the 16 November digest. 14 visitors on 10 November; all 29 opened chapter 10, with 2.1 next at 5. No post is logged for this week and the 10 November draft is still marked unposted; see "Where Rodney left off, 28 November". |
+| 16 November 2026 | 6 | LinkedIn 6, direct 1, github.com 1 | From the 23 November digest. No post. Chapter 10 most opened. The Ignite update went live on 18 November. |
 
 ## The weekly rotation
 
@@ -230,6 +271,11 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 28 November 2026 | 2 | A note under the 2.1 licensing table for the Audit and eDiscovery row, which the service description prints as core Yes, premium No: the core column is what a Microsoft cloud subscription already includes, so the capability is there with or without the add-on. Both pages. Plan brought up to date for 18 and 28 November, with the visitor rows for the weeks of 9 and 16 November. | this pull request |
+| 28 November 2026 | 3 | Two status moves, by hand, each on its live Learn page: multi-tenant agent management from early preview to preview (its Learn page is titled preview and says public preview), Agent 365 Business Analytics from early preview to Frontier preview (every Business Analytics row in the service description is labelled Frontier public preview). Cost Management stays at early preview. Neither is a move to GA. | #89 |
+| 28 November 2026 | 3 | Reviewed the 23 November drift pull request, each of its eleven edits against the live Learn page, and merged it with one review commit. Kept: Copilot Studio onboarding for Defender real-time protection retires on 23 December 2026, blocking settings do not migrate, automatic tenant-level onboarding in public preview from 22 November (7.3); one Intune and Defender profile for agent-native event inspection, network inspection and prompt evidence collection, with prompt evidence sent unredacted and default-on planned, and two preview known issues (7.4); sixty-six Windows tools in the support matrix and the Global Secure Access discovery rewrite (5.5); the multi-tenant Learn page (5.1); the service description's core and premium columns (2.1); the on-behalf-of rule scoped to hosted confidential-client agents (6.8). Corrected: one setup step remains in 7.3, not two; the 7.3 sentence that said the Copilot Studio step had left the Get started page; a single-instance agent ID uses a credential configured on the blueprint (6.8); a sentence about the documentation cut from 7.4; shadow AI sync and the OpenClaw block need E5 or E7 in the premium column too. In `guide.js`, the plan selector's base message no longer says rules work without the add-on, the E5-only row is counted apart, and the six rows of the prerequisites table are no longer counted or greyed as capabilities. Review date 28 November. Not checked again: the pages the drift report listed as needing no edit. | #83, #88 |
+| 18 November 2026 | 3 | Two corrections found while checking the Ignite update. 7.4: the Beta Channel step is gone from runtime protection's prerequisites, on the setup page and the July 2026 Defender what's new. 6.5: Learn's tools registry page moved to agent-tools-overview and the guide's links follow. Two changelog entries. | #86 |
+| 18 November 2026 | 3 | Ignite 2026 update (announcements of 17 November). Nine capability rows added as early previews, on the Ignite post alone with no Learn page: Entra Agent ID for connected platform agents with secretless authentication, Entra Agent ID for local agents, local agent governance across Intune, Defender and Global Secure Access, Dynamic Agent Risk, Purview detection and blocking of sensitive data in local agents, Business Analytics, Cost Management, multi-tenant agent management and the Action centre. Chapter 2 gains the Ignite licensing paragraph on both pages. No status upgraded: runtime protection stays at preview because the Learn overview and the Defender what's new do not carry the GA the post claims, and the Connected platforms caveats stand. Seven changelog entries; review date 18 November. Writing review: six fixes applied. | #85 |
 | 10 November 2026 | Plumbing | Post-first, decided by Rodney on the 26 October result. The digest generates a LinkedIn feed post draft, not an article: plain text, up to four changes of one paragraph each, the two closing lines, under 1,300 characters with room left for the paragraph that names the image. It carries the changes dated after the last posted update, found from the newest `distribution/` file marked `**Status: posted`, so a skipped week loses nothing and no change is posted twice; with nothing new it writes no draft and the digest says so. The article shape is still written every second week for the dev.to cross-post. Rule 4 of the weekly rotation updated to match. | this pull request |
 | 10 November 2026 | Structure | Pre-merge review of the status board against how the guide is used: shared in Teams and LinkedIn, steered by the Monday digest. Four additions. A Clear filters control whenever a filter is on (before, a status filter could only be undone by pressing the same segment again). The address bar follows the status and product filters and a Copy link to this view control copies it, so a filtered view can be sent to a customer. Each status or product filter a reader uses is counted once per visit and listed in the digest under "Status board filters used"; what is typed in the find box is never recorded. The hero's latest changes are cut to two lines each. Thirty-four controls with the new 6.4 row. | this pull request |
 | 10 November 2026 | Structure | Chapter 10 rebuilt as a status board, on the evidence that it is the landing section (44, 94 and 73 per cent of visitors in the last three digests) and that its table clipped two columns on a phone. A meter counts the controls by status and filters on click; product chips and a find box narrow the list; each row carries a status stripe and a link to the section that explains it, from a new `sec` field on every capability; at 760px and below each row is a card. The same meter sits under the hero with the three newest product changes, the end of chapter 10 lists the five newest and three ways onward, and sections a product change touched in the fortnight before the review date carry an Updated marker and a dot in the contents panel. The board's rows are a static copy written by `check_pages.py --fix`, so crawlers and readers without JavaScript see the statuses; a link can open the board filtered (`?status=preview&product=defender#s10`). Identity unchanged: same type, palette, borders and offset shadows. Rendered at 390, 768 and 1440 in light and dark: no overflow, no script errors, filters, GA only switch and deep link exercised. | this pull request |
