@@ -691,34 +691,38 @@
       "file": "images/learn-mac-registry.png",
       "kind": "learn",
       "feature": "Agent registry in Microsoft 365 admin center",
-      "view": "Agent registry in Microsoft 365 admin center",
+      "view": "All agents, Registry tab with the Agents at risk card selected: cards for total agents, agents at risk, agents without owners and unmanaged agents, and the Connected platforms card",
       "used_in": "#s5-1",
       "keywords": [],
       "source": {
         "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry",
-        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-registry.png",
+        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-settings-1.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
       "downscaled_to_max_width": 1600,
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+      "replace_when": "the Learn page replaces this screenshot, or its own agent-registry.png is updated to the Connected platforms name",
+      "replaces": "the same page's agent-registry.png, which still shows the Connected platforms card under its old name, Registry sync (preview)",
+      "replaced_on": "2026-11-29"
     },
     {
       "id": "learn-mac-overview",
       "file": "images/learn-mac-overview.png",
       "kind": "learn",
       "feature": "Agent overview in Microsoft 365 admin center",
-      "view": "Agent overview in Microsoft 365 admin center",
+      "view": "Agent 365 overview page: thirty-day metrics, the Connected platforms card and the four action cards",
       "used_in": "#s5-1",
       "keywords": [],
       "source": {
-        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-365-overview",
-        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-overview.png",
+        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry#agents-at-risk-card-on-the-overview-page",
+        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent365-overview-agents-at-risk-card.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
       "downscaled_to_max_width": 1600,
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+      "replace_when": "the Learn page replaces this screenshot, or the Agent overview page's own agent-overview.png is updated to the Connected platforms name",
+      "replaces": "agent-overview.png from the Agent overview page, which still shows the Connected platforms card as Registry sync",
+      "replaced_on": "2026-11-29"
     },
     {
       "id": "learn-mac-map",
@@ -738,20 +742,29 @@
       "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
     },
     {
-      "id": "learn-mac-risks-card",
-      "file": "images/learn-mac-risks-card.png",
+      "id": "learn-mac-risk-details",
+      "file": "images/learn-mac-risk-details.png",
       "kind": "learn",
-      "feature": "Agent registry: agents at risk",
-      "view": "Agent registry: agents at risk",
+      "feature": "Agent registry: Risk details pane",
+      "view": "Risk details pane: source links to Microsoft Purview, Microsoft Defender and Microsoft Entra, risk signals grouped under High, Medium and Low with occurrence counts",
       "used_in": "#s5-3",
-      "keywords": [],
+      "keywords": [
+        "risk",
+        "risk details",
+        "severity",
+        "purview",
+        "defender",
+        "entra"
+      ],
       "source": {
-        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry",
-        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/risks-card.png",
+        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry#the-risks-column-and-risk-details",
+        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-risk-details-pane.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
-      "downscaled_to_max_width": 1600,
+      "downscaled_to_max_width": null,
+      "replaces": "learn-mac-risks-card",
+      "replaced_on": "2026-11-29",
       "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
     },
     {
@@ -809,18 +822,20 @@
       "id": "learn-mac-tools-registry",
       "file": "images/learn-mac-tools-registry.png",
       "kind": "learn",
-      "feature": "Manage tools for agents",
-      "view": "Manage tools for agents",
+      "feature": "Tools registry",
+      "view": "Tools page, Registry tab: cards for all tools, plugins, skills, MCP servers and connectors, filtered to Power Platform connectors",
       "used_in": "#s6-5",
       "keywords": [],
       "source": {
-        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-tools-for-agent",
-        "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-tools-registry.png",
+        "page": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview",
+        "image": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/media/tools-registry-connectors.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
-      "downscaled_to_max_width": 1600,
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+      "downscaled_to_max_width": null,
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL",
+      "replaces": "agent-tools-registry.png, an earlier layout that counted MCP servers only; Learn's current file of that name is a header strip with its counts blurred",
+      "replaced_on": "2026-11-29"
     },
     {
       "id": "learn-a365-registry-sync",
@@ -833,23 +848,6 @@
       "source": {
         "page": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms",
         "image": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/media/agent-registry/platform-registry-sync.png",
-        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
-      },
-      "crop": null,
-      "downscaled_to_max_width": 1600,
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
-    },
-    {
-      "id": "learn-a365-sdk-integration",
-      "file": "images/learn-a365-sdk-integration.png",
-      "kind": "learn",
-      "feature": "Agent 365 SDK overview",
-      "view": "Agent 365 SDK overview",
-      "used_in": "#s5-4",
-      "keywords": [],
-      "source": {
-        "page": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk",
-        "image": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/media/agent-365-sdk/integration-model.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
@@ -965,7 +963,8 @@
       "downscaled_to_max_width": 1600,
       "replaces": "deck-s056",
       "replaced_on": "2026-09-21",
-      "replace_when": "the Learn page replaces the image or the layout changes"
+      "replace_when": "the Learn page replaces the image or the layout changes",
+      "note": "Checked against Learn on 29 November 2026: unchanged. The page title in the capture reads AI Assets (preview); the caption says so and gives the status from the data file."
     },
     {
       "id": "learn-mde-block-toast",
