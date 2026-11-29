@@ -80,15 +80,16 @@ the default is keep.
 
 LinkedIn post analytics about nineteen days after posting, from Rodney's
 screenshot, beside the 26 October feed post read at about two weeks. The
-screenshot starts below the top of the analytics page: impressions are not in
-it, and members reached is cut off (three digits are visible, so under 1,000).
+screenshot starts below the top of the analytics page, so impressions and the
+out-of-network share are not in it; Rodney gave members reached, 369, the same
+day.
 The guide's own count is from the 16 November and 2 November digests.
 
 | Measure | Feed post, 10 November | Feed post, 26 October |
 |---|---|---|
 | Impressions | not captured | 3,605 |
 | Out-of-network share | not captured | 74% |
-| Members reached | under 1,000, figure cut off | 2,181 |
+| Members reached | 369 | 2,181 |
 | Reactions | 12 | 43 |
 | Comments | 1 | 7 |
 | Reposts | 0 | 5 |
@@ -102,11 +103,15 @@ The guide's own count is from the 16 November and 2 November digests.
 
 Reading: about a third of the 26 October post on reactions and clicks, less
 on the measures that spread a post: no reposts against 5, 4 saves against 30,
-3 followers against 19. Reach is the gap, not interest. If members reached
-is in the hundreds, the people who saw the post clicked through at least as
-often as in October (14 clicks on under 1,000 reached, against 40 on 2,181).
-Fewer people were shown it. It still beat every week without a post (3 to 9
-LinkedIn visitors) and the 6 October article (13).
+3 followers against 19. Reach is the gap, not interest. The post reached 369
+members against 2,181, about a sixth. Of those it reached, 3.8 per cent
+clicked through (14 of 369) against 1.8 per cent in October (40 of 2,181), and
+3.3 per cent reacted against 2.0. Fewer people were shown it, and those who
+were responded at about twice the rate. With no reposts, it most likely stayed
+inside Rodney's own network, where the readers are the ones who already know
+the guide; the out-of-network share would confirm that. It still beat every
+week without a post (3 to 9 LinkedIn visitors) and the 6 October article (13
+visitors on 661 reached).
 
 What differed, none of it separable on two posts:
 
@@ -122,5 +127,4 @@ What differed, none of it separable on two posts:
 
 Two posts are two data points. October may be the high one as easily as this
 is the low one; the third post is what starts to show which. Still missing
-for this post: impressions, members reached, the out-of-network share and
-the post's link.
+for this post: impressions, the out-of-network share and the post's link.
