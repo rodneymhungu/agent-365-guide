@@ -46,7 +46,7 @@ The link follows the format and lands on the status board. The strip itself
 is at `#fig-rtp-deadline` and the section at `#s7-3`, if you would sooner send
 readers straight to the deadline.
 
-Characters: 1225 of 1,300.
+Characters: 1290 of 1,300.
 
 ---
 
@@ -54,7 +54,7 @@ Characters: 1225 of 1,300.
 
 Updated: the Agent 365 field guide for security and compliance engineers. Three things moved on Microsoft Learn since the last update.
 
-Defender real-time protection for Copilot Studio agents: the old onboarding retires on 23 December 2026 and blocking settings do not migrate. Re-create and enable your blocking rules before then, or those agents run in audit mode: alerts, nothing blocked. Preview.
+Copilot Studio agents are now audited by Defender automatically. Before, you had to switch that on yourself. Audit is what you get by default. To block an action you need a specific rule in Defender, as before. The catch: blocking set up the old way does not carry over, so re-create those rules before 23 December 2026. Preview.
 
 Defender for Endpoint runtime protection has a device setting for prompt evidence. Switched on, it sends prompts and tool calls to the cloud unredacted, and they can appear in alerts. It is off by default today; a coming platform release turns it on. Preview.
 
@@ -86,3 +86,11 @@ default is keep.
    coming platform release turns it on."
 4. Checked, no flag. Paragraphs run 30 to 44 words, with fragments of one and
    three words; enough variation (T2).
+
+## Second paragraph in Rodney's words, 29 November 2026
+
+Rodney rewrote the Copilot Studio paragraph from his own explanation of the
+change, so it opens on what is new, automatic audit, and comes to the deadline
+as the catch. He chose "Audit is what you get by default." The paragraph is
+now 58 words. A second review that day found no strong tells in the post and
+four minor flags; none applied.
