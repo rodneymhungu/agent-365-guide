@@ -9,7 +9,9 @@ deadline, and its image is the dated strip added to 7.3 on 28 November.
 1. LinkedIn, Start a post. Paste the body below as it is. Add the image
    `distribution/2026-11-28-linkedin-cover.png`: the 7.3 strip under a title,
    rendered at 1920 by 1080 from the page's own markup and styles, light
-   theme. The image is not optional; it is part of the format.
+   theme. The image is not optional; it is part of the format. After
+   pasting, check that an empty line separates each paragraph: the
+   10 November post went out with its paragraphs run together.
 2. Alt text for the image: "Timeline for Copilot Studio real-time protection
    in Microsoft Defender. Until now, old onboarding. 22 November 2026,
    automatic onboarding starts. Before 23 December, switch the old onboarding
