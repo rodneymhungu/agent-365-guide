@@ -75,6 +75,105 @@ need no credential.
 Every poster skips itself when its credentials are missing and writes what it did
 to `distribution-log.md`, which the digest issue shows under "Distribution this week".
 
+## LinkedIn posting, by hand (added 29 November 2026)
+
+`linkedin_post.py` publishes one feed post draft from `distribution/` through
+LinkedIn's API, so the post is not pasted. It sends the text under `## Body`
+with one empty line between paragraphs, uploads the image the draft names,
+and attaches the draft's alt text. Then it marks the draft as posted, which is
+what the Monday digest reads. No workflow runs it and it needs no repository
+secret: it is a command for the owner's Mac, and the credentials stay in the
+macOS Keychain.
+
+### One-time setup (the owner does this; the script cannot)
+
+1. At linkedin.com/developers/apps, create an app. LinkedIn asks for a
+   LinkedIn Page to attach the app to, so one has to exist first.
+2. On the app's Products tab, add **Share on LinkedIn** (it grants
+   `w_member_social`, the permission to post as you) and **Sign In with
+   LinkedIn using OpenID Connect** (it grants `openid` and `profile`, which is
+   how the script learns the member id it posts as). Both are self-serve.
+3. On the Auth tab, add the redirect URL exactly as written:
+   `http://localhost:8765/callback`
+4. Copy the client id and the client secret from the Auth tab into the
+   Keychain. Each command asks for the value, so it never lands in shell
+   history:
+
+   ```bash
+   security add-generic-password -U -s agent-365-guide-linkedin -a client-id -w
+   ```
+
+   ```bash
+   security add-generic-password -U -s agent-365-guide-linkedin -a client-secret -w
+   ```
+
+   The environment variables `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`
+   work instead, if you would sooner not store them.
+
+### The three commands
+
+| Command | What it does |
+|---|---|
+| `python3 scripts/linkedin_post.py auth` | Opens LinkedIn in the browser, you choose Allow, and the access token, its expiry and your member id go into the Keychain. Nothing is printed or written to a file. |
+| `python3 scripts/linkedin_post.py status` | Says whether a token is stored and how many days it has left. |
+| `python3 scripts/linkedin_post.py post distribution/<draft>.md` | A dry run. Prints exactly what would be sent: the text with its empty lines, the character count, the image file and its size, the alt text. Nothing reaches LinkedIn. |
+| the same, with `--publish` | Uploads the image, creates the post as you with public visibility, then edits the draft: the status line becomes `**Status: posted, <day month year>.**` and the `Posted:` line gets the date and the post's link. |
+
+`--publish` refuses, with the reason, when the file is already marked posted,
+the body is over 1,300 characters, the image is missing, or the token is
+absent or expired. A refusal sends nothing. After a real post, commit and push
+the draft file, because the digest reads `distribution/` from `main`, and add
+the date and link to the log in `PLAN.md`; the script does neither. Setting
+`DRY_RUN=1` forces a dry run even with `--publish`.
+
+### Every 60 days
+
+LinkedIn's access tokens last 60 days. Refresh tokens are only issued to
+approved Marketing Developer Platform partners, so a self-serve app cannot
+renew one in the background. When `status` says the token is nearly out, or
+`post --publish` refuses because it has expired, run `auth` again. It takes one
+click while you are signed in to LinkedIn.
+
+### What it cannot do
+
+- **Read post analytics.** Impressions, reactions and the rest need
+  `r_member_social` or the member analytics permissions, which belong to the
+  Community Management API; LinkedIn's documentation says `r_member_social` is
+  closed to new requests. The Performance tables in the drafts are still
+  copied from LinkedIn by hand.
+- **Publish articles or newsletters.** The API creates feed posts. An article
+  or a newsletter issue is still written in LinkedIn's editor.
+- Edit or delete a post, schedule one, or post to a Page.
+
+### Which API, and what is not yet proven
+
+The script calls `POST /v2/ugcPosts` with the image registered through
+`/v2/assets?action=registerUpload`. That is the pair LinkedIn's own page for
+the Share on LinkedIn product documents. The newer Posts API (`/rest/posts`
+with `/rest/images`) is documented under the Community Management API, a
+vetted product; it also needs a dated `LinkedIn-Version` header that expires
+about a year after each release, and its text field treats `#`, brackets and
+underscores as markup that must be escaped. The older pair takes plain text
+and has no version header to keep current.
+
+Read on 29 November 2026: the Share on LinkedIn, Sign In with LinkedIn using
+OpenID Connect, Authorization Code Flow, Posts API and Images API pages on
+learn.microsoft.com/en-us/linkedin. Not yet proven, because no app existed
+when this was written and the tests use a fake HTTP layer:
+
+- No request has reached LinkedIn. The first `auth` and the first `--publish`
+  are the real test.
+- The alt text is sent as the image's `description`, the only text field the
+  older API has for an image. Check the first live post: if the image has no
+  alt text there, add it in LinkedIn's editor and move `publish()` to the
+  Posts API, which has an explicit `altText` field.
+- LinkedIn's documentation shows an https redirect URL and does not say that
+  `http://localhost` is accepted. If the Auth tab rejects it, the `auth`
+  command needs another route.
+
+Tests: `python3 scripts/test_linkedin_post.py` (standard library only; nothing
+in them reaches LinkedIn or the Keychain).
+
 ## Secrets to add (Settings → Secrets and variables → Actions)
 
 No secret is required. Both workflows run on the automatic `GITHUB_TOKEN`.
