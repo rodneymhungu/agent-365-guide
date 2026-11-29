@@ -43,10 +43,16 @@ no pull request is waiting.
   Claude the link. The draft in the 23 November digest leads with a Learn page
   rename and a documentation discrepancy, which `distribution/README.md`
   keeps out of posts; do not post that one.
-- **Open, small.** The 7.3 screenshot is still the old checklist, and its
-  caption says so. The digest has no web search key (issue #10). Not checked
-  again on 28 November: the pages the 23 November drift report listed as
-  needing no edit.
+- **Images, 29 November.** The stale ones are replaced from Learn: both 5.1
+  screenshots and the 6.5 tools registry, with the Risk details pane now in
+  5.3. The retired SDK diagram in 5.4 is gone; the chapter 4 map covers it.
+  Two deck slides wait on Rodney: the Shadow AI page in 5.5 needs a capture
+  from a tenant, because Learn has no screenshot of it, and the exposure map
+  in 5.5 shows a tenant name and an AWS account number to confirm as cleared.
+- **Open, small.** The dated strip in 7.3 says "Until now" and needs new
+  wording after 23 December 2026. The digest has no web search key
+  (issue #10). Not checked again on 28 November: the pages the 23 November
+  drift report listed as needing no edit.
 
 ## Where Rodney left off, 10 November 2026
 
@@ -273,6 +279,7 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 29 November 2026 | Images | Stale images, the rest of the 28 November check. 5.1: the registry and overview screenshots replaced with two newer ones from Learn's Agent registry page that show the Connected platforms card under its current name; Learn's own two still say Registry sync. 5.3: the Risk details pane in place of the overview card, which moved to 5.1. 5.4: the SDK diagram removed, since Learn swapped it for an unlabelled one and the chapter 4 map draws the same routes. 6.5: the tools registry in its current layout, with cards by tool type. 5.5: the discovery caption says the capture's title still reads preview. Not replaced: the Shadow AI deck slide (Learn has no screenshot) and the exposure map deck slide (tenant name and AWS account number to confirm). Checked at 375 and 1440 pixels. | this pull request |
 | 29 November 2026 | 4 | LinkedIn analytics for the 10 November feed post recorded from Rodney's screenshot, read at about nineteen days: 12 reactions, 1 comment, no reposts, 4 saves, 3 followers gained, 14 clicks to the guide plus 1 on the profile button. Against the 26 October post at two weeks: 43, 7, 5, 30, 19 and 40 plus 3. Members reached: 369 against 2,181 (Rodney, the same day); impressions and the out-of-network share not recorded. Reading: a sixth of the reach, and those reached clicked at twice the rate, 3.8 per cent against 1.8. Differences noted, not separable on two posts: a screenshot of a table against a new diagram, a narrower lead, and paragraphs that went out run together. The 28 November draft now says to check the empty lines after pasting. | `distribution/2026-11-10-linkedin-post.md` |
 | 28 November 2026 | 4 | The 10 November feed post logged as posted, about 10 November, with the status board image, on Rodney's word on 28 November. Link and LinkedIn analytics not recorded. GoatCounter, from the 16 November digest: 29 visitors in the week of 9 November against 15 the week before, 22 from LinkedIn, 14 on 10 November, all 29 on chapter 10. Against the 26 October post's week: 66 visitors, 49 from LinkedIn. The article drafted for 9 November is marked not sent. | `distribution/2026-11-10-linkedin-post.md` |
 | 28 November 2026 | 4 | Feed post drafted in `distribution/2026-11-28-linkedin-post.md`, 1,225 characters, three changes: the 23 December retirement of the old Copilot Studio onboarding for Defender real-time protection, with blocking settings that do not migrate; the unredacted prompt evidence device setting in Defender for Endpoint runtime protection; the service description's core and premium split. Image: the 7.3 dated strip under a title, `distribution/2026-11-28-linkedin-cover.png`, 1920 by 1080. It repeats nothing from the 10 November post. Not yet posted. Writing review: three notes, none applied. | this pull request |
