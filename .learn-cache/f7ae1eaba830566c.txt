@@ -14,6 +14,7 @@ Real-time protection inspects AI agent activity throughout the agentic loop and 
 Agent 365 Tooling Servers (GA): Defender integrates with Work IQ MCP to evaluate tool invocations and responses, including invocations of customer MCP tools onboarded to Agent 365.
 Foundry agents (Preview): Protection evaluates user requests, agent responses, tool invocations and responses.
 Copilot Studio agents (Preview): Protection currently evaluates tool invocations only.
+Real-time protection for Copilot Studio agents is supported only for agents built using the standard agent harness.
 There are two types of real-time protection rules:
 Default rule: Audits all agents, recording matching activity as a behavior without stopping the action. This gives you visibility before you enforce blocking.
 Custom rules: Block matching actions before they execute and record the behavior. Create custom rules for high-confidence threats and scope them to specific agents.

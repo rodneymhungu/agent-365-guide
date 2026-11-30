@@ -9,6 +9,14 @@ Feature
 Preview/GA
 Description
 Feature
+Domain filter in device inventory portal
+GA
+You can now filter devices by their Active Directory domain in the device inventory. This makes it easier to narrow the inventory to devices belonging to a specific domain for investigation and device management. For more information, see Device inventory field and filter reference.
+Feature
+Server-side filtering for export assessment APIs
+Preview
+The export assessment APIs now support the $filter query parameter to narrow records by device group and supported properties before retrieval, reducing the data you transfer and process.
+Feature
 Preview features page
 Preview
 Turn certain Defender for Endpoint public preview features on or off per feature. For more information, see Manage individual preview features in Microsoft Defender for Endpoint.
