@@ -6,10 +6,6 @@ In Microsoft 365 admin center, navigate to Agents > Overview and select Try now 
 Next, navigate to Billing > Licenses and confirm you see 25 active licenses for Microsoft 365 Frontier for AI Teammates.
 Only a global admin for the tenant can enable Agent 365 Frontier, and the preview disclaimers in your customer agreements apply.
 You can also enroll by going to Home and selecting Dashboard View from the command bar. Find the Agent 365 card in the dashboard and select Try now and I agree to the Terms of Service.
-Microsoft Agent 365 features in Frontier
-Currently, the following features are available to preview through the Frontier program:
-Agents with their own identity
-Shadow AI
 Frontier program for Microsoft Agent 365 FAQ
 This table provides answers to common concerns and questions about Microsoft Agent 365 enrollment in the Frontier program, including how to verify enrollment, troubleshooting access problems, and understanding Microsoft Agent 365 licenses in Frontier.
 Frontier program question
