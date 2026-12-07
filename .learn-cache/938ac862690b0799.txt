@@ -6,12 +6,19 @@ Microsoft 365 admin center.
 Ask the platform administrator for the Google Cloud project ID and region.
 Create a Google Cloud service account and a JSON key for that account.
 Use the project and region where the agents are deployed.
+To connect Entire organization, get your numeric Google Cloud organization ID, and permission to grant the service account roles on the organization.
 Create the service account
 Grant the service account the Vertex AI permissions required for agent discovery
 and management:
 aiplatform.reasoningEngines.list
 aiplatform.reasoningEngines.get
 aiplatform.reasoningEngines.delete
+The Vertex AI Viewer role (roles/aiplatform.viewer) provides the list and get permissions. To connect Entire organization, grant the Vertex AI permissions on the Google Cloud organization or in each project that contains agents. Also, grant the following permissions, provided by the Browser role (roles/browser), on the organization.
+resourcemanager.organizations.get
+resourcemanager.folders.get
+resourcemanager.folders.list
+resourcemanager.projects.get
+resourcemanager.projects.list
 The JSON key must contain the complete service-account key document, including
 the opening and closing braces. Don't enter only the private_key value.
 Add observability permissions
@@ -32,7 +39,7 @@ Cloud Trace User
 roles/cloudtrace.user
 Read Cloud Trace spans
 You need both BigQuery roles. Data Viewer permits reading the tables, while
-Job User permits running the queries that retrieve the results.
+Job User permits running the queries that retrieve the results. For Entire organization, grant these roles on the organization, or in each project that contains agents.
 Configure Google Cloud telemetry
 On the project where you deployed the agent:
 Enable the Vertex AI API.

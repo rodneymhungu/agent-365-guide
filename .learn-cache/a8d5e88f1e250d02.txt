@@ -6,7 +6,6 @@ Local agents are onboarded separately from cloud agents. For local AI agent disc
 Before you onboard cloud agents, make sure you have:
 Onboard to Microsoft Agent 365.
 Security Administrator role or higher in Microsoft Entra ID.
-For Copilot Studio real-time protection, you need collaboration with a Power Platform administrator.
 Connect data sources
 To configure the data sources that Microsoft Defender uses to surface, investigate, and protect AI agents in your tenant:
 Sign in to the Microsoft Defender portal.

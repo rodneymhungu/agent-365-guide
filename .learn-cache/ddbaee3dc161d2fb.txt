@@ -3,11 +3,40 @@ Applies to: Microsoft Defender for Endpoint Plan 1, Microsoft Defender for Endpo
 This article describes Microsoft Defender for Endpoint features that are in preview or generally available (GA), released in the past six months.
 For recent releases of Microsoft Defender for Endpoint, including build numbers, improvements, and fixes, see Microsoft Defender for Endpoint release notes.
 Learn more about Preview features.
+December 2026
+Type
+Feature
+Preview/GA
+Description
+Release - macOS
+Build 101.26102.0009
+GA
+Release version 20.126102.9.0 released: See enhancements and features for this release.
+Feature
+Microsoft Defender support for Linux Desktops
+GA
+Microsoft Defender for Endpoint now extends support to Linux desktops . All Linux distributions currently supported on servers are also supported on Linux desktops. Deployment methods and security capabilities remain consistent across both Linux servers and desktops. For details on licensing and supported distributions, see prerequisites for Microsoft Defender on Linux Available in Microsoft Defender for Endpoint on Linux version 101.26102.0001 and above
+Feature
+Tamper protection in audit mode for Linux
+GA
+Detects and alerts on unauthorized modifications to Defender configurations, files, directories, processes, and services, including attempts by root users. Tampering activity is surfaced through alerts, the device timeline, and Advanced Hunting without blocking the activity.Available in Microsoft Defender for Endpoint on Linux version 101.26102.0001 and later. Tamper protection in audit mode will be enabled by default, with a gradual rollout beginning in early December 2026.
+Feature
+Memory scan for Linux
+GA
+Memory Scan extends Microsoft Defender for Endpoint protection capabilities on Linux by enabling inspection of process memory for known malicious behaviours and memory-resident threats, providing an additional layer of protection against advanced attacks. Memory-resident threats are increasingly challenging for security teams because they can execute directly in memory with little or no footprint on disk, making them more difficult to detect using traditional file-based scanning techniques. Memory Scan helps improve visibility into these threats and strengthens protection against sophisticated attack methods such as in-memory malware and malicious code injection.Available in Defender version 101.26071.0005 or later.
 November 2026
 Type
 Feature
 Preview/GA
 Description
+Feature
+Domain filter in device inventory portal
+GA
+You can now filter devices by their Active Directory domain in the device inventory. This makes it easier to narrow the inventory to devices belonging to a specific domain for investigation and device management. For more information, see Device inventory field and filter reference.
+Feature
+Server-side filtering for export assessment APIs
+Preview
+The export assessment APIs now support the $filter query parameter to narrow records by device group and supported properties before retrieval, reducing the data you transfer and process.
 Feature
 Preview features page
 Preview
