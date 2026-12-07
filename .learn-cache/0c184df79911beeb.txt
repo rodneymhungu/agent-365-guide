@@ -22,12 +22,12 @@ Business value helps you see what you spend on AI and what you get back.
 The Agent overview page in the Microsoft 365 admin center shows how many people use agents and how many hours agents run.
 Cost management shows how many Copilot Credits your organization uses, broken down by user, group, agent, and service. Copilot Credits are the units your AI usage is billed in. You can set spending limits for groups and users, and see who is getting close to their limit.
 These views help you see where AI is used most and decide where to invest next.
-Learn more: Monitor Copilot Credit spending.
+Learn more: Understand usage-based billing and cost management, Manage spending policies, Preview Agent 365 Business Analytics.
 Agent 365 availability and prerequisites
 Microsoft Agent 365 is generally available for the Commercial segment on a per user basis. For more information about the product, see Microsoft Agent 365, now generally available, expands capabilities and integrations. At launch, a set of partner agents are available to deploy directly from the Microsoft 365 admin center.
 Microsoft Agent 365 works best when using Microsoft E5 as a pre-requisite. At least one user must be licensed with a qualifying Microsoft Agent 365 license to enable Agent 365.
 Plans and licensing
-For plans and pricing information, see Microsoft Agent 365: The Control Plane for Agents. For details on feature availability by plan, see the Microsoft Agent 365 service description.
+For plans and pricing information, see Microsoft Agent 365: Plans and pricing. For details on feature availability by plan, see the Microsoft Agent 365 service description.
 Microsoft Agent 365 is licensed on a per-user basis. For details, see Microsoft Agent 365 Licensing FAQs.
 Next step
-Why does an enterprise need Agent 365?
+Agent 365 management overview

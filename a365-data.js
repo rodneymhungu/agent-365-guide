@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "28 November 2026",
+  reviewed: "7 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,6 +41,9 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
+    { date: "7 December 2026", section: "s7-3", text: "Real-time protection for Copilot Studio agents is supported only for agents built on the standard agent harness; the Copilot Studio row now says so. Real-time protection page cited." },
+    { date: "7 December 2026", section: "s6-8", text: "The 25-seat Frontier subscription for agents with their own identity is now named Microsoft 365 Frontier for AI Teammates. Onboard page cited." },
+    { date: "7 December 2026", section: "s5-4", text: "Connecting an entire Google Cloud organisation to Vertex AI also needs the Browser role on the organisation. Connect Google Vertex AI page cited." },
     { date: "28 November 2026", section: "s7-3", text: "Copilot Studio onboarding for Defender real-time protection is retiring on 23 December 2026, blocking settings do not migrate and must be re-created, and automatic tenant-level onboarding begins public preview on 22 November. Alerts for Copilot Studio agents still need the Microsoft 365 connector. Get started page and real-time protection page cited." },
     { date: "28 November 2026", section: "s7-4", text: "The Intune and Defender portal runtime protection profile now carries network inspection and prompt evidence collection, so network inspection no longer needs a PowerShell script. A new device setting sends prompts and tool calls unredacted; preview known issues on Audit-mode alert titles and Claude Code noted. Runtime protection configuration page cited." },
     { date: "28 November 2026", section: "s5-5", text: "The support matrix grew to sixty-six Windows tools (Droid CLI, Factory App, Kimi Work, Replit Agent); Global Secure Access agent discovery now builds its inventory from acquired traffic and marks agents managed when Agent 365 governs them. AI agent support matrix and Global Secure Access agent discovery pages cited." },

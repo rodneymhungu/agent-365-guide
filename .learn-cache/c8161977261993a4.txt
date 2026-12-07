@@ -2,7 +2,7 @@ Get started with Microsoft Agent 365
 Agent 365 addresses the needs of a range of stakeholders. This article provides pointers for how to get started with Microsoft Agent 365, depending on your role in the organization.
 IT admins
 With Microsoft Agent 365, IT administrators can monitor agent activity, enforce policies, resolve problems, and manage threats. They can ensure agents behave securely and comply with enterprise standards.
-To start learning about the monitoring and administrative capabilities in Microsoft Agent 365, see Manage agents in the Microsoft 365 admin center. To learn more about the identity and security framework that extends Microsoft Entra capabilities to AI agents governed by Agent 365, see What is Microsoft Entra Agent ID.
+To start learning about the monitoring and administrative capabilities in Microsoft Agent 365, see Agent management overview and Agent management roles and permissions. To learn more about the identity and security framework that extends Microsoft Entra capabilities to AI agents governed by Agent 365, see What is Microsoft Entra Agent ID.
 Security workers
 For security professionals, Agent 365 ensures that each agent is managed with enterprise-grade controls for identity, authentication, compliance, and observability. Agent 365 integrates with Microsoft Purview to apply data protection policies and audit agent activity, and with Microsoft Defender to detect, investigate, and respond to threats in real time.
 To learn more about securing agents with Microsoft Agent 365, see Secure AI agents at scale.
