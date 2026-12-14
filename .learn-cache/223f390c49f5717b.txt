@@ -1,47 +1,90 @@
-Connect Databricks Genie to Microsoft Agent 365
-Use this guide to connect a Databricks workspace to Microsoft Agent 365. After
-you connect, Agent 365 synchronizes the workspace's Genie agents into the
-Microsoft 365 agent registry and collects their conversation activity for
-observability.
-Databricks Genie observability is available through the Frontier program.
+Connect Databricks Genie to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Databricks Genie to Microsoft Agent 365 so that your Genie agents
+appear in the agent registry, along with their conversation activity. Each
+connection discovers the Genie agents in one Databricks workspace.
+To sync custom agents that are registered as MCP services in Unity Catalog,
+see Connect Databricks Unity Gateway. To sync both kinds
+of agents, create one connection of each kind.
 Databricks renamed Genie spaces to Genie agents. Some Databricks APIs and
 documentation still use the term Genie space.
-How the connection works
-Agent 365 signs in to the workspace as a Databricks service principal by using
-OAuth machine-to-machine (M2M) authentication. The connection uses these
-values:
-Connection field
-Databricks value
-Where to find it
-Workspace URL
-The workspace URL with only the scheme and host
-Get the workspace URL
-Client ID
-The service principal's application ID
-Create a service principal
-Client secret
-An OAuth secret for the service principal
-Generate an OAuth secret
-With these credentials, Agent 365:
-Lists the Genie agents that the service principal can access and reads their
-details.
-Reads the Genie conversations and messages of each synchronized agent when
-Collect agent observability data is selected, and shows the activity on
-the agent's Activity tab.
-Agent 365 doesn't ask Genie agents questions, run SQL queries, or change Genie
-agents. The only exception is when an administrator removes a synchronized
-agent in Agent 365 and the service principal has Can Manage permission on
-the Genie agent. In that case, Agent 365 moves the Genie agent to the trash in
-Databricks.
+Two people usually share the setup:
+A Databricks workspace admin creates the service principal and gives
+it access to Genie agents.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Databricks, complete these steps in order:
+Choose the product.
+Create a service principal.
+Give the service principal access to Genie agents.
+Create the connection.
+Verify the connection.
+What the connection supports
+Capability
+Databricks support
+Agent ID
+Yes.
+Observability
+Yes. The service principal needs Can Manage on each Genie agent. See step 3.
+Organizational-level support
+Coming soon. Create one connection for each workspace that contains Genie agents.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection. See Set up workload identity federation.
+What Agent 365 can access
+Agent 365 reads Genie agents as a Databricks service principal. With that
+access, Agent 365:
+Lists the Genie agents that the service principal can access, and reads
+their details.
+Reads the conversations and messages of each synchronized agent when
+Collect agent observability data is on, and shows them on the agent's
+Activity tab.
+Agent 365 doesn't ask Genie agents questions, run SQL queries, or change
+Genie agents.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
-Identify the Databricks workspace that contains the Genie agents you want to
-synchronize. Each connection covers one workspace.
-Ask a Databricks workspace admin to complete the Databricks steps in this
-article. Workspace admins can create service principals, generate OAuth
-secrets, and share Genie agents.
-Confirm that Genie works in the workspace.
+Confirm that Genie works in each workspace that you want to connect.
+Choose a sign-in method:
+Workload identity federation (recommended): For Databricks on AWS or
+Google Cloud, a Databricks account admin runs a setup script while you
+create the connection. For Azure Databricks, a workspace admin adds
+Agent 365's Microsoft Entra application to the workspace. Agent 365
+doesn't store a secret.
+Stored credential: You need the workspace URL, and the client ID and
+OAuth secret of a Databricks service principal.
+For more information, see Step 3: Access.
+Step 1: Choose the product
+When you create the connection, choose the Databricks product that hosts your
+workspaces:
+Product
+Choose it for
+Databricks platform
+Workspaces hosted in AWS or Google Cloud, with URLs that end in cloud.databricks.com or gcp.databricks.com.
+Azure Databricks
+Workspaces hosted in Microsoft Azure, with URLs that end in azuredatabricks.net.
+Both products support the same capabilities. Agent 365 can't suspend or
+restore Genie agents.
+Each connection reads one workspace. When your Genie agents are spread across
+workspaces, create one connection for each workspace. Connecting every
+workspace in your Databricks account with one connection is coming soon. For
+more information, see Organizational-level support.
+Step 2: Create a service principal
+A Databricks workspace admin completes this step. When the connection uses a
+stored credential, Agent 365 signs in as this service principal by using OAuth
+machine-to-machine (M2M) authentication.
+If you use workload identity federation, don't create an OAuth secret:
+For Databricks platform, the setup script creates the service principal,
+gives it access to the workspace, and shares the Genie agents that you pick.
+Skip steps 2 and 3.
+For Azure Databricks, add Agent 365's own Microsoft Entra
+application to the workspace instead of creating a service principal, and
+then share Genie agents with it as described in step 3.
+For both, see Set up workload identity federation.
+Use a Databricks-managed service principal. Don't use the application ID
+and secret from a Microsoft Entra app registration.
 Get the workspace URL
 Sign in to the Databricks workspace.
 Copy the URL from the browser address bar.
@@ -58,29 +101,23 @@ Google Cloud
 https://1234567890123456.7.gcp.databricks.com
 Account admins can also find the workspace URL in the Databricks account
 console under Workspaces.
-Create a service principal
-The connection requires a Databricks-managed service principal.
-Don't use the application ID and secret from a Microsoft Entra app registration.
+Add the service principal
 Create a dedicated service principal for Agent 365 so that you can audit and
-revoke its access independently of other integrations.
+revoke its access separately from other integrations.
 In the Databricks workspace, select your username in the top bar, and then
 select Settings.
 Select Identity and access. Next to Service principals, select
 Manage.
 Select Add service principal.
-Create a new service principal with a descriptive name, such as
+Create a service principal with a descriptive name, such as
 agent365-connector. In Azure Databricks, select Add new, and then
 select Databricks managed.
 Turn on the Databricks SQL access and Workspace access
 entitlements. Agent 365 doesn't need Consumer access. Turn on Admin
-access only if you choose to make the service principal a workspace
-admin.
-You can set entitlements when you add the service principal, or later on
-the service principal's Configurations tab.
-Open the service principal and copy its Application ID. Use this value
-as the client ID for the connection.
-For more information, see Manage service
-principals.
+access only if you make the service principal a workspace admin.
+Open the service principal, and copy its Application ID. This value is
+the client ID for the connection.
+For more information, see Manage service principals.
 Generate an OAuth secret
 On the service principal's details page, select the Secrets tab, and
 then select Generate secret.
@@ -89,22 +126,23 @@ In Lifetime (days), enter how long the secret is valid. The maximum is
 Under Scope, select Other APIs, select Add scope, and then
 select all-apis.
 Select Generate.
-Copy the secret and the client ID, and then select Done.
+Copy the secret, and then select Done.
+Share the workspace URL, client ID, and secret securely with the Agent 365
+AI administrator.
 Important
 Databricks shows the secret only once. Store it in a secure location, and
 don't share it in email, chat, or support requests. If you lose the secret,
-generate a new one. The client ID is the same as the service principal's
-application ID.
+generate a new one.
 The dialog marks all-apis as not recommended. The service principal's
 entitlements and Genie agent permissions still limit what Agent 365 can read.
-Note the secret's expiration date so that you can
-rotate it before it expires.
-Give the service principal access to Genie agents
-Agent 365 synchronizes and monitors only the Genie agents that the service
-principal can access. Choose one of the following options.
+Note the secret's expiration date so that you can rotate it before it
+expires.
+Step 3: Give the service principal access to Genie agents
+A Databricks workspace admin completes this step. Agent 365 synchronizes and
+monitors only the Genie agents that the service principal can access. Choose
+one of the following options.
 Share Genie agents with the service principal
-This option is recommended because it grants access only to the Genie agents
-that you choose.
+Use this option to grant access only to the Genie agents that you choose.
 In the Databricks workspace, select Genie Agents in the sidebar, and
 then open a Genie agent.
 Select Share.
@@ -119,75 +157,174 @@ Synchronize the agent with its name, description, and the workspace's cloud and 
 Can Edit
 Also read the agent's instructions and data sources, which appear as the agent's instructions and knowledge sources.
 Can Manage
-Also read the agent's sharing details, collect conversation activity from all users of the agent, and move the agent to the trash when an administrator removes it in Agent 365.
+Also read the agent's sharing details, and collect conversation activity from all users of the agent.
 Activity requires Can Manage. Databricks returns the conversations of all
-users of a Genie agent only to principals that have Can Manage permission.
-With a lower permission, the agent synchronizes, but no activity appears.
+users of a Genie agent only to principals that have Can Manage. With a
+lower permission, the agent synchronizes, but no activity appears.
 Tip
 Genie agents inherit permissions from their workspace folder. To share
-several Genie agents at once, keep them in a folder and share the folder
+several Genie agents at once, keep them in a folder, and share the folder
 with the service principal.
 After you share a Genie agent, it can take a minute or two before the service
 principal can list it.
 Make the service principal a workspace admin
 To cover every Genie agent in the workspace, including Genie agents that are
-created later, turn on Admin access for the service principal
-instead of sharing Genie agents individually.
+created later, turn on Admin access for the service principal instead of
+sharing Genie agents one at a time.
 Caution
 Workspace admins have full administrative control of the workspace,
-including Can Manage permission on every Genie agent. Use this option
-only if your organization's security policy allows it.
-On the service principal's details page, select the Configurations tab.
+including Can Manage on every Genie agent. Use this option only if your
+organization's security policy allows it.
+On the service principal's details page, select the Configurations
+tab.
 Select Admin access, and then select Update. Databricks adds the
 service principal to the workspace admins group.
 To confirm, go to Settings > Identity and access. Next to
-Groups, select Manage. Open the admins group and check that the
-service principal is listed on the Members tab.
+Groups, select Manage. Open the admins group, and check that
+the service principal is listed on the Members tab.
 Permission changes can take a few minutes to apply.
-Create the connection
+Step 4: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
 Open the Microsoft 365 admin center.
-Select Agents > All agents.
-In Connected platforms, select Manage.
-Select + Connect a platform.
-Enter a Name and Description for the connection.
-In External platform, select Databricks Genie. The authentication
-method is OAuth (Service principal).
-Enter the Workspace URL, Client ID, and Client secret.
-Ensure that Collect agent observability data is selected.
-Select Verify authentication.
-When Connection verified successfully appears, select Save.
-Verification confirms that Agent 365 can sign in to the workspace and list
-Genie agents. It succeeds even if the service principal can't access any Genie
-agents yet.
-Synchronize agents
-When you save the connection, the details pane opens and starts the first
-synchronization. When synchronization finishes, the pane shows **Sync
-Agent 365 synchronizes every Genie agent that the service principal can access.
-Synchronized agents appear in the Microsoft 365 agent registry. To find them,
-go to Agents > All agents, and filter Platform by Databricks
-Genie. They also appear in a Databricks Genie cluster on the Agent
-map.
-To synchronize after you create or share more Genie agents, open the connection
-and select Sync agents.
-Verify activity
-In Databricks, open a synchronized Genie agent and ask it a few questions.
-Skip this step if the agent already has recent conversations.
-In the Microsoft 365 admin center, open the agent from the connection's
-Synced agents list or from Agents > All agents.
-Select the Activity tab. When activity is collected, Sessions shows
-one or more.
-Activity can take some time to appear after a conversation. Databricks doesn't
-provide Microsoft Entra user identities, so Active users shows N/A. For
-metric definitions, see Third-party agent observability
-(Frontier).
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Databricks Genie. Then select the product,
+Databricks platform or Azure Databricks, as described in step 1, and select Next.
+On Access, enter the Databricks workspace URL. Then, under
+Sign-in method, choose how the connection signs in:
+Workload identity federation (recommended): This option is selected
+by default. Complete Set up workload identity federation. For Databricks
+platform, enter the application ID that the setup script prints as the
+Client ID. For Azure Databricks, leave Client ID empty unless
+the workspace is in another Microsoft Entra tenant.
+Stored credential: Enter the Client ID and Client secret from
+step 2.
+Select Next. Agent 365 validates the access. Validation confirms that
+Agent 365 can sign in and list Genie agents. It succeeds even if the
+service principal can't access any Genie agents yet. If validation fails,
+see Troubleshoot.
+On Configuration, review the connection name, such as Databricks –
+Analytics workspace. Under Import agents automatically, choose
+Never or On a schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away. New
+connections collect observability data by default.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to Databricks with
+a short-lived token from your organization's Microsoft Entra tenant, so you
+don't need to create or store an OAuth secret. When you select Workload
+identity federation (recommended) on the Access page, the Sign in
+with Microsoft Entra ID card shows the setup for the product that you
+choose.
+Databricks platform
+For Databricks on AWS or Google Cloud, Databricks trusts Agent 365's token
+through a federation policy on a Databricks service principal, and
+exchanges it for a Databricks access token. A setup script creates the
+service principal and its federation policy for you.
+A Databricks account admin completes these steps. Only account admins can
+create federation policies.
+Enter the Databricks workspace URL first, so that the script targets
+that workspace. Then, on the card, select Download setup script. The
+script contains the values that the federation policy checks for your
+organization. None of them is a secret. To read it first, select See
+script.
+Each script is made for one Microsoft 365 organization and one
+workspace. Its file name says which organization it's for. For example,
+the script for the contoso.onmicrosoft.com organization is
+agent365-databricks-setup-contoso.onmicrosoft.com-genie.py.
+If you change the workspace URL, download the script again. If you manage
+more than one Microsoft 365 organization, download the script from the
+admin center of the organization that you're connecting.
+On a computer with a web browser, install Python 3.10 or later and the
+Databricks SDK for Python, and run the script, with the name of the file
+that you downloaded. For example:
+python -m pip install --upgrade databricks-sdk
+python agent365-databricks-setup-contoso.onmicrosoft.com-genie.py
+The script says which organization and workspace it's for, shows what it
+will change, and asks you to confirm. When it asks, sign in as a
+Databricks account admin in the browser window that opens. It then asks
+you to sign in to the workspace with the same account.
+Pick the Genie agents to share, and the permission to share them with. To
+collect activity, choose Can Manage. For what each permission allows,
+see step 3.
+Enter the application ID that the script prints as the Client ID on the
+Access page.
+The setup script:
+Creates a service principal named Agent 365 in your Databricks account,
+or reuses the one from an earlier run. It doesn't create a secret.
+Adds a federation policy that accepts only Agent 365's token from your
+Microsoft Entra tenant.
+Gives the service principal the User permission on the workspace, with
+Workspace access and Databricks SQL access.
+Shares the Genie agents that you pick with the service principal.
+If the existing service principal already trusts Agent 365 from another
+Microsoft 365 organization, the script stops without changing anything.
+This check prevents both organizations from signing in as the same service
+principal. To set up the other organization, run the script that you download
+from its admin center. To connect the workspace to both organizations, run
+the script again with the new service principal name that it suggests, by
+using --name. Then enter the new application ID as the Client ID.
+It's safe to run the script again. It reuses what's already set up. To share
+Genie agents that you create later, run it again, or share them with the
+Agent 365 service principal as described in step 3.
+To set it up without the script, select Set up Databricks without the
+script on the card. Create a service principal, give it the User
+permission on the workspace, and share the Genie agents with it. Then add a
+federation policy to it with the Issuer URL, Subject, and
+Audiences values that the card shows, and leave the subject claim empty.
+Azure Databricks
+For an Azure Databricks workspace in the same Microsoft Entra tenant as your
+Microsoft 365 organization, Agent 365 signs in with its own Microsoft Entra
+application, M365 App Management Service. Azure Databricks accepts the
+token directly, so you don't need a federation policy or a Databricks account
+admin.
+A Databricks workspace admin completes these steps before you select
+Next on the Access page:
+In the Microsoft Entra admin center, go to
+Enterprise apps, find M365 App Management Service, and copy its
+Application ID.
+In the Azure Databricks workspace, select your username, and then select
+Settings > Identity and access. Next to Service principals,
+select Manage > Add service principal > Add new.
+Select Microsoft Entra ID managed, paste the application ID, enter a
+name such as M365 App Management Service (Agent 365), and then select
+Add.
+Check that the service principal has Workspace access and
+Databricks SQL access. Don't make it an admin.
+Share the Genie agents with the service principal, as described in step 3.
+If the Azure Databricks workspace is in another Microsoft Entra tenant, set up
+a service principal with a federation policy instead, as described for
+Databricks platform, and enter its application ID as the Client ID.
+Step 5: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your Genie agents
+and their activity.
+On the Connected platforms page, select the Databricks connection.
+Check the sync status and the number of agents. Agent 365 synchronizes
+every Genie agent that the service principal can access.
+Go to Agents > All agents, and filter Platform by
+Databricks. Synchronized agents also appear in a Databricks cluster
+on the Agent map.
+To check activity, ask a synchronized Genie agent a few questions in
+Databricks, and then sync the connection on demand.
+Open the agent in Agent 365, and select the Activity tab. When
+activity is collected, Sessions shows one or more.
+Activity can take some time to appear after a conversation. Databricks
+doesn't provide Microsoft Entra user identities, so Active users shows
+N/A. For metric definitions, see Monitor third-party agent activity (preview).
+To manage the connection later, see Manage an existing connection.
 Rotate or revoke access
-To rotate the client secret:
+Connections that use workload identity federation have no secret to rotate.
+To rotate the OAuth secret for a stored credential:
 In Databricks, generate a new OAuth secret for the service principal. A
 service principal can have up to five secrets, so you can create the new
 secret before you delete the old one.
-In the Microsoft 365 admin center, open the connection and select Edit.
-Enter the new client secret, select Verify authentication, and then
-save the connection.
+In Agent 365, edit the connection, and replace the client secret.
+Sync the connection on demand to confirm access.
 In Databricks, delete the old secret from the service principal's
 Secrets tab.
 To revoke access:
@@ -195,30 +332,47 @@ To stop access to a specific Genie agent, remove the service principal from
 the Genie agent's sharing settings.
 To stop all access, delete the service principal's OAuth secrets, or remove
 the service principal from the workspace.
+For workload identity federation on Databricks platform, delete the
+Agent 365 service principal's federation policy in the account console, or
+remove the service principal from the workspace.
+For workload identity federation on Azure Databricks, remove the M365
+App Management Service service principal from the workspace.
 Troubleshoot
 Symptom
 Likely cause
 Resolution
-Verify authentication fails
-The client ID or secret is incorrect or includes extra spaces, the secret expired or was deleted, the workspace URL belongs to a different workspace, or the service principal is incorrectly configured
-Copy the values again, generate a new secret if needed, and enter the workspace URL with only the scheme and host. Make sure you're using Databricks-managed service principal.
-Verification succeeds, but no agents or only some agents synchronize
-The service principal can't access the Genie agents, or the agents were shared moments ago
-Share the Genie agents with the service principal or make it a workspace admin. Wait a minute or two, and then select Sync agents.
-Agents don't show instructions or knowledge sources
-The service principal has only Can View permission
-Grant Can Edit or Can Manage on the Genie agent, and then synchronize again.
-Agents synchronize, but Activity shows no sessions
-Collect agent observability data is cleared, the service principal doesn't have Can Manage, nobody has used the agent, or processing is still in progress
-Select Collect agent observability data on the connection, grant Can Manage, interact with the agent, and check again later.
-Genie agents are unavailable in Databricks
-Partner-powered AI features are turned off for the account or workspace
+Validation fails.
+The client ID or secret is wrong or includes extra spaces, the secret expired or was deleted, the workspace URL belongs to another workspace, or the service principal isn't Databricks-managed.
+Copy the values again, generate a new secret if needed, and enter the workspace URL with only the scheme and host.
+Validation fails with Databricks didn't accept the keyless sign-in.
+The service principal doesn't have a federation policy that trusts Agent 365 for your organization, the client ID belongs to another service principal, the service principal is in another Databricks account than the workspace, or the setup script was downloaded from another Microsoft 365 organization's admin center.
+Download the setup script from this organization's admin center for the same workspace: its file name includes your organization's domain. Run it, and enter the application ID that it prints as the Client ID.
+Validation fails with Keyless sign-in worked, but Azure Databricks didn't let Microsoft 365 in.
+The M365 App Management Service application isn't a service principal in the Azure Databricks workspace.
+Add it to the workspace, and share the Genie agents with it, as described in Azure Databricks.
+Validation fails with Keyless sign-in worked, but Azure Databricks didn't return the Genie spaces.
+The Azure Databricks workspace is in another Microsoft Entra tenant than your Microsoft 365 organization.
+Set up a Databricks service principal with a federation policy, as described in Databricks platform, and enter its application ID as the Client ID.
+The workspace URL box says that it's an Azure Databricks URL.
+You chose Databricks platform on the Platform page, but the workspace is in Azure Databricks.
+Select Back, and choose the Azure Databricks product.
+Validation succeeds, but no agents or only some agents appear.
+The service principal can't access the Genie agents, or the agents were shared moments ago.
+Share the Genie agents with the service principal, or make it a workspace admin. Wait a minute or two, and then sync on demand.
+Agents don't show instructions or knowledge sources.
+The service principal has only Can View.
+Grant Can Edit or Can Manage on the Genie agent, and then sync on demand.
+Agents sync, but Activity shows no sessions.
+Observability collection is off, the service principal doesn't have Can Manage, nobody has used the agent, or processing isn't finished.
+Turn on Collect agent observability data, grant Can Manage, interact with the agent, and check again later.
+Genie agents are unavailable in Databricks.
+Partner-powered AI features are off for the account or workspace.
 Ask a Databricks account admin to turn on partner-powered AI features.
-The client secret is lost
-Databricks shows a secret only once
-Generate a new secret and update the connection.
+The client secret is lost.
+Databricks shows a secret only once.
+Generate a new secret, and update the connection.
 Test the credentials outside Agent 365
-If verification keeps failing, a Databricks admin can test the credentials
+If validation keeps failing, a Databricks admin can test the credentials
 directly. Set the DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET
 environment variables, and then request an access token from the workspace.
 Replace <workspace-host> with the host of the workspace URL.
@@ -232,4 +386,9 @@ access_token value, and then list the Genie agents:
 curl --request GET "https://<workspace-host>/api/2.0/genie/spaces" \
 --header "Authorization: Bearer $DATABRICKS_TOKEN"
 Don't save or share the access token.
-For connection issues that aren't specific to Databricks Genie, see Troubleshoot connected platforms.
+For problems that aren't specific to Databricks, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Connect Databricks Unity Gateway
+Monitor third-party agent activity (preview)

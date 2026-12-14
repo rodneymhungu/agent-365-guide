@@ -11,6 +11,21 @@ For new information about Windows Autopilot solutions, see:
 Windows Autopilot device preparation: What's new
 Windows Autopilot: What's new
 You can use RSS to be notified when this page is updated. For more information, see How to use the docs.
+Week of December 7, 2026
+Advanced capabilities (formerly "Microsoft Intune Suite")
+New Remote Help for Windows attended version available
+Remote Help for Windows version 5.2.1284.0 for attended support is now available. This release includes stability and user experience improvements.
+Applies to:
+Windows
+Week of November 30, 2026
+App management
+Install available declarative VPP and LOB apps in Company Portal
+The iOS/iPadOS Company Portal app now supports apps managed through declarative device management (DDM) and assigned as Available for enrolled devices, including both Apple volume-purchased (VPP) apps and line-of-business (LOB) apps. Admins can assign these apps to user groups so users can choose and install them from the Apps tab on their enrolled iPhone or iPad.
+Important
+The iOS/iPadOS Company Portal app itself must be configured as a DDM-managed app to display available DDM app assignments. This requirement applies to both VPP and line-of-business (LOB) apps.
+For more information, see Manage Apple volume-purchased apps and Add an iOS/iPadOS line-of-business app.
+Applies to:
+iOS/iPadOS
 Week of November 16, 2026 (Service release 2611)
 Microsoft Intune Suite
 Share device diagnostics during Remote Help sessions on Windows
@@ -143,11 +158,10 @@ Microsoft Intune now supports maintenance windows for operating system and drive
 For more information, see Policy CSP - Update.
 Applies to:
 Windows
-Configure evaluation frequency for custom compliance scripts on Windows and macOS
-Microsoft Intune now supports configurable evaluation intervals for custom compliance scripts on managed Windows and macOS devices. You can choose intervals of 15 minutes, 30 minutes, or one to eight hours to match your compliance and operational requirements. This flexibility helps you balance compliance responsiveness with device resource use.
+Configure evaluation frequency for custom compliance scripts on Windows
+Microsoft Intune now supports configurable evaluation intervals for custom compliance scripts on managed Windows devices. You can choose intervals of 15 minutes, 30 minutes, or one to eight hours to match your compliance and operational requirements. This flexibility helps you balance compliance responsiveness with device resource use.
 Applies to:
 Windows
-macOS
 Manage Windows Server devices with Microsoft Intune (Insider preview)
 Important
 Windows Server management in Microsoft Intune is for testing and evaluation in nonproduction environments only. Microsoft doesn't support production use of Windows Server management in Intune.
@@ -513,7 +527,7 @@ Android Enterprise corporate owned fully managed (COBO)
 Android Enterprise corporate owned dedicated devices (COSU)
 Android Enterprise corporate-owned devices with a work profile (COPE)
 Activate an eSIM on a corporate-owned Android device
-Microsoft Intune now supports single-device eSIM activation for corporate-owned Android Enterprise devices running Android 15 and later. Turn on Preview new device view, select the device, then select Activate eSIM and enter the carrier activation code. Intune sends the request without first blocking it based on reported eSIM slot capacity and surfaces errors returned by Google. Personally owned work profile devices aren't supported.
+Microsoft Intune now supports single-device eSIM activation for corporate-owned Android Enterprise devices running Android 15 and later. Turn on Preview new device view, select the device, then select Update cellular data plan and enter the carrier activation code in GSMA SGP.22 format. Intune sends the request without first blocking it based on reported eSIM slot capacity and surfaces errors returned by Google. Personally owned work profile devices aren't supported.
 Applies to:
 Android Enterprise corporate owned fully managed (COBO)
 Android Enterprise corporate owned dedicated devices (COSU)

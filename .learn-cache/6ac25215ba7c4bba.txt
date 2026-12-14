@@ -1,115 +1,126 @@
-Third-party agent observability with Microsoft Agent 365 (Frontier)
+Monitor third-party agent activity in Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
 Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
-Important
-This feature is part of Frontier preview program. Frontier connects you directly with Microsoft’s latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities may change over time.
-After you connect a supported third-party platform and synchronize its agents
-into the Microsoft 365 agent registry, Microsoft Agent 365 can collect
-available activity telemetry and present it in a common monitoring experience.
-Use this capability to:
-View third-party agents alongside Microsoft agents.
-Review sessions and executions.
-Investigate exceptions and runtime behavior.
-Analyze operational trends.
-Review available tool and execution activity.
-For platform-specific permissions and telemetry setup, see the relevant
-Connected platforms configuration guide.
-Supported observability platforms
+Preview features are rolling out gradually and might not yet be available in your region.
+After Microsoft Agent 365 synchronizes agents from a connected platform, you
+can see how those agents are used and whether they're working, without
+signing in to each platform. Agent 365 reads the activity telemetry that the
+source platform records and shows it on the agent's Activity tab, next to
+your Microsoft agents.
+Use activity data to:
+Find agents that nobody uses.
+Spot agents that fail often.
+Compare workload across agents and platforms.
+This article covers the day-to-day monitoring task. For what observability is
+and which platforms support it, see
+Observability.
+Before you begin
+Your organization needs a Microsoft E7 or Agent 365 license to see
+Activity tab details for third-party agents.
+You're an Agent 365 AI administrator.
+The platform supports observability. Check the
+Management table.
+The connection has Collect agent observability data turned on. New
+connections collect data by default. See Turn observability data collection on or off (preview).
+The platform administrator turns on telemetry in the source platform.
+Agent 365 doesn't create telemetry. See the next section.
+Prepare each platform
+Each platform records activity in its own service. The platform administrator
+completes this setup once, as part of creating the connection.
 Platform
-Environment
+Where Agent 365 reads activity
+Setup
 Amazon Bedrock
-Agents Classic and AgentCore
+Agents Classic: trace capture. AgentCore: Amazon CloudWatch Logs with Transaction Search.
+Step 3: Turn on activity collection
 Google Vertex AI
-Vertex AI agents
-Anthropic Claude
-Managed Agents
+Cloud Trace, exported to BigQuery through Trace Analytics.
+Turn on telemetry for Vertex AI
+Google Gemini Enterprise
+Gemini Enterprise usage logs in Cloud Logging and Cloud Trace spans linked to BigQuery.
+Turn on telemetry for Gemini Enterprise
+Claude Managed Agents
+Session activity from the Claude API. No extra setup.
+Step 3: Generate test activity
+Databricks
+Genie: Genie agent conversations. The service principal needs Can Manage on each agent.Unity Gateway: MLflow traces in Unity Catalog, or the Unity AI Gateway trace table, read through a SQL warehouse.
+Genie: Step 3: Give the service principal accessUnity Gateway: Grant access to traces
 Salesforce Agentforce
-Agent Builder
-Databricks Genie
-Genie agents
-Observability availability and metric coverage vary by platform.
-Databricks Genie observability is available through the Frontier program.
-Configure data collection
-Agent observability data collection is enabled by default for new connections.
-To disable collection, edit the connection and clear Collect agent
-observability data.
-For connections created before this capability was introduced, collection is
-disabled by default. Edit the connection and select Collect agent
-observability data to enable it.
-Enabling collection doesn't create source telemetry. Configure the source
-platform first:
-Connect Amazon Bedrock
-Connect Google Vertex AI
-Connect Anthropic Claude Managed Agents
-Connect Salesforce Agentforce
-Connect Databricks Genie
+Agentforce session tracing data in Data 360.
+Step 2: Turn on Agentforce session tracing
+Snowflake Cortex
+Cortex Agent traces from Snowflake AI observability events, read through the connection's warehouse. The role needs MONITOR on each agent and USAGE on the warehouse.
+Collect observability data
+Oracle Generative AI Agents
+See the guide.
+Connect Oracle Generative AI Agents
+OpenAI
+Sessions, turns, and traces from the OpenAI Agents API. Trace export must be on for the OpenAI organization.
+Step 3: Verify the connection
+UiPath
+Completed runs of autonomous agents, read with the Traces.Api scope. Conversational agents aren't supported yet.
+Step 1: Create an external application
+Reading telemetry can incur data access or query charges from the source
+platform's provider, for example Google Cloud Logging, Google BigQuery, or
+Amazon CloudWatch. Review the provider's pricing before you turn on
+collection.
 View activity
-Open the Microsoft 365 admin center.
-Open the Microsoft 365 agent registry.
-Select a synchronized third-party agent.
-Select the Activity tab.
-Activity can take time to appear after an agent runs. The delay depends on the
-source platform. Anthropic Claude activity can take 5 to 10 minutes after an
-interaction.
-Activity metrics
+In the Microsoft 365 admin center, go to Agents > All agents.
+To show only third-party agents from one platform, filter Platform by
+the platform name.
+Select an agent, and then select the Activity tab.
+To change the reporting period, adjust the date range. The default is the
+last 30 days.
+Activity doesn't appear immediately after an agent runs. The source platform
+processes telemetry first, and Agent 365 collects it on its next sync. Some
+platforms take longer than others:
+Platform
+Typical delay
+Claude Managed Agents
+10 to 15 minutes after an interaction.
+Google Gemini Enterprise
+15 minutes or more after an interaction. Only conversations that start after you turn on usage logs and trace collection produce activity.
+UiPath
+10 to 15 minutes after a run completes and the connection syncs. The first sync includes runs from the previous 24 hours.
+Salesforce Agentforce
+Up to two hours for the first sessions after you turn on tracing. After that, new sessions appear at the next sync.
+Other platforms
+Activity appears after the source platform processes it and the connection syncs. To see recent activity sooner, sync the connection on demand.
+Understand the metrics for third-party agents
+The Activity tab shows the same metrics for third-party agents as for
+Microsoft agents. For full definitions, see Agent activity. The following table describes
+what changes when the agent comes from a connected platform.
 Metric
-Description
+For third-party agents
 Sessions
-Number of agent sessions in the reporting period. A conversational session begins after user interaction and a new session begins after 30 minutes of inactivity. An autonomous session is initiated by a trigger such as a schedule or another agent.
+Counts conversational sessions and autonomous sessions. A conversational session starts when a user interacts with the agent, and a new session starts after 30 minutes of inactivity. An autonomous session starts from a trigger, such as a schedule or another agent.
 Exceptions
-Number of sessions in the selected date range that had an error.
-Runtime
-Total time, in hours, that agents spend running during the reporting period.
-Users
-Not available for third-party agents when the source platform doesn't provide Microsoft Entra user identities.
-Understand platform differences
-Third-party platforms use different identity systems and telemetry schemas.
-Consequently:
-Active user information might not be available.
-Session, invocation, runtime, exception, and tool-call metrics can remain
-available.
-Identity-based metrics are displayed as unavailable when the source platform
-doesn't provide the required identity signal.
-Agent 365 doesn't infer missing identity information.
-Data and privacy
-Collected observability telemetry is stored and protected in accordance with
-Agent 365's broader observability data handling commitments. Agent 365 stores
-observability data for 30 days, after which it's automatically deleted. Data
-is encrypted at rest and in transit, and is stored in the tenant's default
-geography, consistent with Agent 365's data residency commitments. For the
-full details on what's collected, where it's stored, how long it's retained,
-and applicable compliance commitments, see Data handling, data residency, and
-compliance in Agent 365 observability.
-Specific telemetry fields, ingestion delay, and deletion behavior for
-synchronized activity can still vary by source platform. Confirm
-platform-specific details in the relevant Connected
-platforms configuration guide before communicating
-them to administrators.
-Agent 365 doesn't currently guarantee that connection create, sync, and delete
-actions appear as searchable events in the Microsoft Purview audit log. Use
-the synchronization status and errors on the Connected platforms page for
-operational monitoring. If your organization requires an audit trail for
-connection administration, record these changes through your organization's
-change-management process.
-Troubleshoot observability
-Symptom
-Likely cause
-Resolution
-Agent appears but no activity is shown
-Source telemetry isn't enabled or collection is disabled
-Enable source telemetry and Collect agent observability data, then run the agent.
-Activity is delayed
-Source processing or ingestion is still running
-Wait for the platform-specific processing interval and check again.
-Users are unavailable
-The source platform doesn't provide Microsoft Entra user identities
-Use sessions, exceptions, runtime, and other available metrics instead.
-Agent imports but telemetry is consistently empty
-Connection scope doesn't match the deployed source environment
-Verify the provider account, project, workspace, compartment, or region.
-For other connection and synchronization issues, see Troubleshoot connected platforms.
+Counts sessions that had an error, as reported by the source platform.
+Agent run-time
+Totals the hours that the agent spends running, from the start of a session until the agent finishes its work, as reported by the source platform.
+Active users
+Shows N/A when the source platform doesn't provide Microsoft Entra user identities. For example, Databricks and Salesforce Agentforce show N/A.
+Platforms use different identity systems and telemetry formats, so the
+metrics that are available vary by platform. When a platform doesn't send a
+signal that a metric needs, Agent 365 shows the metric as unavailable. It
+doesn't estimate or infer the missing data.
+Metrics for third-party agents start when your organization activates Agent
+365 licenses. Right after activation, they cover fewer than 30 days.
+Data handling
+Agent 365 keeps observability data for 30 days, and then deletes it
+automatically. For where data is stored and how it's protected, see Data handling, data residency, and compliance in Agent 365 observability.
+When you turn off collection for a connection, Agent 365 stops collecting new
+data. Data that it already collected stays until the 30-day retention period
+ends.
+Troubleshoot activity
+If an agent has no activity, activity is late, or Active users shows
+N/A, see Activity doesn't appear.
+For platform-specific causes, see the Troubleshoot section of the
+platform's configuration guide.
 Related content
 Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Agent activity
 Data handling, data residency, and compliance in Agent 365 observability
-Choose an Agent 365 integration option
+Troubleshoot connected platforms

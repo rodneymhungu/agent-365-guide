@@ -8,38 +8,45 @@ Prerequisites
 For cloud agents, enable security for AI agents, including the Microsoft 365 connector. See Enable security for AI agents using Microsoft Defender.
 To discover local AI agents that run on endpoints, meet the local AI agent discovery prerequisites. Local agents are onboarded separately, and discovery doesn't require you to enable AI agent runtime protection.
 Review AI agent risk and security posture
-Microsoft Defender calculates an agent's risk level from its active risk indicators. Security recommendations identify available actions for improving the agent's posture but are calculated separately from the risk level.
+Review an agent's overall risk together with its exposure, blast radius, risk indicators, and available security recommendations.
 The available risk indicators, recommendations, tabs, and supporting evidence depend on the agent type and the security information available for that agent.
 To review the risk and security posture of AI agents:
 Sign in to the Microsoft Defender portal.
 In the left navigation pane, select Assets > AI agents.
-Select the Agents tab.
+Select the Cloud agents tab.
 The inventory includes the following risk-related columns:
-Risk level: The overall risk level calculated from the agent's active risk indicators.
-Risk indicators: The conditions contributing to the agent's risk level.
+Dynamic agent risk: The overall risk level displayed for the agent.
+Exposure level and Blast radius level: The available assessments of likelihood of compromise and potential impact.
+Exposure indicators: Security conditions associated with the agent's likelihood of compromise.
+Blast radius indicators: Security conditions associated with the potential impact if the agent is compromised.
 Recommendations: The number and severity of active security recommendations for the agent.
-Active alerts: The number and severity of active alerts associated with the agent.
-Use the filter bar to narrow the inventory by properties such as Agent name, Platform, Publish status, Risk level, or Risk indicators.
+Alerts: The number and severity of active alerts associated with the agent.
+Agent names, identifiers, and summary counts in this screenshot are illustrative.
+Sort the Dynamic agent risk column in descending order to review higher-risk agents first.
+Use the filter bar to narrow the inventory by Dynamic agent risk, Runtime level, Exposure level, or Blast radius level. You can also filter by Agent name, Platform, or Status.
+Select an agent's risk value to review its runtime, exposure, and blast-radius levels.
+Don't interpret N/A as an absence of risk or calculate a fallback overall value from exposure and blast radius. See When dynamic agent risk isn't available.
 Select Customize columns to add, remove, or reorder columns in the inventory.
 Select an agent to open its details pane.
 The pane displays the risk and configuration information available for the selected agent.
 Select Open Agent page to review more information about the agent.
 The Overview tab shows the security and configuration information available for the agent, which can include:
-Risk level and active risk indicators
-Agent configuration details
-Identity and authentication information
-Endpoint and user context, when available
-Attack-surface relationships
-Active alerts
-Security recommendations
-Tools
-MCP servers
+Overall risk, runtime, exposure, and blast-radius levels, with associated indicators.
+Agent configuration details.
+Identity and authentication information.
+Endpoint and user context, when available.
+Attack-surface relationships.
+Active alerts.
+Security recommendations.
+Tools.
+Model Context Protocol (MCP) servers.
 Review any additional tabs available for the agent:
 Select Security recommendations to review posture recommendations associated with the agent. Select a recommendation to review its description and supporting evidence on the Overview tab, corrective actions on the Remediation steps tab, and affected agents on the Exposed assets tab.
 Select Incidents and alerts to review security incidents and alerts associated with the agent. Select an incident to open its details pane, or select Open incident page for the full investigation experience.
 The available tabs depend on the agent platform and the security information associated with the agent.
-For details about risk indicators, risk levels, and recommendation logic, see AI agent posture risk in Microsoft Defender.
+For details about overall agent risk, exposure, and blast radius, see Understand AI agent risk in Microsoft Defender. For indicator examples and related recommendations, see AI agent risk indicators and recommendations.
 For more information about investigating agent threats, see Detect and investigate threats to AI agents using Microsoft Defender.
+For investigation and response actions in Microsoft Entra ID Protection, see Investigate agent risk.
 Discover and assess AI agents using Advanced Hunting
 The AgentsInfo table in Advanced Hunting provides an inventory of AI agents and their security-relevant properties.
 Use the table to:
@@ -75,7 +82,7 @@ Attack surface graph
 Not supported
 For general government environment requirements, see Microsoft Defender XDR for US Government.
 Next steps
-AI agent posture risk in Microsoft Defender
+Understand AI agent risk in Microsoft Defender
 Detect and investigate threats to AI agents using Microsoft Defender
 Protect AI agents in real time using Microsoft Defender
 Protect AI assets from emerging threats and vulnerabilities using Microsoft Defender

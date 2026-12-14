@@ -16,7 +16,7 @@ The Contributor role on the Azure subscription.
 At least the Agent ID Developer role in Microsoft Entra ID to create the blueprint and agent identity.
 A Global Administrator available to grant OAuth permissions. If you hold this role, you can complete the workflow in one session. Otherwise, the CLI provides consent URLs to send to a Global Administrator.
 The Application Administrator or Global Administrator role if you change the scenario to use service-to-service (S2S) authentication.
-.NET 8.0 or later.
+.NET 10 or later.
 The Azure CLI, signed in to the tenant and subscription that you want to use.
 The Agent 365 CLI.
 Agent 365 setup uses the Microsoft-managed Agent 365 CLI enterprise application when it's available in your tenant. Its application (client) ID is f54280f4-395e-4ea8-9e48-bf2d4952aa14. If the application isn't available, the CLI looks for a tenant-owned application named Agent 365 CLI. A Global Administrator can create and configure a tenant-owned application from the CLI prompt. For details about the fallback, see Custom client app registration for Agent 365 CLI.

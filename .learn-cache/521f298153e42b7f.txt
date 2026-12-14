@@ -9,8 +9,8 @@ Use the platform's native Agent 365 integration. These agents can appear in the 
 Agents you build with an SDK or framework
 Add the Agent 365 SDK to your agent code for developer-integrated capabilities, such as governed Work IQ tools or notifications.
 Connected agent platforms
-Configure registry synchronization for each platform to import its agents into the Agent 365 inventory.
-All three paths connect agents to Agent 365 and its integrations with Microsoft Entra, Microsoft Defender, Microsoft Purview, and Microsoft Intune. Native integration and registry synchronization don't necessarily provide the same code-level capabilities as the Agent 365 SDK. Platform integrations evolve, so confirm the current platform guidance before changing an integration. See Choose your integration option.
+Set up a connected platform connection for each platform to import its agents into the Agent 365 inventory.
+All three paths connect agents to Agent 365 and its integrations with Microsoft Entra, Microsoft Defender, Microsoft Purview, and Microsoft Intune. Native integration and connected platforms don't necessarily provide the same code-level capabilities as the Agent 365 SDK. Platform integrations evolve, so confirm the current platform guidance before changing an integration. See Choose your integration option.
 How Agent 365 capabilities fit together
 Agent 365 developer integration provides four capabilities. The Agent 365 SDK provides identity, tooling, and notifications. Microsoft OpenTelemetry provides observability:
 Capability
@@ -24,7 +24,7 @@ Invoke governed Work IQ Model Context Protocol (MCP) servers to reach Microsoft 
 Notifications
 Receive and respond to messages from Teams, Outlook, Word comments, and email, like a human participant in Microsoft 365 apps. This capability requires an agent's user account and is available only to tenants participating in the Frontier preview program.
 Important
-Don't use the deprecated Agent 365 Observability SDK for new observability integrations. Use the Microsoft OpenTelemetry Distro. Continue to use the Agent 365 SDK packages for identity, tooling, and notifications.
+Agent 365 SDK 3.0 doesn't publish the Agent 365 Observability SDK packages. Use the Microsoft OpenTelemetry Distro for observability. Continue to use the Agent 365 SDK packages for identity, tooling, and notifications.
 Choose the capabilities that match your agent's requirements rather than adopting the entire SDK surface. Identity, tooling, and notifications use an agent identity blueprint as their Entra foundation. Notifications also require an agent user account. Microsoft OpenTelemetry can use either the agent identity blueprint or a standard Microsoft Entra app registration.
 The SDK is delivered in language-specific packages for Python, JavaScript, and .NET. Install the package or packages for the capabilities you select, then configure the corresponding identity, permissions, and runtime integration. For the available packages, see Agent 365 SDK packages. Install Microsoft OpenTelemetry separately for new observability integrations.
 Compare Microsoft Agent 365 SDK and Microsoft 365 Agents SDK
@@ -67,29 +67,17 @@ Tooling gives the agent governed access to the Microsoft 365 data it needs.
 Observability records the invocation, tool calls, and model inference.
 Your agent then responds in the comment thread.
 Agent 365 SDK packages
-Find the Agent 365 SDK packages in the package managers for the supported languages. If you're upgrading from an earlier version, see Migrate to Microsoft Agent 365 SDK 2.0.
+Find the Agent 365 SDK packages in the package managers for the supported languages. If you're upgrading from an earlier version, see Migrate to Microsoft Agent 365 SDK 3.0.
 Important
-The following tables list the observability packages that are deprecated. Don't use them for new integrations. Use the Microsoft OpenTelemetry Distro, or review the deprecated Agent 365 Observability SDK documentation before migrating an existing integration.
+Starting with SDK 3.0, the following tables don't include observability packages. SDK 2.0 is the last version that publishes the Agent 365 observability packages. Use the Microsoft OpenTelemetry Distro instead. To migrate an existing integration, see Observability packages are removed.
 Python
 JavaScript
 .NET
-You can find the Agent 365 SDK packages for Python on the Python Package Index (PYPI).
+Agent 365 SDK 3.0 includes the following Python packages. If you use the Python Semantic Kernel tooling extension, migrate to the Agent Framework extension before you upgrade.
 Package
 Description
 microsoft-agents-a365-notifications
 Notification and messaging extensions for AI agent applications. Provides utilities for handling agent notifications, lifecycle events, and routing across different channels and subchannels in Microsoft 365 applications.
-microsoft-agents-a365-observability-core
-Deprecated: Legacy telemetry, tracing, and monitoring components for AI agents built on OpenTelemetry. Provides structured spans for agent invocation, tool execution, and LLM inference with context propagation and pluggable exporters. Use the Microsoft OpenTelemetry Distro instead.
-microsoft-agents-a365-observability-hosting
-Deprecated: Legacy hosting components for Agent 365 observability in Python applications. Use the Microsoft OpenTelemetry Distro instead.
-microsoft-agents-a365-observability-extensions-agent-framework
-Deprecated: Legacy observability extensions for Microsoft Agent Framework. Provides OpenTelemetry tracing integration specifically for Agent Framework-based applications. Use the Microsoft OpenTelemetry Distro instead.
-microsoft-agents-a365-observability-extensions-openai
-Deprecated: Legacy observability extensions for OpenAI Agents SDK. Provides OpenTelemetry tracing integration for OpenAI Agents-based applications with automatic instrumentation for agent workflows and tool invocations. Use the Microsoft OpenTelemetry Distro instead.
-microsoft-agents-a365-observability-extensions-langchain
-Deprecated: Legacy observability extensions for LangChain framework. Provides OpenTelemetry tracing integration for LangChain-based AI applications with automatic instrumentation for chains, agents, and tools. Use the Microsoft OpenTelemetry Distro instead.
-microsoft-agents-a365-observability-extensions-semantic-kernel
-Deprecated: Legacy observability extensions for Semantic Kernel framework. Provides OpenTelemetry tracing integration for Semantic Kernel-based applications with automatic instrumentation for kernel functions, plugins, and planners. Use the Microsoft OpenTelemetry Distro instead.
 microsoft-agents-a365-runtime
 Core runtime utilities and environment management for AI agent applications. Provides essential Power Platform API discovery, environment configuration, and authentication scope resolution.
 microsoft-agents-a365-tooling
@@ -100,23 +88,13 @@ microsoft-agents-a365-tooling-extensions-googleadk
 Google Agent Development Kit (ADK) integration for the Microsoft Agent 365 Tooling SDK. Provides MCP (Model Context Protocol) tool registration for Google ADK agents.
 microsoft-agents-a365-tooling-extensions-openai
 OpenAI Agents SDK specific tools and services for AI agent development. Provides MCP (Model Context Protocol) tool registration service for dynamically adding MCP servers to OpenAI Agents SDK-based agents.
-microsoft-agents-a365-tooling-extensions-semantickernel
-Semantic Kernel specific tools and services for AI agent development. Provides MCP (Model Context Protocol) tool registration service for dynamically adding MCP servers to Semantic Kernel-based agents.
 microsoft-agents-a365-tooling-extensions-azureaifoundry
-Azure AI Foundry specific tools and services for AI agent development. Provides MCP (Model Context Protocol) tool registration service for dynamically adding MCP servers to Azure AI Foundry agents.
+Provisions a named Microsoft Foundry prompt agent with delegated MCP connections and invokes a specific version for the signed-in user. See Migrate the Python Foundry tooling extension.
 You can find the Agent 365 SDK packages for JavaScript on NPM.
 Package
 Description
 @microsoft/agents-a365-notifications
 Agent notification services and models for handling user notifications in applications built with the Microsoft Agent 365 SDK. Provides type-safe notification handling for email, Word comments, and other collaboration scenarios.
-@microsoft/agents-a365-observability
-Deprecated: Legacy observability and tracing for Microsoft Agents Agent 365 applications. Provides comprehensive monitoring capabilities for agent invocations, tool executions, and AI model inference calls with seamless Azure Monitor integration. Use the Microsoft OpenTelemetry Distro instead.
-@microsoft/agents-a365-observability-hosting
-Deprecated: Legacy hosting components for Agent 365 observability in Node.js applications. Use the Microsoft OpenTelemetry Distro instead.
-@microsoft/agents-a365-observability-extensions-langchain
-Deprecated: Legacy observability extensions for LangChain.js. Provides automatic OpenTelemetry tracing for LangChain Runnable invocations. Use the Microsoft OpenTelemetry Distro instead.
-@microsoft/agents-a365-observability-extensions-openai
-Deprecated: Legacy observability extensions for the OpenAI Agents SDK. Provides automatic OpenTelemetry tracing for agent execution, function calls, and model interactions. Use the Microsoft OpenTelemetry Distro instead.
 @microsoft/agents-a365-runtime
 Core runtime utilities and services for applications built with the Microsoft Agent 365 SDK. Provides authentication, authorization, and Power Platform API discovery capabilities for building enterprise-ready AI agents.
 @microsoft/agents-a365-tooling
@@ -132,18 +110,6 @@ Package
 Description
 Microsoft.Agents.A365.Notifications
 Provides notification services for agents, including sending and managing messages and alerts.
-Microsoft.Agents.A365.Observability
-Deprecated: Legacy monitoring and telemetry for agent activities, supporting metrics, logging, and tracing. Use the Microsoft OpenTelemetry Distro instead.
-Microsoft.Agents.A365.Observability.Runtime
-Deprecated: Legacy observability runtime components for Microsoft Agent 365 SDK, providing base OpenTelemetry tracing and monitoring functionality for AI agents and tools. Use the Microsoft OpenTelemetry Distro instead.
-Microsoft.Agents.A365.Observability.Hosting
-Deprecated: Legacy observability hosting components for Microsoft Agent 365 SDK. Use the Microsoft OpenTelemetry Distro instead.
-Microsoft.Agents.A365.Observability.Extensions.OpenAI
-Deprecated: Legacy observability support for agents using OpenAI, including tracking and logging of AI interactions. Use the Microsoft OpenTelemetry Distro instead.
-Microsoft.Agents.A365.Observability.Extensions.SemanticKernel
-Deprecated: Legacy Semantic Kernel observability features for enhanced monitoring of semantic operations. Use the Microsoft OpenTelemetry Distro instead.
-Microsoft.Agents.A365.Observability.Extensions.AgentFramework
-Deprecated: Legacy tracing and monitoring for Agent Framework operations. Use the Microsoft OpenTelemetry Distro instead.
 Microsoft.Agents.A365.Runtime
 Core runtime for agent execution, lifecycle management, and orchestration.
 Microsoft.Agents.A365.Tooling
@@ -160,4 +126,5 @@ Agent identity
 Quickstart: Connect an existing agent to Agent 365
 Agent 365 SDK frequently asked questions
 Agent 365 SDK validation checklist
+Migrate to Microsoft Agent 365 SDK 3.0
 Migrate to Microsoft Agent 365 SDK 2.0
