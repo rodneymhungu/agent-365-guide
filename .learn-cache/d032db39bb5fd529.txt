@@ -1,39 +1,193 @@
-Connect Oracle generative AI agents to Microsoft Agent 365
-Use this guide to connect Oracle Cloud Infrastructure generative AI agents to
-Microsoft Agent 365.
-Before you begin
-Before you create the connection:
-Create an OCI group for the service user.
+Connect Oracle Generative AI Agents to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Oracle Cloud Infrastructure (OCI) Generative AI Agents to Microsoft
+Agent 365 so that your agents appear in the agent registry. Each connection
+discovers the agents in one compartment of your OCI tenancy.
+Two people usually share the setup:
+An OCI administrator runs the setup script that Agent 365 generates, or
+creates the service user, API key, and policy.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Oracle Generative AI Agents, complete these steps in order:
+Choose the compartment.
 Create an API-only service user.
-Create an API key pair.
-Get the user OCID, tenancy OCID, fingerprint, region, and compartment
-OCID.
-Grant permission to read the agent resources in the selected compartment.
-Create an API-only service user
-Sign in to the Oracle Cloud Console.
-Select Identity & Security > Domains.
-Open the active identity domain and select User Management > Groups.
-Create a group for the Agent 365 connection.
-Create a service user and assign it to the group.
-Don't set a console password for the service user.
+Grant permissions.
+Create the connection.
+Verify the connection.
+If you use workload identity federation, skip steps 2 and 3. The setup script
+that you run in step 4 creates the service user, group, and policy.
+What the connection supports
+Capability
+Oracle Generative AI Agents support
+Agent ID
+Yes.
+Observability
+Yes.
+Organizational-level support
+Coming soon. Create one connection for each compartment that contains agents.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+Before you begin
+Confirm that the Agent 365 AI administrator can create connections in the
+Microsoft 365 admin center.
+Identify the region and the compartments that contain your agents.
+Sign in to the Oracle Cloud Console with an
+account that can create users, groups, policies, and applications in the
+identity domain.
+Choose a sign-in method:
+Workload identity federation (recommended): An OCI administrator runs
+a setup script in OCI Cloud Shell while you create the connection.
+Agent 365 signs in with its Microsoft Entra ID token and doesn't store an
+API key.
+Stored credential: You need the API key of the service user in step 2.
+For more information, see Step 3: Access.
+Step 1: Choose the compartment
+In OCI, a tenancy contains compartments, and agents run inside compartments.
+Each connection reads the agents in one compartment. Identify the compartment
+that contains your agents.
+When your agents are spread across compartments, create one connection for
+each compartment. Connecting every compartment in the tenancy with one
+connection is coming soon. For more information, see Organizational-level support.
+Step 2: Create an API-only service user
+Complete this step only if you use a stored credential. If you use workload
+identity federation, skip to step 4.
+An OCI administrator completes this step.
+In the Oracle Cloud Console, select Identity & Security > Domains,
+and then open the active identity domain.
+Select User Management > Groups, and create a group for the
+integration, such as agent365-discovery.
+Create a service user, and add it to the group. Don't set a console
+password. The user needs API access only.
 On the service user's page, select API Keys > Add API Key.
-Generate an API key pair and download the private key.
-Grant permissions
-Use a least-privilege policy that grants read access to the agent resources in
-the selected compartment. Grant delete permissions only when administrators
-intend to delete agents or endpoints from Agent 365.
-Create the connection
+Generate an API key pair, and download the private key.
+Copy the values that the connection needs, and share them securely with
+the Agent 365 AI administrator:
+Value
+Where to find it
+Service Account OCID
+The service user's details page.
+Tenancy OCID
+Profile > Tenancy.
+Fingerprint
+The API key, after you add it.
+Private key (PEM)
+The private key file that you downloaded.
+Region
+The region identifier, such as us-chicago-1.
+Compartment OCID
+Identity & Security > Compartments. The compartment that contains your agents.
+Step 3: Grant permissions
+Complete this step only if you use a stored credential. An OCI administrator
+creates a policy that lets the group read Generative AI Agents resources in
+the compartment that you chose:
+Allow group <group-name> to read genai-agent-family in compartment <compartment-name>
+If you create a connection for each of several compartments, you can grant the
+statement in the tenancy instead, so that one policy covers all of them:
+Allow group <group-name> to read genai-agent-family in tenancy
+Grant broader permissions only when administrators intend to delete agents
+or endpoints in OCI by removing them in Agent 365.
+Step 4: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
 Open the Microsoft 365 admin center.
-Select Agents > All Agents.
-In Connected platforms, select Manage.
-Select + Connect a platform and choose Oracle Generative AI Agents.
-Enter the private key, user OCID, tenancy OCID, fingerprint, region, and
-compartment OCID.
-Validate the credentials.
-Save the connection.
-Select Sync agents.
-Revoke access
-Delete the API key to revoke access immediately. For temporary access removal,
-remove the service user from the group. To remove the connection permanently,
-delete the service user after confirming that no other integration uses it.
-For connection issues that aren't specific to Oracle Generative AI Agents, see Troubleshoot connected platforms.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Oracle Cloud Infrastructure, and then select
+Next.
+On Access, enter the Region that contains your agents, such as
+us-ashburn-1. Then, under Sign-in method, choose one of these
+options:
+Workload identity federation (recommended): Complete Set up workload identity federation.
+Stored credential: Enter these values from step 2: Tenancy OCID,
+Compartment OCID, Service Account OCID (the service user's
+OCID), and Fingerprint. In Private key (PEM), upload the
+private key file.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a connection name, such as Oracle –
+Production compartment. Under Import agents automatically, choose
+Never or On a schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to OCI with its
+Microsoft Entra ID token through an identity propagation trust in your OCI
+identity domain. The setup creates the trust, a service user and group, a
+policy, and a confidential application in the identity domain.
+The connection still needs the confidential application's client secret, but
+the secret works only together with Agent 365's Microsoft Entra ID token.
+An OCI administrator who administers the identity domain and can also manage
+policies in the tenancy completes these steps:
+On Access, enter the Identity domain URL, the Tenancy OCID, and
+the Compartment OCID from step 1. To
+find the identity domain URL, in the OCI Console, go to Identity &
+Security > Domains, select the domain, and copy the Domain URL
+on the Domain information tab.
+Select Download setup script. The button is available after you enter
+a valid identity domain URL and compartment OCID.
+The script works only for your Microsoft 365 organization and the
+compartment that you entered, and its file name says so. If you change the
+identity domain URL, the tenancy OCID, or the compartment OCID, download
+the script again.
+In the OCI Console, select the Cloud Shell/Code Editor icon in the
+header, and then select Cloud Shell. On the Cloud Shell menu, select
+Upload, and upload the script.
+Run the script with the name of the file that you downloaded:
+bash agent365-oci-setup-<tenant>.sh
+The script shows what it'll set up and asks you to confirm. To let Agent
+365 delete agents or collect activity for observability, choose those
+options when the script asks. Agent 365 collects activity only if you
+choose that option.
+On Access, enter the Client ID and Client secret that the
+script prints, and then select Next to check the connection. The
+script shows the secret only once and doesn't save it.
+Step 5: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents.
+On the Connected platforms page, select the Oracle connection.
+Check the sync status and the number of agents. Compare the agents with
+the agents in the compartment.
+Open a synchronized agent, and check its metadata.
+To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Connections that use workload identity federation don't use an API key.
+To rotate the API key for a stored credential:
+In OCI, add a new API key to the service user, and note its fingerprint.
+In Agent 365, edit the connection, and replace the Private key and
+Fingerprint.
+Sync the connection on demand to confirm access.
+In OCI, delete the old API key.
+To revoke access:
+To revoke a stored credential immediately, delete the API key.
+To remove access temporarily, remove the service user from the group.
+To remove access permanently, delete the service user after you confirm
+that no other integration uses it.
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+Validation fails with a stored credential.
+The private key doesn't match the fingerprint, or an OCID or the region is wrong.
+Copy the values again from the service user and API key, and confirm the region identifier.
+Validation fails with workload identity federation.
+The setup script didn't finish, it was downloaded from another Microsoft 365 organization's admin center, or a value on Access is wrong.
+Download the setup script from this organization's admin center, and run it again in OCI Cloud Shell. Then check the identity domain URL, client ID, client secret, and OCIDs.
+Validation succeeds, but no agents appear.
+The policy is missing or covers a different compartment, or the Compartment OCID is wrong.
+With a stored credential, create the policy in step 3 for the connection's compartment. With workload identity federation, run the setup script again. Check the Compartment OCID, and then sync on demand.
+Agents in another compartment are missing.
+Each connection reads one compartment.
+Create a connection for each compartment that contains agents.
+For problems that aren't specific to Oracle Generative AI Agents, see
+Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)
+Troubleshoot connected platforms

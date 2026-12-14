@@ -2,7 +2,7 @@ Connect existing agents to Microsoft Agent 365
 As AI agents built on diverse platforms, frameworks, and runtimes proliferate across the enterprise, organizations need a unified way to govern, secure, and observe them all. Whether your agents originate from open-source frameworks, third-party SaaS platforms, or custom in-house development, Microsoft Agent 365 provides a single control plane to bring them under consistent management.
 Agents you build with Microsoft Foundry, Microsoft Copilot Studio, and Agent Builder in Microsoft Copilot are automatically integrated with Microsoft Agent 365. For your existing agents built outside of the Microsoft ecosystem, this guide summarizes the steps to onboard your custom-built agents to the Agent 365 control plane.
 Sync external agents to the registry
-If you have agents built with external platforms such as Amazon Bedrock or Google Vertex AI, you can synchronize them into the Microsoft Agent 365 agent registry for centralized visibility and governance. To get started, see Registry sync in the Agent 365 registry.
+If you have agents built with external platforms such as Amazon Bedrock or Google Vertex AI, you can synchronize them into the Microsoft Agent 365 agent registry for centralized visibility and governance. To get started, see Connected platforms in Microsoft Agent 365.
 Integrate agents with Agent 365 SDK
 Agents built outside the Microsoft ecosystem can use the Agent 365 SDK for identity, notifications, security, and governed access to Microsoft 365 data. Use Microsoft OpenTelemetry for observability.
 Apply policies and access controls
