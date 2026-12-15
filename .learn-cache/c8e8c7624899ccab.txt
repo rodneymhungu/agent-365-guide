@@ -1,26 +1,480 @@
-Connect Snowflake Cortex to Microsoft Agent 365
-Use this guide to connect Snowflake Cortex Agents to Microsoft Agent 365.
+Connect Snowflake Cortex to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Snowflake Cortex Agents to Microsoft Agent 365 so that your agents
+appear in the agent registry. A connection reads the agents in one database
+and schema of a Snowflake account. With workload identity federation, a
+connection can instead read the agents in every database and schema in the
+account.
+Two people usually share the setup:
+A Snowflake administrator creates the service user and role, either by
+running the setup script that Agent 365 generates or by hand. For a stored
+credential, they also set up key-pair authentication.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Snowflake Cortex, complete these steps in order:
+Create a service user and role.
+Set up key-pair authentication.
+Create the connection.
+Verify the connection.
+If you use workload identity federation, skip steps 1 and 2. A setup script
+that you run in step 3 creates the service user and role.
+What the connection supports
+Capability
+Snowflake Cortex support
+Agent ID
+Yes.
+Observability
+Yes. Agent 365 runs its observability queries in the warehouse that the service user uses by default. See Collect observability data.
+Organizational-level support
+Yes, with workload identity federation. Leave Database and Schema blank to connect the entire Snowflake account. A stored credential connects one database and schema.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+Choose a sign-in method
+Agent 365 can sign in to Snowflake in two ways:
+Sign-in method
+How Agent 365 signs in
+What Agent 365 stores
+Workload identity federation (recommended)
+Agent 365 signs in as a Snowflake service user with a short-lived Microsoft Entra ID token from your tenant. A Snowflake administrator runs a setup script in a Snowsight SQL worksheet while you create the connection. The script creates a service user that trusts only Agent 365.
+Nothing. Agent 365 doesn't store a password, key pair, or access token.
+Stored credential
+Agent 365 signs in as a Snowflake service user with an RSA key pair.
+The private key that you upload.
+Use workload identity federation unless your organization requires key-pair
+authentication. Workload identity federation uses no secret, so you don't
+create, share, rotate, or risk leaking one. For more information, see Step 3: Access.
 Before you begin
-Before you create the connection:
-Obtain the Snowflake account identifier.
-Identify the database and schema where the agents are created.
-Create a Snowflake user.
-Configure RSA key-pair authentication for that user.
-Obtain the private key required by the connection.
-To find the account identifier, in the Snowflake account menu select View Account Details.
-For information about creating agents, see Snowflake Cortex Agents.
-For information about configuring RSA key-pair authentication, see Key-pair authentication and key-pair rotation.
-Create the connection
+Confirm that the Agent 365 AI administrator can create connections in the
+Microsoft 365 admin center.
+Get the Snowflake account identifier. In Snowflake, open the account menu,
+and then select View Account Details.
+Decide what the connection covers. With workload identity federation, you
+can connect the entire account, or one database and schema. With a stored
+credential, you connect one database and schema. The database and schema
+must already exist. Agent 365 and the setup script don't create them. For
+more information, see Cortex Agents.
+Identify the warehouse that Agent 365 uses. Agent 365 runs its sync and
+observability queries in this warehouse, on your Snowflake compute. An
+X-Small warehouse is enough. You don't enter the warehouse in the admin
+center. For workload identity federation, you add it to the setup script.
+For a stored credential, make it the service user's default warehouse.
+Ask a Snowflake administrator who has the ACCOUNTADMIN role to complete
+the Snowflake steps in this article. For one database and schema, the
+USERADMIN and SECURITYADMIN roles are also enough. Connecting the
+entire account requires ACCOUNTADMIN.
+If your Snowflake account uses network policies, allow Agent 365's outbound
+IP addresses. For the list, see Network requirements.
+Required permissions
+Whichever sign-in method you use, grant these privileges to the default role
+of the Snowflake user that Agent 365 signs in as. For workload identity
+federation, the setup script grants them to AGENT365_ROLE.
+Privilege
+What Agent 365 uses it for
+USAGE on the warehouse
+Running sync and observability queries. For workload identity federation, the setup script also makes this warehouse the default warehouse of AGENT365_SERVICE. For a stored credential, make it the service user's default warehouse.
+USAGE on the database and the schema
+Listing databases and agents
+USAGE and MONITOR on each agent
+Listing and describing agents (USAGE), and reading their observability events (MONITOR)
+USAGE on each managed Model Context Protocol (MCP) server
+Discovering the managed MCP servers in the schema
+The SNOWFLAKE.CORTEX_USER database role
+Using Cortex features and reading observability events. Snowflake grants this role to PUBLIC by default. If you revoked it from PUBLIC, grant it to the user's default role.
+For one database and schema, the setup script grants these privileges on all
+current and future agents and managed MCP servers in the schema. For the
+entire account, it grants them in every database in the account. To limit
+Agent 365 to specific agents, skip those grants and grant USAGE and
+MONITOR on each agent instead. The script includes commented examples.
+Snowflake doesn't report missing privileges when Agent 365 lists agents. If a
+privilege is missing, the connection verifies successfully but synchronizes no
+agents.
+Step 1: Create a service user and role
+If you use workload identity federation, skip this step and step 2. The setup script in Set up workload identity federation creates
+the service user and role for you.
+A Snowflake administrator completes this step. Create a dedicated role and a
+service user for the integration, and give the role access to the database
+and schema that contain your agents. Replace <database>, <schema>, and
+<warehouse> with your values. Agent 365 runs its queries in the service
+user's default warehouse.
+CREATE ROLE agent365_role;
+GRANT USAGE ON DATABASE <database> TO ROLE agent365_role;
+GRANT USAGE ON SCHEMA <database>.<schema> TO ROLE agent365_role;
+CREATE USER agent365_user TYPE = SERVICE DEFAULT_ROLE = agent365_role
+DEFAULT_WAREHOUSE = <warehouse>;
+GRANT ROLE agent365_role TO USER agent365_user;
+Then grant agent365_role the other privileges in Required permissions, such as USAGE on the warehouse and
+USAGE and MONITOR on the agents.
+Step 2: Set up key-pair authentication
+A Snowflake administrator completes this step for a stored credential. Skip
+it if you use workload identity federation.
+Generate a private key and a public key:
+openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
+openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
+Assign the public key to the service user. Paste the contents of
+rsa_key.pub without the header and footer lines:
+ALTER USER agent365_user SET RSA_PUBLIC_KEY = '<public-key>';
+Share the private key file, rsa_key.p8, securely with the Agent 365 AI
+administrator.
+For more information, see Key-pair authentication and key-pair rotation.
+Step 3: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
 Open the Microsoft 365 admin center.
-Select Agents > All Agents.
-In Connected platforms, select Manage.
-Select + Connect a platform and choose Snowflake Cortex.
-Enter the account identifier, database, schema, Snowflake user, and private
-key.
-Validate the credentials.
-Save the connection.
-Select Sync agents.
-Verify the connection
-Review the synchronization status and confirm that the expected Cortex Agents
-appear in the Microsoft 365 agent registry.
-For connection issues that aren't specific to Snowflake Cortex, see Troubleshoot connected platforms.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Snowflake AI, and then select Next.
+On Access, enter the Account identifier. Then enter what the
+connection covers:
+To connect one database and schema, enter the Database and
+Schema that contain your agents.
+To connect the entire account, leave Database and Schema blank.
+This option is available only with workload identity federation.
+Enter both the database and the schema, or leave both blank. Agent 365
+doesn't check that the database and schema exist.
+Then choose a Sign-in method:
+Workload identity federation (recommended): This option is selected
+by default. Complete Set up workload identity federation. You set the warehouse
+that Agent 365 uses in the setup script.
+Stored credential: Authentication method shows RSA key.
+Enter the Snowflake user, such as agent365_user. Under Private
+key, select Browse, and choose the rsa_key.p8 file from step 2. Agent 365 uses the user's
+default warehouse.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a Connection name, such as Snowflake –
+Sales agents. Under Import agents automatically, choose Never or
+On a schedule, and then choose Daily or Weekly and the time.
+For details, see Synchronize agents. Select
+Next.
+On Review, check the details, including the account
+identifier, the database and schema or Entire account, and the
+Sync schedule. Then select Connect.
+Agent 365 creates the connection and starts the first sync right away. The
+first sync can take several minutes. If you chose Never, which the
+connection details show as Manual, later syncs run only when someone
+selects Sync. To see the result of each sync, open the connection, and
+select the Sync history tab.
+Important
+Connections to the same Snowflake account can't overlap. Each schema can
+have only one connection, and a connection to the entire account must be
+the only connection to that account. These rules apply to both sign-in
+methods. You can't change a connection's account after you create it.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to Snowflake with a
+short-lived token from your organization's Microsoft Entra tenant, so
+Agent 365 doesn't store a Snowflake password, key pair, or access token. A
+Snowflake service user accepts the token only when these three values match
+the values stored on the user:
+Value
+What it identifies
+Example
+Issuer
+Your Microsoft Entra tenant
+https://sts.windows.net/<tenant-id>/
+Subject
+The Agent 365 service principal in your tenant
+<service-principal-object-id>
+Audience
+The Agent 365 application for Snowflake
+<application-id>
+The admin center puts the exact values for your tenant in the setup script,
+so you don't need to look them up.
+You can create more than one workload identity federation connection to the
+same Snowflake account, either one connection to the entire account or one
+connection for each database and schema. All of them share one service user.
+For details, see Connect more databases and schemas in the same account.
+When you select Workload identity federation (recommended) on the
+Access page, the Sign in with Microsoft Entra ID card appears. A
+Snowflake administrator completes these steps:
+Enter the Account identifier first. To connect one database and
+schema, also enter the Database and Schema, which must already
+exist. To connect the entire account, leave them blank. The setup script
+grants access to what you enter.
+On the card, select Download setup script. The script contains the
+values that the service user trusts. None of them is a secret. To see the
+values, expand Values the service user trusts.
+Each script is made for one Microsoft 365 organization and what the
+connection covers, and its file name says which. For example, for the
+contoso.onmicrosoft.com organization, the script for the AGENTS.PUBLIC
+schema is
+agent365-snowflake-setup-contoso.onmicrosoft.com-schema-agents.public.sql,
+and the script for the entire account is
+agent365-snowflake-setup-contoso.onmicrosoft.com-account.sql. If you
+change the database or schema after you download the script, the card asks
+you to download it again. If you manage more than one Microsoft 365
+organization, download the script from the admin center of the
+organization that you're connecting.
+In the script, replace the warehouse placeholder, <warehouse>, with the
+name of the warehouse that runs your agents, such as COMPUTE_WH.
+Agent 365 runs its sync and observability queries in this warehouse.
+In Snowsight, open a SQL worksheet, and run the script with the
+ACCOUNTADMIN role. For one database and schema, you can instead use
+roles that can create users and roles and grant privileges on the
+database. If a GRANT statement fails because the database or schema
+doesn't exist, correct the name on the Access page, download the
+script again, and run it again.
+Back on the Access page, select Next to check the connection.
+The setup script:
+Creates the AGENT365_ROLE role and the AGENT365_SERVICE service user.
+The user's workload identity is TYPE = OIDC, with the issuer, subject,
+and audience that the card shows. The user signs in only with workload
+identity federation, and AGENT365_ROLE is its default role.
+Grants the role USAGE on the warehouse in the script, and makes that
+warehouse the default warehouse of AGENT365_SERVICE. The service user has
+one default warehouse, which every workload identity federation connection
+to the account shares.
+For one database and schema, grants USAGE on the database and schema,
+USAGE and MONITOR on all current and future agents in the schema, and
+USAGE on all current and future managed MCP servers in the schema.
+For the entire account, grants the same privileges in every standard
+database in the account, except the SNOWFLAKE and
+SNOWFLAKE_SAMPLE_DATA databases. Shared databases are skipped. The script
+reports how many databases it granted access to, and lists any database
+that failed.
+USAGE lets Agent 365 list, describe, and run the agents. MONITOR lets it
+read their observability events.
+Run the setup script again in these cases:
+You create a database, and the connection covers the entire account.
+Snowflake has no future grants for databases that don't exist yet, so the
+script grants access only to the databases that exist when it runs.
+You want Agent 365 to use another warehouse. Replace the warehouse
+placeholder with the new warehouse before you run the script.
+To limit access to some agents or MCP servers, follow the comments in the
+script, which show the grants for individual objects. To run an agent, the
+role also needs access to the objects that its tools use, such as semantic
+views, Cortex Search services, and procedures.
+Agents also need the SNOWFLAKE.CORTEX_USER database role, which Snowflake
+grants to PUBLIC by default. If your account revoked it from PUBLIC, grant
+it to AGENT365_ROLE with the ACCOUNTADMIN role. The script includes the
+command as a comment.
+The service user's workload identity looks like this example:
+CREATE USER IF NOT EXISTS AGENT365_SERVICE
+TYPE = SERVICE
+DEFAULT_ROLE = AGENT365_ROLE
+WORKLOAD_IDENTITY = (
+TYPE = OIDC
+ISSUER = 'https://sts.windows.net/<tenant-id>/'
+SUBJECT = '<service-principal-object-id>'
+OIDC_AUDIENCE_LIST = ('<application-id>')
+);
+If you create or edit the service user yourself, keep these rules in mind:
+Use TYPE = OIDC, not TYPE = AZURE.
+Copy the issuer exactly, including the trailing /. Snowflake matches the
+issuer exactly.
+Copy the subject exactly. Snowflake matches the subject exactly, including
+letter case.
+Enter only the application ID, a globally unique identifier (GUID). Don't
+add an api:// prefix.
+The script uses CREATE ... IF NOT EXISTS, so running it again keeps an
+existing AGENT365_SERVICE user as it is, even when a script from another
+Microsoft 365 organization created it. The script's first statement shows
+which Microsoft 365 organization and which database and schema it's for. To
+replace the user's values, run ALTER USER AGENT365_SERVICE SET WORKLOAD_IDENTITY = ( ... ) with the values that the card shows.
+Optionally, to let AGENT365_SERVICE sign in only with tokens from your
+Microsoft Entra tenant, uncomment the authentication policy at the end of the
+script, and choose a schema that you manage for the policy. The policy looks
+like this example:
+CREATE AUTHENTICATION POLICY IF NOT EXISTS <database>.<schema>.AGENT365_KEYLESS_POLICY
+AUTHENTICATION_METHODS = ('WORKLOAD_IDENTITY')
+WORKLOAD_IDENTITY_POLICY = (
+ALLOWED_PROVIDERS = (OIDC)
+ALLOWED_OIDC_ISSUERS = ('https://sts.windows.net/<tenant-id>/')
+);
+ALTER USER AGENT365_SERVICE SET AUTHENTICATION POLICY <database>.<schema>.AGENT365_KEYLESS_POLICY;
+If your account has an account-level authentication policy that limits sign-in
+methods, confirm that it allows WORKLOAD_IDENTITY for AGENT365_SERVICE.
+For more information, see Workload identity federation
+in the Snowflake documentation.
+Connect more databases and schemas in the same account
+To sync agents from every database and schema in one Snowflake account,
+create one connection to the entire account. Leave Database and
+Schema blank, and run the setup script for the entire account.
+To sync agents from only some databases or schemas, create one connection
+for each database and schema instead. You can't combine the two approaches:
+a connection to the entire account must be the only connection to that
+account.
+All workload identity federation connections from your tenant to the same
+account share the AGENT365_SERVICE user and AGENT365_ROLE role.
+Snowflake allows only one user per issuer and subject in an account, and
+every connection from your tenant uses the same issuer and subject.
+For each extra database and schema:
+Create the connection as described in step 3, and enter the new database and schema.
+Download the setup script for the new database and schema, and run it. The
+script's CREATE ROLE IF NOT EXISTS and CREATE USER IF NOT EXISTS
+statements don't change the existing role and user. The script does set
+the user's default warehouse, which all the connections share, so if you
+put a different warehouse in the script, it becomes the default for every
+connection.
+In the admin center, select Next to check the connection, and then
+finish creating it.
+Step 4: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents.
+On the Connected platforms page, select the Snowflake connection.
+Check that Authentication method shows Workload identity federation
+or the stored credential, depending on the sign-in method that you chose.
+Check that the sync status shows Succeeded, and check the number of
+agents. If a sync fails, select the Sync history tab to see the failed
+items.
+Compare the agents with the Cortex Agents in the account, or in the
+database and schema. To find them in the agent registry, go to Agents >
+All agents, and filter Platform by Snowflake AI.
+To manage the connection later, see Manage an existing connection.
+Collect observability data
+Agent 365 reads the traces of your Cortex Agents from Snowflake AI
+observability events during each sync. It runs these queries in the default
+warehouse of the Snowflake user that it signs in as, on your Snowflake
+compute. Agent 365 reads metadata only, such as the model, token
+counts, tool names, and identifiers. It doesn't read prompts, responses, tool
+arguments, or error messages.
+Observability needs these privileges on the connection user's default role,
+which the setup script grants for workload identity federation:
+USAGE on the warehouse.
+USAGE and MONITOR on each agent.
+The SNOWFLAKE.CORTEX_USER database role.
+Agent 365 reads a run only when it's at least 30 minutes old, and then on the
+next sync, so the data can take longer to appear, plus processing time.
+Agent 365 skips agents that the role can't monitor. If the warehouse is
+missing or the role can't use it, observability data isn't collected.
+The data appears in the agent's Activity tab and in Agent Map. In
+Microsoft Defender advanced hunting, the CloudAppEvents table includes the
+agent's events, such as InvokeAgent, InferenceCall, and
+ExecuteToolBySDK. For more information, see Monitor third-party agent activity (preview).
+Agent details that Agent 365 syncs
+Agent 365 syncs the same agent details regardless of which sign-in method you use.
+Agent detail in Agent 365
+Synced
+Source in Snowflake
+Name
+The agent's profile display name, or the agent name if the profile has no display name
+Description
+The agent's comment
+Created and Last modified
+The date that the agent was created. Agent 365 uses this date for both values.
+Database and schema
+The database and schema that contain the agent
+Endpoint, orchestration model, instructions, and tools
+Yes, when enriched registration is on
+The agent's endpoint URL and its specification
+Creator
+Not available
+Owner
+Not available
+Publisher
+Not available
+Last used
+Not available
+Agent 365 leaves Creator, Owner, Publisher, and Last used
+empty for Snowflake Cortex Agents. This behavior is expected for two reasons:
+Snowflake's agent APIs don't return a creator, a person who owns the agent,
+usage data, or a publisher.
+In Agent 365, the creator and owner must be Microsoft Entra users. In
+Snowflake, an agent's owner is a role, such as ACCOUNTADMIN, not a person,
+and Snowflake users aren't Microsoft Entra identities.
+Agent 365 identifies each agent by its Snowflake account, database, schema,
+name, and creation time. If you rename an agent, or drop it and create it
+again, Agent 365 treats it as a new agent. In testing, restoring a dropped
+agent with UNDROP didn't restore it in Agent 365.
+Switch an existing connection to workload identity federation
+You can't change the sign-in method of an existing connection. Connections to
+the same account can't overlap, so delete the key-pair connection before you
+create a workload identity federation connection that covers the same
+database and schema, or the entire account.
+Warning
+When you delete a connection, Agent 365 removes every agent that the
+connection registered from the Microsoft 365 agent registry. The new
+connection adds them again when it syncs.
+To switch a key-pair connection to workload identity federation:
+In the Microsoft 365 admin center, delete the key-pair connection.
+Create a connection that uses workload identity federation to the same
+account, and enter the same database and schema, or leave them blank to
+connect the entire account. For steps, see step
+3.
+After the first sync finishes, confirm that the agents appear in the
+registry. For details, see step 4.
+In Snowflake, remove the public key from the old user, or drop the user if
+nothing else uses it:
+ALTER USER agent365_user UNSET RSA_PUBLIC_KEY;
+Rotate or revoke access
+Connections that use workload identity federation have no secret to rotate.
+To rotate the key pair for a stored credential:
+Generate a new key pair, and assign the new public key to the user's
+second key slot:
+ALTER USER agent365_user SET RSA_PUBLIC_KEY_2 = '<new-public-key>';
+In Agent 365, edit the connection, and replace the private key.
+Sync the connection on demand to confirm access.
+Remove the old public key:
+ALTER USER agent365_user UNSET RSA_PUBLIC_KEY;
+To revoke access, remove the user's public keys, or disable the user:
+ALTER USER agent365_user SET DISABLED = TRUE;
+For workload identity federation, stop the AGENT365_SERVICE user from
+signing in. Either remove its workload identity, or delete the user:
+ALTER USER AGENT365_SERVICE UNSET WORKLOAD_IDENTITY;
+DROP USER AGENT365_SERVICE;
+Run only one of the two commands. If other connections share
+AGENT365_SERVICE, they also stop working.
+To disconnect Snowflake completely, revoke access, and then delete the
+connection in the Microsoft 365 admin center. Deleting the connection removes
+every agent that the connection registered from the Microsoft 365 agent
+registry. It doesn't change anything in Snowflake.
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+Validation fails.
+The account identifier or user name is wrong, or the private key doesn't match the public key assigned to the user.
+Check the values, and confirm the public key with DESCRIBE USER agent365_user.
+Validation fails with Snowflake refused the keyless sign-in.
+The account identifier is wrong, the setup script didn't finish in that account, or an earlier run created AGENT365_SERVICE with other values, for example a script that was downloaded from another Microsoft 365 organization's admin center.
+Check the account identifier. Download the setup script from this organization's admin center: its file name includes your organization's domain. Run it. Compare the ISSUER, SUBJECT, and OIDC_AUDIENCE_LIST of the user's workload identity with the card's values. Check that the issuer includes the trailing /, the subject uses the correct letter case, and the audience has no api:// prefix. If they differ, replace them with ALTER USER AGENT365_SERVICE SET WORKLOAD_IDENTITY.
+Validation fails because Microsoft Entra ID didn't issue a token.
+A temporary Microsoft Entra ID issue.
+Try again later. If the problem continues, use a stored credential, and contact Microsoft support.
+A GRANT statement in the setup script fails because the database or schema doesn't exist.
+The database or schema doesn't exist, or you entered the wrong name on the Access page.
+Create the database and schema in Snowflake, or correct the name on the Access page. Download the script again, and run it again.
+The setup script fails on the warehouse statements.
+The script still has the <warehouse> placeholder, or the warehouse name isn't valid.
+Replace the placeholder with the warehouse name, and run the script again. Unquoted names start with a letter or an underscore and contain only letters, digits, underscores, and dollar signs.
+Creating the service user fails because another user already has the same workload identity.
+Another Snowflake user in the account already trusts your tenant's issuer and the Agent 365 subject. Snowflake allows only one user per issuer and subject in an account.
+Use the existing user. Grant its default role the privileges for the new database and schema. For details, see Connect more databases and schemas in the same account.
+Sign-in fails after you add an authentication policy.
+The policy doesn't allow WORKLOAD_IDENTITY or the OIDC provider.
+Update the policy to allow WORKLOAD_IDENTITY, the OIDC provider, and your tenant's issuer.
+You can't create the connection because it overlaps another connection.
+Another connection already covers the same schema, or a connection to the entire account already exists. A connection to the entire account must be the only connection to that account.
+Use the existing connection, or delete it first. To change a connection's sign-in method, see Switch an existing connection to workload identity federation.
+The Database and Schema show an error.
+You entered only one of them.
+Enter both the database and the schema, or leave both blank to sync every database and schema in the account. With a stored credential, enter both.
+Validation succeeds, but no agents appear.
+The role can't access the database, schema, or agents, or the connection uses a different database or schema.
+Grant the privileges in Required permissions, and check the connection's database and schema. Then select Sync. Snowflake returns an empty list, not an error, when a grant is missing.
+Agents in another schema are missing.
+The connection covers one database and schema.
+Create a connection for each database and schema that contains agents, or replace the connections with one connection to the entire account. See Connect more databases and schemas in the same account.
+Agents in a new database are missing from a connection to the entire account.
+The setup script grants access only to the databases that existed when it ran.
+Run the setup script again, and then select Sync.
+A sync fails with an error about the account details or an agent's creation time.
+Agent 365 couldn't read the account's region and locator, or an agent's creation time, which it needs to identify agents. Agent 365 fails the sync instead of registering agents with incomplete identifiers.
+Select Sync to try again. If the problem continues, check the failed items in Sync history, and contact Microsoft support.
+No observability data appears.
+Runs are less than 30 minutes old, the user has no default warehouse or the role can't use it, or the role lacks MONITOR on the agent.
+Wait for the next sync after the run is 30 minutes old. Check the user's default warehouse, and grant the privileges in Collect observability data.
+Snowflake records rejected sign-ins in the account's LOGIN_HISTORY view.
+The USER_NAME column is empty for rejected workload identity sign-ins.
+For problems that aren't specific to Snowflake Cortex, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)
+Troubleshoot connected platforms
+Workload identity federation (Snowflake)
+Snowflake Cortex Agents

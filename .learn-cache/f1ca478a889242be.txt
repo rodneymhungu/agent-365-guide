@@ -1,20 +1,60 @@
-Connect Salesforce Agentforce to Microsoft Agent 365
-Use this guide to connect Salesforce Agentforce to Microsoft Agent 365 and to
-collect Agentforce session activity for
-third-party agent observability.
+Connect Salesforce Agentforce to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Salesforce Agentforce to Microsoft Agent 365 so that your Agentforce
+agents appear in the agent registry, along with their session activity. Each
+connection reads one Salesforce org, or several orgs that you add to it.
+Two people usually share the setup:
+A Salesforce administrator creates the external client app, or runs the
+setup script that Agent 365 generates, and turns on session tracing.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Salesforce Agentforce, complete these steps in order:
+Create an external client app.
+Turn on Agentforce session tracing.
+Create the connection.
+Verify the connection.
+If you use workload identity federation, skip step 1. A setup script that you
+run in step 3 creates the external client app.
+What the connection supports
+Capability
+Salesforce Agentforce support
+Agent ID
+Yes.
+Observability
+Yes. Turn on session tracing in step 2.
+Organizational-level support
+Yes. One connection discovers the active agents in one Salesforce org. To discover agents in several orgs with one connection, choose Entire organization when you create the connection.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
-Ask a Salesforce administrator to complete the Salesforce steps in this
-article.
-Confirm that Einstein Generative AI and Agentforce are turned on in the
+Confirm that Einstein generative AI and Agentforce are turned on in the
 Salesforce org.
 To collect activity, confirm that Data 360 (formerly Data Cloud) is
 available in the org.
-Create a Salesforce external client app
+Choose a sign-in method:
+Workload identity federation (recommended): A Salesforce
+administrator runs a setup script with the Salesforce CLI while you create
+the connection. The script deploys an external client app that accepts
+only Agent 365's token from your tenant. Agent 365 doesn't store a
+secret.
+Stored credential: You need the consumer key and consumer secret of
+the external client app in step 1.
+For more information, see Step 3: Access.
+Step 1: Create an external client app
+If you use workload identity federation, skip this step. The setup script in
+Set up workload identity federation
+deploys its own external client app, named Agent 365, which needs no
+consumer secret.
+A Salesforce administrator completes this step. The app's Run As user is
+the identity that Agent 365 uses to read agents and activity.
 In Salesforce, select Setup, and then search for App Manager.
-Open External Client App Manager, and then select
-New External Client App.
+Open External Client App Manager, and then select New External
+Client App.
 Enter an app name and a contact email.
 Select Enable OAuth, and enter a Callback URL, such as
 https://login.salesforce.com/services/oauth2/success.
@@ -28,80 +68,206 @@ then select Create.
 On the app's Policies tab, select Edit. Under OAuth Policies,
 turn on Enable Client Credentials Flow.
 Set Run As to an active user who has API access, and then select
-Save. To collect activity, this user must also be able to query
+Save. To collect activity, this user must also be able to query the
 Data 360 data space.
 On the app's Settings tab, expand OAuth Settings, select
-Consumer Key and Secret, and record the consumer key and consumer
-secret. Then copy the Current My Domain URL from Setup >
-My Domain.
-Turn on Agentforce session tracing
-Agent 365 collects Agentforce activity from Agentforce Session Tracing data in
-Data 360. Turn on tracing before agents run. Sessions that run while tracing is
-off aren't recorded and can't be collected later.
-If Data 360 isn't set up, go to Setup > Data 360 Setup
-(Data Cloud Setup in some orgs), and select Get Started.
-Provisioning can take up to an hour.
+Consumer Key and Secret, and copy the consumer key and consumer
+secret.
+In Setup > My Domain, copy the Current My Domain URL.
+Share the My Domain URL, consumer key, and consumer secret securely with
+the Agent 365 AI administrator.
+Step 2: Turn on Agentforce session tracing
+A Salesforce administrator completes this step. Agent 365 reads Agentforce
+activity from session tracing data in Data 360. Skip this step if you only
+need the agent list.
+Important
+Turn on tracing before agents run. Sessions that run while tracing is off
+aren't recorded and can't be collected later.
+If Data 360 isn't set up, go to Setup > Data 360 Setup (Data
+Cloud Setup in some orgs), and select Get Started. Setup can take up
+to an hour.
 In Setup, search for Installed Packages, and confirm that
-Salesforce Standard Data Model is version 1.130 or later. To upgrade it,
-see Set Up Agentforce Session Tracing.
+Salesforce Standard Data Model is version 1.130 or later. To upgrade
+it, see Set Up Agentforce Session Tracing.
 In Setup, search for Einstein Generative AI, and then select
 Einstein Audit, Analytics, and Monitoring Setup.
-Turn on Agentforce Session Tracing if it isn't already on. If you're
-prompted for a data space, select default.
+Turn on Agentforce Session Tracing. If you're asked for a data space,
+select default.
 Turn on Agent Platform Tracing and Audit and Feedback.
-Create the connection
+Step 3: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
 Open the Microsoft 365 admin center.
-Select Agents > All Agents.
-In Connected platforms, select Manage.
-Select + Connect a platform and choose Salesforce Agentforce.
-Enter the My Domain URL without a path, the consumer key, and the consumer
-secret.
-Validate the credentials.
-Save the connection.
-Select Sync agents.
-New connections collect observability data by default. If you created the connection before observability was available, edit it and select
-Collect agent observability data.
-Verify the connection and activity
-Open the connection, and confirm that synchronization succeeded and that the
-expected agents appear.
-Run a conversation with an active agent. For example, in Agentforce Builder,
-use the Preview panel in Live Test mode, and note the session ID.
-(Optional) In the Data 360 app, open Data Explorer, and select the
-enabled data space, Data Model Objects, and AI Agent Session.
-Confirm that a row exists for the session ID.
-In the Microsoft 365 admin center, open the connection and select
-Sync agents. Agent 365 collects new sessions each time the connection
-syncs.
-In Agents > All Agents, open the agent, select Activity, and
-confirm that Sessions is at least 1.
-The first sessions after you turn on tracing can take up to two hours to reach
-Data 360. If Sessions is still 0, wait a few minutes and sync again.
-Active users shows N/A because Agentforce sessions don't include
-Microsoft Entra identities.
-In some cases, Data 360 doesn't refresh data streams on a schedule. In the
-Data 360 app, open Data Streams, open each Agentforce session tracing
-stream, and select Refresh Now.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Salesforce AgentForce, and then select
+Next.
+On Access, under Connect to, choose Single organization or
+Entire organization. For a single org, enter its Domain URL, such
+as https://contoso.my.salesforce.com, without a path. For several orgs,
+see Connect several orgs. Then choose a
+Sign-in method:
+Workload identity federation (recommended): This option is selected
+by default. Complete Set up workload identity federation.
+Stored credential: Enter the Consumer Key and Consumer
+Secret of the external client app from step 1.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a connection name, such as Salesforce –
+Production org. Under Import agents automatically, choose Never
+or On a schedule. Agent 365 also collects new sessions at each sync.
+For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away. New
+connections collect observability data by default.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to Salesforce with
+a short-lived token from your organization's Microsoft Entra tenant. Your
+org's token endpoint exchanges it for a Salesforce access token, so Agent 365
+doesn't store a consumer secret. A token exchange handler, an Apex class in
+your org, accepts the token only when it comes from Agent 365 in your tenant.
+When you select Workload identity federation (recommended) on the
+Access page, the Sign in with Microsoft Entra ID card appears. A
+Salesforce administrator completes these steps:
+On a computer with bash, such as macOS, Linux, or Git Bash on Windows,
+install the Salesforce CLI
+(sf) and jq. You also need a Salesforce admin account in the org.
+On the card, select Download setup script. The script contains the
+values that the handler checks. None of them is a secret. To see the
+values, expand Values the handler checks.
+Each script is made for one Microsoft 365 organization, and its file name
+says which. For example, the script for the contoso.onmicrosoft.com
+organization is agent365-salesforce-setup-contoso.onmicrosoft.com.sh. If
+you manage more than one Microsoft 365 organization, download the script
+from the admin center of the organization that you're connecting.
+Run the script, with the name of the file that you downloaded and the
+org's My Domain URL. For example:
+bash agent365-salesforce-setup-contoso.onmicrosoft.com.sh https://contoso.my.salesforce.com
+The script says which Microsoft 365 organization it's for, shows what it's
+going to deploy, and asks you to confirm. Sign in to the org as a
+Salesforce admin in the browser window that opens. Then enter the username
+of the integration user that Agent 365 signs in as.
+When the script finishes, it prints the My Domain URL and the consumer key.
+On the Access page, enter them in Domain URL and Consumer Key,
+and then select Next to check the connection.
+The consumer key isn't a secret. It identifies the external client app, like
+an application ID.
+The integration user does the same job as the Run As user in step 1: Agent 365 reads agents and
+activity as this user. Use a dedicated, active user that has API access,
+rather than a person's account. To collect activity, this user must also be
+able to query the Data 360 data space. Session tracing in step 2 still applies.
+The setup script deploys these components to the org, and then assigns the
+permission set to the integration user:
+Component
+Name
+Purpose
+External client app
+Agent 365 (Agent365)
+The app that Agent 365 signs in to. It allows only the token exchange flow, with the api scope, for users who have the permission set. It doesn't need a secret.
+Apex class
+Agent365TokenExchangeHandler
+Checks Agent 365's token, and returns the integration user.
+Apex test class
+Agent365TokenExchangeHandlerTest
+Tests the handler. Production orgs need Apex test coverage to deploy Apex.
+Permission set
+Agent 365 keyless sign-in (Agent365_Keyless_Sign_In)
+Lets the integration user use the app. It has no other permissions.
+Remote site setting
+Agent365_Microsoft_Entra_ID
+Lets the handler read Microsoft Entra ID's signing keys from https://login.microsoftonline.com.
+Token exchange handler
+Agent365
+Turns on the Apex class for the app. It runs as the integration user, and never creates users or contacts.
+Running the script again is safe. It updates the same components, and the
+consumer key stays the same. Run it again after you change the integration
+user, or if the values on the card change. To use an org that the Salesforce
+CLI is already signed in to, set the AGENT365_SF_TARGET_ORG environment
+variable to the org's alias or username, instead of passing the URL.
+If the org's token exchange handler already lets Agent 365 from another
+Microsoft 365 organization sign in, the script stops without changing
+anything, because deploying would end that organization's sign-in. If you
+meant to set up the other organization, run the script that you download from
+its admin center.
+If the browser sign-in fails with OAUTH_APPROVAL_ERROR_GENERIC, the org
+blocks connected apps that you didn't install. In Setup, open Connected
+Apps OAuth Usage, select Install next to Salesforce CLI, and then
+run the script again.
+Connect several orgs
+If you chose Entire organization under Connect to, run the setup
+script once in each org that you want to connect. Each org gets its own
+external client app and consumer key. On the Access page, enter each
+org's My Domain URL and Consumer Key. To add another org, select
+Add organization.
+By using workload identity federation, you don't need a private key or
+integration usernames for the orgs. In each org, Agent 365 acts as the
+integration user that you picked when you ran the script in that org.
+Step 4: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents and
+their activity.
+On the Connected platforms page, select the Salesforce connection.
+Check the sync status, and confirm that the expected active agents appear.
+Run a conversation with an active agent. For example, in Agentforce
+Builder, use the Preview panel in Live Test mode, and note the
+session ID.
+(Optional) In the Data 360 app, open Data Explorer, and then select
+the data space, Data Model Objects, and AI Agent Session. Confirm
+that a row exists for the session ID.
+Sync the connection on demand. Agent 365 collects new sessions each time
+the connection syncs.
+Open the agent in Agent 365, select Activity, and confirm that
+Sessions is at least 1.
+The first sessions after you turn on tracing can take up to two hours to
+reach Data 360. If Sessions is still 0, wait a few minutes, and then sync
+again. Active users shows N/A because Agentforce sessions don't
+include Microsoft Entra identities.
+Data 360 doesn't always refresh data streams on a schedule. If sessions
+don't appear, open Data Streams in the Data 360 app, open each
+Agentforce session tracing stream, and select Refresh Now.
+To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Connections that use workload identity federation have no secret to rotate.
+To rotate the consumer secret for a stored credential:
+In Salesforce, generate a new consumer secret for the external client app.
+In Agent 365, edit the connection, and replace the consumer secret.
+Sync the connection on demand to confirm access.
+To revoke access, disable or delete the external client app, or remove API
+access from the Run As user.
+For workload identity federation, remove the Agent 365 keyless sign-in
+permission set from the integration user, or turn off the Agent365 handler
+in Setup > Identity > Token Exchange Handlers. To remove the setup
+completely, also delete the Agent 365 external client app.
 Troubleshoot
 Symptom
 Likely cause
 Resolution
-Credential validation fails
-The client credentials flow isn't turned on in both the app settings and OAuth Policies, Run As isn't set, or the URL isn't the My Domain URL
+Validation fails.
+The client credentials flow isn't turned on in both the app settings and OAuth Policies, Run As isn't set, or the URL isn't the My Domain URL.
 Correct the app and the URL. A new app can take a few minutes to accept the flow.
-An agent doesn't appear after synchronization
-The agent isn't active, or the Run As user can't access it
-Activate the agent in Agentforce Builder, check the Run As user's permissions, and sync again.
-Agentforce Session Tracing isn't available
-Data 360 isn't provisioned, Agentforce is off, or Salesforce Standard Data Model is earlier than 1.130
-Complete Turn on Agentforce session tracing.
-A session doesn't appear in Data 360
-Tracing was off during the conversation, or the data stream hasn't refreshed
-Run a new conversation after tracing is on. In Developer Edition orgs, select Refresh Now on the data streams.
-A session appears in Data 360, but Activity is empty
-Collection is off, the connection hasn't synced since the conversation, tracing uses another data space, or the Run As user can't query Data 360
-Select Collect agent observability data, sync again, and give the Run As user access to it, for example with the Data Cloud Architect (formerly Data Cloud Admin) permission set.
-Revoke access
-Revoke access by disabling or deleting the Salesforce external client app,
-rotating the consumer secret, or removing the API access of the Run As
-user.
-For connection issues that aren't specific to Salesforce Agentforce, see Troubleshoot connected platforms.
+Validation fails with Salesforce refused the keyless sign-in.
+The setup script didn't finish in that org, the consumer key is wrong, the integration user is inactive or doesn't have the Agent 365 keyless sign-in permission set, or the setup script was downloaded from another Microsoft 365 organization's admin center.
+Download the setup script from this organization's admin center: its file name includes your organization's domain. Run it in the org, pick an active integration user, and enter the consumer key that the script prints. The script assigns the permission set.
+The setup script's sign-in fails with OAUTH_APPROVAL_ERROR_GENERIC.
+The org blocks connected apps that aren't installed. New orgs do this by default.
+In Setup, open Connected Apps OAuth Usage, select Install next to Salesforce CLI, and run the script again.
+An agent doesn't appear.
+The agent isn't active, or the Run As user can't access it.
+Activate the agent in Agentforce Builder, check the Run As user's permissions, and then sync on demand.
+Agentforce Session Tracing isn't available.
+Data 360 isn't set up, Agentforce is off, or Salesforce Standard Data Model is earlier than version 1.130.
+Complete step 2.
+A session doesn't appear in Data 360.
+Tracing was off during the conversation, or the data stream hasn't refreshed.
+Run a new conversation after tracing is on. If needed, select Refresh Now on the data streams.
+A session appears in Data 360, but Activity is empty.
+Observability collection is off, the connection hasn't synced since the conversation, tracing uses another data space, or the Run As user can't query Data 360.
+Turn on Collect agent observability data, sync on demand, and give the Run As user access to Data 360, for example with the Data Cloud Architect permission set.
+For problems that aren't specific to Salesforce Agentforce, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)

@@ -2,10 +2,11 @@ Overview of the Tools page in Microsoft 365 admin center
 The Tools page in the Microsoft 365 admin center provides a centralized view of the AI-powered tools available in your organization, including plugins, skills, Model Context Protocol (MCP) servers, and connectors. Use this page to monitor tool availability, manage access, and help ensure compliance with organizational policies. For more information about how plugins extend Microsoft Copilot, see Plugins hub on Microsoft Learn.
 Use the Registry tab to discover and manage tools available in your tenant. Use the Requests tab to review and approve user requests for tools.
 For more information about managing tools, see the following articles:
-Manage plugins, skills, and MCP servers.
-Manage gateway.
-Govern tools with Microsoft Agent 365 and Azure API Management (preview).
-Bring your own (BYO) MCP server.
+Manage plugins, skills, and MCP servers
+Tools Gateway overview
+Connect a GitHub Enterprise tool catalog (preview)
+Govern tools with Microsoft Agent 365 and Azure API Management (preview)
+Bring your own (BYO) MCP server
 Key concepts
 The Tools page brings together several types of tools that agents can use. The following table describes each tool type:
 Tool type
@@ -18,6 +19,12 @@ MCP servers
 Standardized servers that expose tools and resources an agent can dynamically discover and use.
 Connectors
 Connections to external systems and data sources. The Connectors view shows Power Platform connector usage; manage connector policies in the Power Platform admin center.
+Connect tool catalogs and gateways (preview)
+Important
+This feature is part of Frontier preview program. Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
+From Agents > Tools, select Manage connected tools > Add connections. Choose Tool catalog > GitHub to import repository assets, or Gateway to connect a supported gateway.
+These connection experiences are rolling out gradually and might not yet be available in your region.
+For enrollment guidance, see Preview Agent 365 features through the Frontier program.
 View the tools registry
 Sign in to the Microsoft 365 admin center.
 In the left navigation pane, select Agents > Tools > Registry.
@@ -33,6 +40,7 @@ Unblock
 Restores access to a previously blocked tool.
 These actions don't apply to the Power Platform connector usage view, which provides visibility only. To block, allow, or govern a Power Platform connector, select View in Power Platform on the connector's overview page. For details, see View Power Platform connector usage (preview).
 Blocking a plugin doesn't block associated MCP servers or connectors that other plugins use. For the effects of blocking plugins and their components, see Block a plugin or skill.
+Deletion support depends on the item type and source. For supported procedures, see Delete a plugin or skill and Delete a BYO MCP server. Don't treat these actions as deleting a remote service or revoking its credentials.
 Microsoft Agent 365 provides administrative controls for supported tools. Copilot Studio and Power Platform can have separate controls for their components. An approval or block doesn't necessarily apply across all products or connected components.
 Filters
 The agent tools registry can contain a large and diverse inventory of tools. Filter the list to narrow the view to the agent tools you want to focus on.
@@ -50,12 +58,19 @@ Description
 Name
 The tool's display name, such as Microsoft Teams MCP Server.
 Status
-Shows whether the tool is Available or Blocked.
+Shows whether the tool is Available, Blocked, or Not available.
 Type
 Shows the tool category, such as MCP Server.
 Publisher
 Shows the publisher, such as Microsoft for first-party tools.
 For MCP servers, registration approval and required Microsoft Entra consent are separate steps. The server becomes available to agent-building surfaces only after consent is granted. For details, see Review and approve MCP requests.
+MCP server activity insights (preview)
+Important
+This feature is part of Frontier preview program. Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
+This feature is rolling out gradually and might not yet be available in your region.
+MCP server activity insights cover the last 30 days and include top agents, total calls, and exceptions. Use these insights to review MCP server usage and investigate activity that needs attention.
+To view these insights, go to Agents > Tools, select an MCP server, and then select the Activity tab.
+For the existing Defender-based monitoring procedure and its coverage limits, see Monitor and observe MCP server activity.
 View Power Platform connector usage (preview)
 Important
 This feature is in preview.

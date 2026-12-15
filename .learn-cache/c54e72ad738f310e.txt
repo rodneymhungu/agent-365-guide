@@ -31,8 +31,8 @@ Update every Agent 365 SDK package in your project to version 2.0 at the same ti
 Python
 JavaScript
 .NET
-pip install --upgrade microsoft-agents-a365-notifications microsoft-agents-a365-tooling microsoft-agents-a365-runtime
-Add any other Agent 365 packages that your agent uses, such as tooling extensions, to the same command.
+python -m pip install --upgrade "microsoft-agents-a365-notifications>=2,<3" "microsoft-agents-a365-tooling>=2,<3" "microsoft-agents-a365-runtime>=2,<3"
+Use the same >=2,<3 range for any other Agent 365 packages your agent uses.
 npm install @microsoft/agents-a365-notifications@^2 @microsoft/agents-a365-tooling@^2 @microsoft/agents-a365-runtime@^2
 Add any other Agent 365 packages that your agent uses, such as tooling extensions, to the same command.
 dotnet add package Microsoft.Agents.A365.Notifications --version 2.0.0
