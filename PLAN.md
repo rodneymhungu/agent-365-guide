@@ -40,9 +40,12 @@ the four status moves and merges after the first.
   60 days; the policy's page says notify at 60, disable at 90, delete at 455,
   and the guide follows the page. Rodney to confirm the GA tier when he
   merges.
-- **FinOps, reviewed and parked.** Rodney, 15 December: review the pages,
-  add nothing yet, he is thinking about how FinOps fits the site. The review
-  is below, under "FinOps pages".
+- **FinOps, decided: out of scope.** Rodney, 15 December: FinOps is not for
+  security and compliance engineers, so the site does not cover it, but
+  those readers should know what it is. 2.1 carries one paragraph that says
+  what FinOps is, names Cost Management and Business Analytics, and stops
+  there. No chapter 6 section. See Out of scope; the page review is below
+  for reference.
 - **Screenshots from Learn, done.** Three of Learn's five Dynamic agent risk
   screenshots are in: the Cloud agents and Local agents inventories in 7.3 and
   one agent's risk summary in 7.1.
@@ -113,8 +116,8 @@ in `images/manifest.json` and a row in `images/README.md`.
 
 ### FinOps pages, reviewed 15 December
 
-Nothing from this review is in the guide. It is input for Rodney's decision
-on how FinOps fits the site.
+Kept for reference. Rodney decided on 15 December that FinOps is out of
+scope; the guide carries one orientation paragraph in 2.1 and nothing more.
 
 What Learn has:
 
@@ -152,22 +155,13 @@ Where the guide stands against this:
 - 2.1 carries two licence rows and one paragraph, and the board has
   `business-analytics` (Frontier) and `cost-management` (early preview, tier
   unconfirmed). Both rows still match the service description.
-- One note is out of date. The board note on `business-analytics` says the
-  Copilot-licence condition from the Ignite post is not on Learn. Learn's
-  introduction page sets its own condition, 50 Copilot licences. Left as is,
-  because Rodney asked for no FinOps changes yet; it is a one-line fix.
+- The board note on `business-analytics` said the Copilot-licence condition
+  from the Ignite post was not on Learn. Learn's introduction page sets its
+  own condition, 50 Copilot licences; the note and the 2.1 paragraph now say
+  so.
 - `cost-management` stays early preview. Learn's pages read as a shipped
   product, with no preview label, but no release-notes entry says GA, so the
   tier is Rodney's call.
-
-Ways to include it, for Rodney to weigh. The ranking is Claude's view:
-
-1. A section in chapter 6, "Spending policies as a control", limited to the
-   six facts above. Smallest, and it keeps the guide about controls.
-2. Its own page, like `licensing.html`, for people who search for Agent 365
-   cost management. The 14 December digest already asks for a second
-   indexable page.
-3. Leave it at the licence rows and the board, and link out.
 
 ## Where Rodney left off, 28 November 2026
 
@@ -353,16 +347,10 @@ it is still open.
    stacked on the one before, so its diff shrinks as the earlier ones merge.
    After the last one merges, the live page shows the 11 October review
    date.
-9. **Candidate for a later focus 2 week: spending policies in chapter 6.**
-   Microsoft's September What's new post describes cost management in
-   Agent 365: spending policies that cap credits per group and restrict
-   which models and effort levels a group may use, across Copilot Cowork,
-   WorkIQ, Code and Copilot Managed Runtime, with Copilot Studio agents in
-   October. Decision of 11 October: in scope for the spending policy, as a
-   guardrail on a runaway agent and an allow-list of models, as one section
-   in chapter 6 plus a 4.1 row; out of scope for the Consumption Dashboard's
-   value reporting. Wait for a Learn page before writing it; the post is
-   blog-only today.
+9. **Closed on 15 December 2026: spending policies in chapter 6.** The
+   11 October decision put a spending policy section in chapter 6 once a
+   Learn page existed. Learn has the pages now, and Rodney decided not to
+   write it: FinOps is out of scope. See Out of scope.
 
 ## Target
 
@@ -433,9 +421,10 @@ Decided by Rodney, with the date, so nobody re-opens these by accident.
 
 | Since | Topic | Decision |
 |---|---|---|
+| 15 December 2026 | FinOps: Agent 365 Cost Management and Business Analytics | Out of scope. Rodney: it is not for security and compliance engineers, but they need to know what it is. The guide keeps one paragraph in 2.1 (what FinOps is, the two products, who they are for, and that a user at a spending limit loses access), the two licence rows in the 2.1 table and the two board rows. No section on spending policies, no 4.1 row, no page of its own. Drift pull requests that touch the usage-based billing or Business Analytics pages need no prose beyond keeping that paragraph and the two board notes true. This replaces the 11 October row below. |
 | 21 September 2026 | Microsoft 365 Government Community Cloud (GCC, G7) availability | Out of scope. GCC is a United States programme and this guide's readers are not in it. The service description's "GCC Availability" column is not tracked and chapter 2 carries no GCC caveat. Reopen only if a reader asks for it explicitly, through an issue. Drift pull requests that mention GCC changes can be merged without adding prose. |
 | 10 November 2026 | Business use cases for agents (Frontier) | Partly. The Use case classification setting is in 6.4: it is on by default, classifies agent sessions, and an administrator can turn it off, which a compliance engineer needs to know. The adoption, duplication and return-on-investment reporting built on the classifications is out of scope, for the same reason as the Consumption Dashboard. Added by Claude in a pre-merge review; Rodney to confirm or remove. |
-| 11 October 2026 | Cost management and the Consumption Dashboard | Partly. Spending policies (credit caps and model allow-lists per group) are in scope as a chapter 6 section once a Learn page exists; see item 9 above. The Consumption Dashboard's credits-to-value reporting is out of scope: a finance report, not a control a security or compliance engineer deploys. Reopen only if a reader asks. |
+| 11 October 2026 | Cost management and the Consumption Dashboard | Replaced on 15 December 2026 by the row above. As decided then: partly. Spending policies (credit caps and model allow-lists per group) are in scope as a chapter 6 section once a Learn page exists; see item 9 above. The Consumption Dashboard's credits-to-value reporting is out of scope: a finance report, not a control a security or compliance engineer deploys. Reopen only if a reader asks. |
 | 6 October 2026 | FedRAMP and other US federal authorisations | Out of scope, for the same reason as GCC: the guide is for commercial customers in Europe and worldwide, and no European buyer decides on FedRAMP. The 5 October drift run added a FedRAMP High sentence to 2.1; it was taken out before merging. The drift prompt now names GCC and FedRAMP as out of scope, so future runs note them in CHANGES.md without editing prose. Data residency and the EU Data Boundary stay in 5.6. |
 
 ## Log
@@ -446,6 +435,7 @@ Newest first. One line per item shipped, with the pull request.
 |---|---|---|---|
 | 15 December 2026 | 3 | Four statuses follow Learn's labels, in their own pull request as the guard asks: `registry-sync` GA to preview, `third-party-observability` Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early preview to preview. Two sentences in 5.4 trimmed to match. None moves to GA. Prepared for Rodney, who decides by merging. | #101 |
 | 15 December 2026 | 3 | Drift runs of 30 November, 7 and 14 December reviewed as one, each edit checked on the live Learn page and kept, with nine corrections. 2.1: Learn's sentence says extending Microsoft security features to agents requires Microsoft 365 E7, then that Agent 365 is included in E7 and sold as an add-on; the run had written "E7 or Agent 365". 5.3: the one-hour lag is no longer on Learn and went. 5.4: the sentence saying the badge follows Learn's preview label went, because the guard had put the tier back; the observability page's name and the Frontier wording corrected; changelog asides about what Learn used to say removed. 7.1: the ninety-day retention of detections is no longer on Learn and went; the registry page asks for E7 or Agent 365 to view agent risk where the Entra page asks for E7, and the section now says so. 7.3: the indicator list followed the retired page and now follows Learn's examples by dimension. Review date 15 December. Checked and unchanged: the agent map page, which the run could not reach, loads. No tier moved; four wait on Rodney. | #100, which supersedes #96 |
+| 15 December 2026 | 2 | FinOps decided out of scope by Rodney. 2.1 gains one paragraph: what FinOps is, Cost Management and Business Analytics in a sentence each, that both sit with the budget owner, and that a user at a spending limit loses access until the next month. The `business-analytics` board note now gives Learn's condition of 50 Copilot licences. Out of scope table and item 9 updated. | #100 |
 | 15 December 2026 | 3 | Entra's what's new, at Rodney's request. 6.6: Agent ID lifecycle policies (three rules, three actions, priority, licence), the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection and eligible Azure resource roles for agents in PIM. 7.1: Conditional Access policy plans; Dynamic permissions, which has a Learn page, so only Dynamic Conditional Access stays announced direction. Five status rows added: `agent-lifecycle-policies` GA on the November 2026 what's new entry, the other four preview. Six changelog-voice flags from the writing review applied, approved by Rodney. FinOps pages reviewed and not added; the review is at the top of this file. | #100 |
 | 15 December 2026 | Images | Dynamic agent risk from Learn. 7.3: the Cloud agents inventory in place of the details pane screenshot, which Learn removed, with three callouts, and the Local agents inventory beside it. 7.1: one agent's risk summary. The 7.3 strip's first label is "Before 22 November". Tenant captures put off to the Christmas design review; the shot list is at the top of this file. Checked in the browser at desktop width. | #100 |
 | 29 November 2026 | Images | Stale images, the rest of the 28 November check. 5.1: the registry and overview screenshots replaced with two newer ones from Learn's Agent registry page that show the Connected platforms card under its current name; Learn's own two still say Registry sync. 5.3: the Risk details pane in place of the overview card, which moved to 5.1. 5.4: the SDK diagram removed, since Learn swapped it for an unlabelled one and the chapter 4 map draws the same routes. 6.5: the tools registry in its current layout, with cards by tool type. 5.5: the discovery caption says the capture's title still reads preview. Not replaced: the Shadow AI deck slide (Learn has no screenshot) and the exposure map deck slide (tenant name and AWS account number to confirm). Checked at 375 and 1440 pixels. | this pull request |
