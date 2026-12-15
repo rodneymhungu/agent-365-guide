@@ -7,6 +7,96 @@ the section "How an agent picks this up" at the bottom.
 
 Started 21 September 2026. Reviewed every Monday alongside the weekly digest.
 
+## Where Rodney left off, 15 December 2026
+
+Read this first when you come back. One branch, `drift-15-december`, carries
+everything from 15 December; merging it also closes the drift pull request
+(#96), because its commit is in it. It is pushed and waits for Rodney to
+publish by 18 December.
+
+- **Drift, 30 November to 14 December.** Three weekly runs in one pull
+  request: 41 of 90 cited pages changed. Every edit was checked on the live
+  Learn pages on 15 December and kept, with nine corrections; see the log.
+  Dynamic agent risk is on Learn in preview and now runs through 5.3, 7.1
+  and 7.3; Connected platforms lists eleven platforms, all in public preview.
+- **Four statuses wait on Rodney.** `guard_tiers.py` reverted them, so the
+  branch moves none: `registry-sync` GA to preview, `third-party-observability`
+  Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early
+  preview to preview. Learn labels all four a preview. Until they move, 5.4
+  shows a GA badge beside a sentence that says Learn calls it a public
+  preview. They go in their own pull request, as the guard asks.
+- **Screenshots from Learn, done.** Three of Learn's five Dynamic agent risk
+  screenshots are in: the Cloud agents and Local agents inventories in 7.3 and
+  one agent's risk summary in 7.1.
+- **Screenshots from a tenant, put off.** Rodney, 15 December: no time to
+  capture now; they belong to a design review of the whole site over the
+  Christmas period, a review and not a revamp, where he gathers a good set of
+  captures for everything that is missing. The shot list below is the start
+  of that list. Until then 5.3 keeps the earlier Risk details pane, captioned
+  as the previous interface, and 7.1, 6.7 and 7.2 keep their deck slides.
+- **The 7.3 strip no longer needs new wording.** Its first label reads
+  "Before 22 November" in place of "Until now". After 23 December the "Your
+  move" step is history; reword it in the Christmas review.
+- **The feed post is still a draft.** `distribution/2026-11-28-linkedin-post.md`
+  leads with the 23 December deadline, so it goes out before then or gets a
+  new lead. The digests since 30 November carry a newer draft.
+- **Numbers.** 11, 14 and 6 visitors in the three weeks; see the table. The
+  last week was all direct, with the licence table (2.1) ahead of chapter 10
+  for the first time, which is why the 14 December digest names focus 1.
+- **Not done, from the drift report.** Entra's what's new lists Agent ID
+  lifecycle policies as GA, with a policy that disables agent identities
+  inactive for 60 days (6.6), and previews of just-in-time Azure resource
+  access in PIM, Conditional Access policy plans, hard deletion protection
+  and dynamic permissions; none is in the guide. New Learn pages not yet
+  cited: Databricks Unity Gateway, the GitHub Enterprise tool catalogue,
+  network requirements, and the Agent 365 Admin plugin. 7.4 words its licence
+  as "Plan 2, Microsoft 365 E5, and Agent 365 or E7" where Learn lists the
+  four as alternatives; left for Rodney to confirm. `own-identity`,
+  `shadow-ai-page` and `local-agents-page` stay Frontier though Learn's
+  Frontier page no longer lists them.
+
+### Shot list: Dynamic agent risk
+
+For the Christmas design review. Dynamic agent risk is one risk level shown
+in four portals, so the captures should follow one agent through all four.
+Pick an agent that acts under its own identity (Copilot Studio or Foundry),
+because agents that act on behalf of a user get no overall level. The tenant
+needs Microsoft 365 E7: the Entra page says Dynamic agent risk requires it.
+Checked on Learn on 15 December.
+
+Learn has these, CC BY 4.0, no capture needed. All five sit under
+`defender-xdr/security-for-ai/media/ai-agent-risk-assessment/`. Three went in
+on 15 December.
+
+| Learn image | Shows | Status |
+|---|---|---|
+| `agent-inventory-risk-levels.png` | Defender, Cloud agents tab: Dynamic agent risk, exposure level, blast radius level and indicator columns | In 7.3 as `learn-xdr-risk-inventory`, in place of `learn-xdr-agent-details` |
+| `agent-dynamic-risk-summary.png` | One agent: High runtime risk, Medium exposure, Low blast radius | In 7.1 as `learn-xdr-risk-summary` |
+| `local-agent-inventory-risk-levels.png` | Defender, Local agents tab with risk levels and device and user indicators | In 7.3 as `learn-xdr-risk-local` |
+| `agent-recommendation-details-evidence.png` | A recommendation with related indicators and evidence | Not used; optional for 7.3 |
+| `agent-risk-recommendations.png` | Three recommendations with severity and indicators | Not used; optional for 7.3 |
+
+Learn has no screenshot of these, so each needs a capture from a tenant.
+The same review takes the two captures open since 29 November: the Shadow AI
+page in 5.5, and the exposure map in 5.5 once its tenant name and AWS account
+number are confirmed as cleared.
+
+| Capture | Portal and path | For |
+|---|---|---|
+| Risky agents report, the list with risk level and risk state | Entra admin centre, ID Protection, Risky agents | 7.1, new |
+| Risky agent details: overall risk, exposure, blast radius, runtime risk and the evidence | The same report, one agent selected | 7.1, in place of `deck-s125` (2 September, before Dynamic agent risk) |
+| Conditional Access policy with the agent risk condition | Entra admin centre, Conditional Access | 7.1, only if the label on `deck-s124` has changed from Agent risk (Preview) |
+| Registry risk column and the risk pane for one agent | Microsoft 365 admin centre, Agents, All agents, Registry | 5.3, in place of `learn-mac-risk-details`, which shows an interface Learn has dropped |
+| AI observability list with agent risk levels | Purview, Data Security Posture Management | 6.7, in place of `deck-s085` |
+| One agent's risk profile | Purview, the same agent | 7.2, in place of `deck-s088` |
+| An agent showing N/A overall with exposure and blast radius filled in | Defender, Cloud agents tab, an Agent Builder or SharePoint agent | 7.3, only if the Learn inventory image does not already show one |
+
+Not checked: whether the Purview Learn pages carry a current screenshot that
+would save the two Purview captures. `learn-entra-risky-agents.png` is in
+`images/` and used nowhere; the Learn page it came from no longer has
+images. Each new capture needs demo data cleared for publication, an entry
+in `images/manifest.json` and a row in `images/README.md`.
+
 ## Where Rodney left off, 28 November 2026
 
 Read this first when you come back. The guide is current to 28 November and
@@ -235,6 +325,9 @@ week's focus.
 | 2 November 2026 | 15 | direct 10, LinkedIn 3 | From the 9 November digest. No post. Chapter 10 took 11 of the 15. |
 | 9 November 2026 | 29 | LinkedIn 22 (web 21, app 1), direct 5, Teams 2 | From the 16 November digest. 14 visitors on 10 November; all 29 opened chapter 10, with 2.1 next at 5. Source: the 10 November feed post with the status board image, confirmed by Rodney on 28 November. |
 | 16 November 2026 | 6 | LinkedIn 6, direct 1, github.com 1 | From the 23 November digest. No post. Chapter 10 most opened. The Ignite update went live on 18 November. |
+| 23 November 2026 | 11 | LinkedIn 8, direct 2, Bing 1, rodneymhungu.com 1 | From the 30 November digest. No post that week. Chapter 10 most opened (12), then 2.1 (3). |
+| 30 November 2026 | 14 | LinkedIn 13, direct 7 | From the 7 December digest, whose referrer counts add to more than its visitor count. No post. Chapter 10 most opened (20). |
+| 7 December 2026 | 6 | direct 6 | From the 14 December digest. No post. 2.1 most opened (6), ahead of chapter 10 (4) for the first time. |
 
 ## The weekly rotation
 
@@ -279,6 +372,8 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 15 December 2026 | 3 | Drift runs of 30 November, 7 and 14 December reviewed as one, each edit checked on the live Learn page and kept, with nine corrections. 2.1: Learn's sentence says extending Microsoft security features to agents requires Microsoft 365 E7, then that Agent 365 is included in E7 and sold as an add-on; the run had written "E7 or Agent 365". 5.3: the one-hour lag is no longer on Learn and went. 5.4: the sentence saying the badge follows Learn's preview label went, because the guard had put the tier back; the observability page's name and the Frontier wording corrected; changelog asides about what Learn used to say removed. 7.1: the ninety-day retention of detections is no longer on Learn and went; the registry page asks for E7 or Agent 365 to view agent risk where the Entra page asks for E7, and the section now says so. 7.3: the indicator list followed the retired page and now follows Learn's examples by dimension. Review date 15 December. Checked and unchanged: the agent map page, which the run could not reach, loads. No tier moved; four wait on Rodney. | this pull request, closes #96 |
+| 15 December 2026 | Images | Dynamic agent risk from Learn. 7.3: the Cloud agents inventory in place of the details pane screenshot, which Learn removed, with three callouts, and the Local agents inventory beside it. 7.1: one agent's risk summary. The 7.3 strip's first label is "Before 22 November". Tenant captures put off to the Christmas design review; the shot list is at the top of this file. Checked in the browser at desktop width. | this pull request |
 | 29 November 2026 | Images | Stale images, the rest of the 28 November check. 5.1: the registry and overview screenshots replaced with two newer ones from Learn's Agent registry page that show the Connected platforms card under its current name; Learn's own two still say Registry sync. 5.3: the Risk details pane in place of the overview card, which moved to 5.1. 5.4: the SDK diagram removed, since Learn swapped it for an unlabelled one and the chapter 4 map draws the same routes. 6.5: the tools registry in its current layout, with cards by tool type. 5.5: the discovery caption says the capture's title still reads preview. Not replaced: the Shadow AI deck slide (Learn has no screenshot) and the exposure map deck slide (tenant name and AWS account number to confirm). Checked at 375 and 1440 pixels. | this pull request |
 | 29 November 2026 | 4 | LinkedIn analytics for the 10 November feed post recorded from Rodney's screenshot, read at about nineteen days: 12 reactions, 1 comment, no reposts, 4 saves, 3 followers gained, 14 clicks to the guide plus 1 on the profile button. Against the 26 October post at two weeks: 43, 7, 5, 30, 19 and 40 plus 3. Members reached: 369 against 2,181 (Rodney, the same day); impressions and the out-of-network share not recorded. Reading: a sixth of the reach, and those reached clicked at twice the rate, 3.8 per cent against 1.8. Differences noted, not separable on two posts: a screenshot of a table against a new diagram, a narrower lead, and paragraphs that went out run together. The 28 November draft now says to check the empty lines after pasting. | `distribution/2026-11-10-linkedin-post.md` |
 | 28 November 2026 | 4 | The 10 November feed post logged as posted, about 10 November, with the status board image, on Rodney's word on 28 November. Link and LinkedIn analytics not recorded. GoatCounter, from the 16 November digest: 29 visitors in the week of 9 November against 15 the week before, 22 from LinkedIn, 14 on 10 November, all 29 on chapter 10. Against the 26 October post's week: 66 visitors, 49 from LinkedIn. The article drafted for 9 November is marked not sent. | `distribution/2026-11-10-linkedin-post.md` |

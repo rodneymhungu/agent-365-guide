@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "14 December 2026",
+  reviewed: "15 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,14 +41,15 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
-    { date: "14 December 2026", section: "s5-4", text: "Connected platforms now lists eleven platforms, all labelled preview, with scheduled sync, workload identity federation, optional lifecycle permissions and observability for nine (Learn: connected-platforms, manage-platform-connections, third-party-agent-observability); SDK 3.0 drops the observability packages and the CLI needs .NET 10 (Learn: sdk-3-0-migration)." },
-    { date: "14 December 2026", section: "s4-1", text: "The external platforms list in the map and scenario table follows the Connected platforms page (Learn: connected-platforms)." },
-    { date: "14 December 2026", section: "s7-1", text: "Identity Protection for agents now states its licence (E7, or Agent 365 with Entra ID P2 or E5) and Dynamic agent risk is documented in preview, needing E7 (Learn: concept-risky-agents)." },
-    { date: "14 December 2026", section: "s7-3", text: "The Defender risk page is now Understand AI agent risk, the inventory tab is Cloud agents with exposure and blast radius columns, and Copilot Studio real-time protection covers the standard agent harness only (Learn: ai-agent-risk-assessment, ai-agent-inventory, ai-agent-real-time-protection)." },
-    { date: "14 December 2026", section: "s7-4", text: "Runtime protection now lists Windows 11 KB5132061 and Defender Antivirus platform 4.18.26090.9 as prerequisites, and a Claude Enterprise managedSourcesBehavior merge caveat (Learn: configure-ai-agent-runtime-protection)." },
-    { date: "14 December 2026", section: "s5-3", text: "Registry risk is now described as Dynamic agent risk with an Agents at risk tile, and roles are set in each security portal (Learn: agent-registry)." },
-    { date: "14 December 2026", section: "s6-8", text: "The Frontier licence is renamed Microsoft 365 Frontier for AI Teammates (Learn: onboard)." },
-    { date: "14 December 2026", section: "s2-1", text: "Learn now says extending Microsoft security features to agents needs Microsoft 365 E7 or Agent 365 (Learn: what-are-agent-identities)." },
+    { date: "15 December 2026", section: "s5-4", text: "Connected platforms now lists eleven platforms, all labelled preview, with scheduled sync, workload identity federation, optional lifecycle permissions and observability for nine (Learn: connected-platforms, manage-platform-connections, third-party-agent-observability); SDK 3.0 drops the observability packages and the CLI needs .NET 10 (Learn: sdk-3-0-migration)." },
+    { date: "15 December 2026", section: "s4-1", text: "The external platforms list in the map and scenario table follows the Connected platforms page (Learn: connected-platforms)." },
+    { date: "15 December 2026", section: "s7-1", text: "Identity Protection for agents now states its licence (E7, or Agent 365 with Entra ID P2 or E5) and Dynamic agent risk is documented in preview, needing E7 (Learn: concept-risky-agents)." },
+    { date: "15 December 2026", section: "s7-3", text: "The Defender risk page is now Understand AI agent risk, the inventory tab is Cloud agents with exposure and blast radius columns, and Copilot Studio real-time protection covers the standard agent harness only (Learn: ai-agent-risk-assessment, ai-agent-inventory, ai-agent-real-time-protection)." },
+    { date: "15 December 2026", section: "s7-3", text: "Learn's screenshots of Dynamic agent risk added: the Cloud agents and Local agents inventories in 7.3 and one agent's risk summary in 7.1 (Learn: ai-agent-risk-assessment)." },
+    { date: "15 December 2026", section: "s7-4", text: "Runtime protection now lists Windows 11 KB5132061 and Defender Antivirus platform 4.18.26090.9 as prerequisites, and a Claude Enterprise managedSourcesBehavior merge caveat (Learn: configure-ai-agent-runtime-protection)." },
+    { date: "15 December 2026", section: "s5-3", text: "Registry risk is now described as Dynamic agent risk with an Agents at risk tile, and roles are set in each security portal (Learn: agent-registry)." },
+    { date: "15 December 2026", section: "s6-8", text: "The Frontier licence is renamed Microsoft 365 Frontier for AI Teammates (Learn: onboard)." },
+    { date: "15 December 2026", section: "s2-1", text: "Learn's licensing sentence now says extending Microsoft security features to agents requires Microsoft 365 E7; the feature pages still accept Agent 365 on a qualifying base plan (Learn: what-is-microsoft-entra-agent-id)." },
     { date: "28 November 2026", section: "s7-3", text: "Copilot Studio onboarding for Defender real-time protection is retiring on 23 December 2026, blocking settings do not migrate and must be re-created, and automatic tenant-level onboarding begins public preview on 22 November. Alerts for Copilot Studio agents still need the Microsoft 365 connector. Get started page and real-time protection page cited." },
     { date: "28 November 2026", section: "s7-4", text: "The Intune and Defender portal runtime protection profile now carries network inspection and prompt evidence collection, so network inspection no longer needs a PowerShell script. A new device setting sends prompts and tool calls unredacted; preview known issues on Audit-mode alert titles and Claude Code noted. Runtime protection configuration page cited." },
     { date: "28 November 2026", section: "s5-5", text: "The support matrix grew to sixty-six Windows tools (Droid CLI, Factory App, Kimi Work, Replit Agent); Global Secure Access agent discovery now builds its inventory from acquired traffic and marks agents managed when Agent 365 governs them. AI agent support matrix and Global Secure Access agent discovery pages cited." },
