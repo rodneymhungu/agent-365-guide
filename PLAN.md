@@ -9,22 +9,40 @@ Started 21 September 2026. Reviewed every Monday alongside the weekly digest.
 
 ## Where Rodney left off, 15 December 2026
 
-Read this first when you come back. One branch, `drift-15-december`, carries
-everything from 15 December; merging it also closes the drift pull request
-(#96), because its commit is in it. It is pushed and waits for Rodney to
-publish by 18 December.
+Read this first when you come back. Two pull requests carry everything from
+15 December, and both wait for Rodney to merge by 18 December. The first,
+from `drift-15-december`, holds the drift review, the Learn screenshots and
+the Entra additions; merging it also closes the drift pull request (#96),
+because its commit is in it. The second, from `tiers-15-december`, holds only
+the four status moves and merges after the first.
 
 - **Drift, 30 November to 14 December.** Three weekly runs in one pull
   request: 41 of 90 cited pages changed. Every edit was checked on the live
   Learn pages on 15 December and kept, with nine corrections; see the log.
   Dynamic agent risk is on Learn in preview and now runs through 5.3, 7.1
   and 7.3; Connected platforms lists eleven platforms, all in public preview.
-- **Four statuses wait on Rodney.** `guard_tiers.py` reverted them, so the
-  branch moves none: `registry-sync` GA to preview, `third-party-observability`
+- **Four statuses wait on Rodney, in the second pull request.**
+  `guard_tiers.py` reverted them in the drift run, so the first pull request
+  moves none: `registry-sync` GA to preview, `third-party-observability`
   Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early
-  preview to preview. Learn labels all four a preview. Until they move, 5.4
-  shows a GA badge beside a sentence that says Learn calls it a public
-  preview. They go in their own pull request, as the guard asks.
+  preview to preview. Learn labels all four a preview. Until the second pull
+  request merges, 5.4 shows a GA badge beside a sentence that says Learn calls
+  it a public preview.
+- **Entra, added.** Rodney asked for the Entra what's new items on
+  15 December. 6.6 gains Agent ID lifecycle policies, the default inactivity
+  policy, hard deletion protection and eligible Azure roles for agents in
+  PIM; 7.1 gains Conditional Access policy plans and Dynamic permissions.
+  Five new status rows, one of them GA: `agent-lifecycle-policies`. Entra's
+  what's new lists it as generally available under November 2026, which is
+  the evidence the GA rule asks for, but the default inactivity policy's page
+  says lifecycle policies are in preview and shows the menu as Agent ID
+  (Preview). The what's new entry also says the default policy disables at
+  60 days; the policy's page says notify at 60, disable at 90, delete at 455,
+  and the guide follows the page. Rodney to confirm the GA tier when he
+  merges.
+- **FinOps, reviewed and parked.** Rodney, 15 December: review the pages,
+  add nothing yet, he is thinking about how FinOps fits the site. The review
+  is below, under "FinOps pages".
 - **Screenshots from Learn, done.** Three of Learn's five Dynamic agent risk
   screenshots are in: the Cloud agents and Local agents inventories in 7.3 and
   one agent's risk summary in 7.1.
@@ -43,15 +61,11 @@ publish by 18 December.
 - **Numbers.** 11, 14 and 6 visitors in the three weeks; see the table. The
   last week was all direct, with the licence table (2.1) ahead of chapter 10
   for the first time, which is why the 14 December digest names focus 1.
-- **Not done, from the drift report.** Entra's what's new lists Agent ID
-  lifecycle policies as GA, with a policy that disables agent identities
-  inactive for 60 days (6.6), and previews of just-in-time Azure resource
-  access in PIM, Conditional Access policy plans, hard deletion protection
-  and dynamic permissions; none is in the guide. New Learn pages not yet
-  cited: Databricks Unity Gateway, the GitHub Enterprise tool catalogue,
-  network requirements, and the Agent 365 Admin plugin. 7.4 words its licence
-  as "Plan 2, Microsoft 365 E5, and Agent 365 or E7" where Learn lists the
-  four as alternatives; left for Rodney to confirm. `own-identity`,
+- **Not done, from the drift report.** New Learn pages not yet cited:
+  Databricks Unity Gateway, the GitHub Enterprise tool catalogue, network
+  requirements, and the Agent 365 Admin plugin. 7.4 words its licence as
+  "Plan 2, Microsoft 365 E5, and Agent 365 or E7" where Learn lists the four
+  as alternatives; left for Rodney to confirm. `own-identity`,
   `shadow-ai-page` and `local-agents-page` stay Frontier though Learn's
   Frontier page no longer lists them.
 
@@ -96,6 +110,64 @@ would save the two Purview captures. `learn-entra-risky-agents.png` is in
 `images/` and used nowhere; the Learn page it came from no longer has
 images. Each new capture needs demo data cleared for publication, an entry
 in `images/manifest.json` and a row in `images/README.md`.
+
+### FinOps pages, reviewed 15 December
+
+Nothing from this review is in the guide. It is input for Rodney's decision
+on how FinOps fits the site.
+
+What Learn has:
+
+| Area | Pages | Status on Learn | What it covers |
+|---|---|---|---|
+| Cost Management | `copilot/plan/usage-based-billing-overview-copilot-credits`; under `copilot/implement`: `usage-based-billing-copilot-credits-setup`, `usage-based-billing-manage-copilot-credits`, `usage-based-billing-copilot-credits-monitor-spending`, `usage-based-billing-manage-copilot-studio-costs` | No preview label on any page | Microsoft 365 admin centre, Copilot, Cost Management. Copilot Credits as the billing unit; spending policies by identity (tenant, groups) or by resource (Copilot Studio agents and environments); limits for a policy, a user or an agent; alerts; credit requests with custom routing; model templates, Cowork only; a Graph API |
+| Business Analytics | `microsoft-agent-365/business-analytics/`: introduction, overview, cost-forecast, reference/metrics | Every page titled (Frontier) | A separate app for business leaders: Overview, Use cases, Cost and forecast, Users and groups, and a page for each service. A budget target there is a reporting line and limits nothing |
+| Licence split | The Agent 365 service description | Cost Management unlabelled; Business Analytics "Frontier public preview" | Core, with no Agent 365 licence: delegating policy management, routing credit requests, projecting spend, and the Microsoft-service views. Premium: alerts, dashboards, use cases and spend for non-Microsoft agents |
+
+Facts a security or compliance engineer would care about, each from the pages
+above:
+
+- A spending policy is also an access control. An identity policy decides
+  which users and groups may use a service, and a user who reaches the limit
+  loses access until the first of the month.
+- Auto-apply new services is on by default, so a policy admits each newly
+  supported service unless someone turns that off.
+- Copilot Studio spending is opt-in. A resource policy in the Microsoft 365
+  admin centre replaces the Power Platform capacity allocation and billing
+  plan for the environments it covers, takes up to 12 minutes to apply, and
+  does not cover AI Builder.
+- Order of precedence: Microsoft 365 admin centre before Power Platform, a
+  resource policy before an identity policy, and among equals the highest
+  limit. Limits are never combined.
+- Roles: Global and Billing administrators create policies and set billing;
+  AI and Licence administrators edit them; AI Reader and Global Reader see
+  consumption only.
+- Business Analytics needs at least 50 Copilot licences in the tenant and
+  takes its access from Viva Insights roles; the top three layers of the
+  organisation and managers of ten or more get in by default. An Agent 365
+  licence is needed only for data on third-party agents.
+
+Where the guide stands against this:
+
+- 2.1 carries two licence rows and one paragraph, and the board has
+  `business-analytics` (Frontier) and `cost-management` (early preview, tier
+  unconfirmed). Both rows still match the service description.
+- One note is out of date. The board note on `business-analytics` says the
+  Copilot-licence condition from the Ignite post is not on Learn. Learn's
+  introduction page sets its own condition, 50 Copilot licences. Left as is,
+  because Rodney asked for no FinOps changes yet; it is a one-line fix.
+- `cost-management` stays early preview. Learn's pages read as a shipped
+  product, with no preview label, but no release-notes entry says GA, so the
+  tier is Rodney's call.
+
+Ways to include it, for Rodney to weigh. The ranking is Claude's view:
+
+1. A section in chapter 6, "Spending policies as a control", limited to the
+   six facts above. Smallest, and it keeps the guide about controls.
+2. Its own page, like `licensing.html`, for people who search for Agent 365
+   cost management. The 14 December digest already asks for a second
+   indexable page.
+3. Leave it at the licence rows and the board, and link out.
 
 ## Where Rodney left off, 28 November 2026
 
@@ -373,6 +445,7 @@ Newest first. One line per item shipped, with the pull request.
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
 | 15 December 2026 | 3 | Drift runs of 30 November, 7 and 14 December reviewed as one, each edit checked on the live Learn page and kept, with nine corrections. 2.1: Learn's sentence says extending Microsoft security features to agents requires Microsoft 365 E7, then that Agent 365 is included in E7 and sold as an add-on; the run had written "E7 or Agent 365". 5.3: the one-hour lag is no longer on Learn and went. 5.4: the sentence saying the badge follows Learn's preview label went, because the guard had put the tier back; the observability page's name and the Frontier wording corrected; changelog asides about what Learn used to say removed. 7.1: the ninety-day retention of detections is no longer on Learn and went; the registry page asks for E7 or Agent 365 to view agent risk where the Entra page asks for E7, and the section now says so. 7.3: the indicator list followed the retired page and now follows Learn's examples by dimension. Review date 15 December. Checked and unchanged: the agent map page, which the run could not reach, loads. No tier moved; four wait on Rodney. | this pull request, closes #96 |
+| 15 December 2026 | 3 | Entra's what's new, at Rodney's request. 6.6: Agent ID lifecycle policies (three rules, three actions, priority, licence), the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection and eligible Azure resource roles for agents in PIM. 7.1: Conditional Access policy plans; Dynamic permissions, which has a Learn page, so only Dynamic Conditional Access stays announced direction. Five status rows added: `agent-lifecycle-policies` GA on the November 2026 what's new entry, the other four preview. Six changelog-voice flags from the writing review applied, approved by Rodney. FinOps pages reviewed and not added; the review is at the top of this file. | this pull request |
 | 15 December 2026 | Images | Dynamic agent risk from Learn. 7.3: the Cloud agents inventory in place of the details pane screenshot, which Learn removed, with three callouts, and the Local agents inventory beside it. 7.1: one agent's risk summary. The 7.3 strip's first label is "Before 22 November". Tenant captures put off to the Christmas design review; the shot list is at the top of this file. Checked in the browser at desktop width. | this pull request |
 | 29 November 2026 | Images | Stale images, the rest of the 28 November check. 5.1: the registry and overview screenshots replaced with two newer ones from Learn's Agent registry page that show the Connected platforms card under its current name; Learn's own two still say Registry sync. 5.3: the Risk details pane in place of the overview card, which moved to 5.1. 5.4: the SDK diagram removed, since Learn swapped it for an unlabelled one and the chapter 4 map draws the same routes. 6.5: the tools registry in its current layout, with cards by tool type. 5.5: the discovery caption says the capture's title still reads preview. Not replaced: the Shadow AI deck slide (Learn has no screenshot) and the exposure map deck slide (tenant name and AWS account number to confirm). Checked at 375 and 1440 pixels. | this pull request |
 | 29 November 2026 | 4 | LinkedIn analytics for the 10 November feed post recorded from Rodney's screenshot, read at about nineteen days: 12 reactions, 1 comment, no reposts, 4 saves, 3 followers gained, 14 clicks to the guide plus 1 on the profile button. Against the 26 October post at two weeks: 43, 7, 5, 30, 19 and 40 plus 3. Members reached: 369 against 2,181 (Rodney, the same day); impressions and the out-of-network share not recorded. Reading: a sixth of the reach, and those reached clicked at twice the rate, 3.8 per cent against 1.8. Differences noted, not separable on two posts: a screenshot of a table against a new diagram, a narrower lead, and paragraphs that went out run together. The 28 November draft now says to check the empty lines after pasting. | `distribution/2026-11-10-linkedin-post.md` |

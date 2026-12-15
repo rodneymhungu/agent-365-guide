@@ -41,6 +41,8 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
+    { date: "15 December 2026", section: "s6-6", text: "Agent ID lifecycle policies added: reconfirmation, sponsor and inactivity rules, the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection (preview) and eligible Azure resource roles for agents in Privileged Identity Management (preview) (Learn: agent-lifecycle-policies, agent-default-inactivity-policy, configure-hard-deletion-protection, pim-resource-roles-assign-roles)." },
+    { date: "15 December 2026", section: "s7-1", text: "Conditional Access policy plans (preview) and Dynamic permissions (preview) added. Dynamic permissions has a Learn page, which leaves Dynamic Conditional Access as the one announced direction without one (Learn: concept-conditional-access-policy-plans, dynamic-permissions-overview)." },
     { date: "15 December 2026", section: "s5-4", text: "Connected platforms now lists eleven platforms, all labelled preview, with scheduled sync, workload identity federation, optional lifecycle permissions and observability for nine (Learn: connected-platforms, manage-platform-connections, third-party-agent-observability); SDK 3.0 drops the observability packages and the CLI needs .NET 10 (Learn: sdk-3-0-migration)." },
     { date: "15 December 2026", section: "s4-1", text: "The external platforms list in the map and scenario table follows the Connected platforms page (Learn: connected-platforms)." },
     { date: "15 December 2026", section: "s7-1", text: "Identity Protection for agents now states its licence (E7, or Agent 365 with Entra ID P2 or E5) and Dynamic agent risk is documented in preview, needing E7 (Learn: concept-risky-agents)." },
@@ -151,9 +153,14 @@ window.A365 = {
     { key: "conditional-access", name: "Conditional Access for agents", tier: "ga", note: "Agent risk and Agent execution environments conditions in preview", sec: "s7-1", where: "Entra" },
     { key: "ca-agent-risk",      name: "Conditional Access: Agent risk condition", tier: "preview", note: "Needs Entra ID P2 or Microsoft 365 E5 beside Agent 365", sec: "s7-1", where: "Entra", hidden: true },
     { key: "ca-exec-env",        name: "Conditional Access: Agent execution environments condition", tier: "preview", sec: "s7-1", where: "Entra", hidden: true },
+    { key: "ca-policy-plans",    name: "Conditional Access policy plans, with templates for AI agents", tier: "preview", sec: "s7-1", where: "Entra" },
     { key: "id-protection",      name: "Identity Protection for agents", tier: "ga", note: "All detections offline; needs E7, or Agent 365 with Entra ID P2 or E5", sec: "s7-1", where: "Entra" },
     { key: "dynamic-agent-risk", name: "Dynamic Agent Risk: one continuously updated risk level per agent", tier: "roadmap", note: "Documented on Learn's Risky agents page; needs E7", sec: "s7-1", where: "Microsoft 365 admin centre; Defender; Entra; Purview" },
+    { key: "dynamic-permissions", name: "Dynamic permissions: detection and remediation of overprivileged agent identities", tier: "preview", note: "Snowflake only; needs E7 during preview", sec: "s7-1", where: "Entra ID Governance" },
     { key: "id-governance",      name: "Access packages and sponsor lifecycle workflows for agents", tier: "ga", note: "With licence", sec: "s6-6", where: "Entra ID Governance" },
+    { key: "agent-lifecycle-policies", name: "Agent ID lifecycle policies: reconfirmation, sponsor and inactivity rules", tier: "ga", note: "GA in Entra's what's new for November 2026; the default inactivity policy's page carries a preview label", sec: "s6-6", where: "Entra ID Governance" },
+    { key: "pim-agents",         name: "Privileged Identity Management: eligible Azure resource roles for agents", tier: "preview", note: "Needs E7 during preview; licensing not announced", sec: "s6-6", where: "Entra ID Governance" },
+    { key: "hard-deletion-protection", name: "Hard deletion protection for Entra objects, Agent ID objects included", tier: "preview", sec: "s6-6", where: "Entra", hidden: true },
     { key: "purview",            name: "Purview audit, DLP, labels, IRM, Communication Compliance, eDiscovery, DLM, Compliance Manager for agents", tier: "ga", sec: "s6-7", where: "Purview" },
     { key: "purview-local-agents", name: "Purview detection and blocking of sensitive data in local agents", tier: "roadmap", note: "Ignite announcement of 17 November 2026; no Learn page yet", sec: "s7-2", where: "Purview" },
     { key: "defender-core",      name: "Defender agent inventory and real-time protection for Agent 365 tool invocations", tier: "ga", sec: "s7-3", where: "Defender XDR" },
