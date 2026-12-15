@@ -14,14 +14,14 @@ Q: What is the business model and pricing structure for Agent 365, including pay
 Agent 365 is available in the Microsoft 365 E7 license with list price $99/user/mo. It can also be available standalone license with list price at $15/user/mo.
 There are no consumption-based costs for Agent 365 yet. All interactions of a user’s agents (including agents using delegated access and own access) will be managed under the per user license.
 Q: Which users in our organization should we license for Agent 365?
-These users are required to be licensed:
-Users who delegate their access to agents (i.e., OBO agents) will need to be licensed with A365
-The owner, sponsor or the manager of agents with own access (i.e., non-OBO agents, e.g., AskHR agent) will need to be licensed with A365
-We recommend broad coverage to support compliance and scale, including:
-Users who interact with, manage, or sponsor A365 managed agents
+These users must be licensed:
+Users who delegate their access to agents (i.e., OBO agents)
+The owner, sponsor or the manager of agents with own access (i.e., non-OBO agents, e.g., AskHR agent)
+Anyone who needs access to A365 premium features
+We recommend also licensing additional users to support compliance and scale, for example:
+Anyone who interacts with A365-managed agents
 Microsoft 365 Copilot users
-Teams expanding beyond initial pilots into broader agent adoption
-Microsoft recognizes that this guidance can be difficult to operationalize today, as there is limited visibility into user-level agent interactions during policy configuration. We are continuing to improve visibility, tracking, and the overall licensing experience.
+Microsoft recognizes that this guidance can be difficult to operationalize today due to limited visibility into user-level agent interactions during policy configuration. We are continuing to improve visibility, tracking, and the overall licensing experience.
 Q: If we already have Microsoft 365 Copilot, do we still need Agent 365 for full protection and compliance for agents?
 Yes. Microsoft 365 Copilot provides AI capabilities to end-users, but Agent 365 is needed in addition to M365 Copilot to ensure all agents (beyond Copilot) are managed, governed and secured.
 Think of it this way: Copilot is about what AI can do; Agent 365 is about controlling what AI is allowed to do.
