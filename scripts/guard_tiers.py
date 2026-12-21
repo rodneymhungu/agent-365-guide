@@ -17,6 +17,12 @@ release notes and portal still said preview. So:
               named by PR_BODY_FILE) cites a release-notes or What's new page on
               learn.microsoft.com. Exit 0 otherwise.
 
+  --auto      (publish gate, for unattended merges) exit 1 if any tier moved
+              up, or any capability row was added or removed. A move down, towards
+              early preview, passes: Rodney decided on 21 December 2026 that the
+              weekly verification may apply those when the Learn page itself
+              carries the lower label. Everything else waits for him.
+
   --base REV  git revision to compare against (default HEAD).
 
 No dependencies. Tiers are read line by line from the capabilities array:
@@ -28,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = "a365-data.js"
 CHANGES = os.path.join(ROOT, "CHANGES.md")
 LINE = re.compile(r'\{\s*key:\s*"([^"]+)".*?tier:\s*"([a-z]+)"')
+ORDER = {"roadmap": 0, "frontier": 1, "preview": 2, "ga": 3}   # maturity, low to high
 EVIDENCE = re.compile(r'https://learn\.microsoft\.com/\S*(whats-new|what-s-new|release-notes|release_notes)\S*', re.I)
 
 
@@ -48,6 +55,24 @@ def main() -> int:
     before, now = tiers(base_text(rev)), tiers(now_text)
     moved = [(k, before[k], now[k]) for k in now if k in before and before[k] != now[k]]
     added = [k for k in now if k not in before]
+    removed = [k for k in before if k not in now]
+
+    if "--auto" in args:
+        up = [(k, b, n) for k, b, n in moved if ORDER.get(n, 99) > ORDER.get(b, -1)]
+        down = [(k, b, n) for k, b, n in moved if (k, b, n) not in up]
+        for k, b, n in down:
+            print(f"guard_tiers: {k} moves down, {b} -> {n}; allowed unattended")
+        for k, b, n in up:
+            print(f"guard_tiers: HOLD. {k} moves up, {b} -> {n}; Rodney decides")
+        for k in added:
+            print(f"guard_tiers: HOLD. new capability {k}: {now[k]}; Rodney decides")
+        for k in removed:
+            print(f"guard_tiers: HOLD. capability {k} removed; Rodney decides")
+        if up or added or removed:
+            return 1
+        if not down:
+            print("guard_tiers: no tier changed")
+        return 0
 
     if "--restore" in args:
         if not moved:
@@ -65,9 +90,11 @@ def main() -> int:
         with open(CHANGES, "a", encoding="utf-8") as f:
             f.write("\n## Needs a human decision: status tier changes (reverted by guard_tiers.py)\n\n")
             for k, b, n in moved:
-                f.write(f"- `{k}`: proposed {b} → {n}. Tiers change only by a human, in their own pull request, "
-                        "with a GA entry from the product's release notes or What's new page in the commit message. "
-                        "A Learn page losing its (Preview) label is not evidence.\n")
+                f.write(f"- `{k}`: proposed {b} → {n}. The drift model never moves a tier. The weekly "
+                        "verification applies a move down when the Learn page carries the lower label; a move up "
+                        "waits for Rodney in its own pull request, and a move to GA needs a GA entry from the "
+                        "product's release notes or What's new page. A Learn page losing its (Preview) label is "
+                        "not evidence.\n")
         for k, b, n in moved:
             print(f"guard_tiers: reverted {k} {n} -> {b}")
         return 0

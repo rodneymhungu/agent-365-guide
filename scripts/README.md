@@ -25,9 +25,36 @@ real comparison. There is no Agent 365 "What's new" page on Learn; the docs
 tables of contents stand in for it, so a page Microsoft adds shows up as a diff
 line and the PR's "Needs a human decision" list will name it.
 
-## Status tiers change only by a human
+## Verify and publish (added 21 December 2026)
 
-`guard_tiers.py` enforces it twice. In the drift workflow, `--restore` puts
+The drift pull request used to wait for Rodney, and the review mattered: on
+28 November it corrected six of eleven drafted edits, on 15 December nine more.
+So the review is now a scheduled step, and Rodney decides only what is his.
+
+| Step | Where | What it does |
+|---|---|---|
+| Verify | A scheduled Claude task, Tuesdays 07:37 Amsterdam. Its order of work is `.claude/weekly-verify.md`; its rules are `CLAUDE.md`. | Checks every drafted edit on the live Learn page, corrects it, runs the writing review and the page checks, has the read-only `learn-reviewer` agent (`.claude/agents/learn-reviewer.md`) check the result, logs it in `PLAN.md` and opens "Drift to <date>, verified". |
+| Split | The same run | Anything that is Rodney's call goes to a second pull request labelled `needs-rodney`: upward status moves, new or removed capabilities, new sections, contradictions between sources, screenshots, scope. |
+| Gate | `publish_gate.py --base origin/main` | Prints `PUBLISH` or `HOLD` with reasons. The answer is code, not a model's opinion of its own work: mode `on`, only publish-lane files changed, no field note touched, no section added, no tier moved up, `check_pages.py` passes, at most 120 lines of `index.html` changed. |
+| Publish | The same run, only on `PUBLISH` | Merges the verified pull request, then confirms the Pages check and the live page; reverts if either fails. |
+
+The switch is `.claude/automation.json`: `off`, `shadow` (verify and mark ready,
+Rodney merges) or `on` (merge what the gate passes). The gate reads it from
+`main`, so a pull request cannot switch itself on. It starts at `shadow`.
+To pause everything, set it to `off`. Only Rodney edits that file.
+
+Tests: `python3 scripts/test_publish_gate.py` (standard library only).
+
+## Status tiers: who may move them
+
+Decided by Rodney on 21 December 2026: the weekly verification may move a
+status **down** (towards early preview) when the Learn page itself carries the
+lower label. A move **up** waits for Rodney in its own pull request, and a move
+to GA still needs the release-notes link. `guard_tiers.py --auto`, called by
+`publish_gate.py`, holds any unattended change that moves a tier up or adds or
+removes a capability row. The drift model itself still never moves a tier:
+
+`guard_tiers.py` enforces that twice. In the drift workflow, `--restore` puts
 back any `tier` the model changed in `a365-data.js` and writes the proposal
 into the pull request under "Needs a human decision". In `pages-check.yml`,
 `--check` fails any pull request that moves a tier to `ga` unless the pull

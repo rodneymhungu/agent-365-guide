@@ -1,0 +1,9 @@
+{
+  "mode": "shadow",
+  "modes": {
+    "off": "The weekly verification does nothing.",
+    "shadow": "It verifies, corrects and opens a pull request marked ready. Rodney merges.",
+    "on": "It also merges the verified pull request when scripts/publish_gate.py prints PUBLISH."
+  },
+  "set_by": "Rodney, 21 December 2026. Only Rodney changes this file."
+}
