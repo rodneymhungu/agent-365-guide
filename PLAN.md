@@ -13,7 +13,7 @@ Read this first when you come back. Two pull requests carry everything from
 15 December, and both wait for Rodney to merge by 18 December. The first,
 #100 from `drift-15-december`, holds the drift review, the Learn screenshots and
 the Entra additions; merging it also closes the drift pull request (#96),
-because its commit is in it. The second, from `tiers-15-december`, holds only
+because its commit is in it. The second, #101 from `tiers-15-december`, holds only
 the four status moves and merges after the first.
 
 - **Drift, 30 November to 14 December.** Three weekly runs in one pull
@@ -433,6 +433,7 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 15 December 2026 | 3 | Four statuses follow Learn's labels, in their own pull request as the guard asks: `registry-sync` GA to preview, `third-party-observability` Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early preview to preview. Two sentences in 5.4 trimmed to match. None moves to GA. Prepared for Rodney, who decides by merging. | #101 |
 | 15 December 2026 | 3 | Drift runs of 30 November, 7 and 14 December reviewed as one, each edit checked on the live Learn page and kept, with nine corrections. 2.1: Learn's sentence says extending Microsoft security features to agents requires Microsoft 365 E7, then that Agent 365 is included in E7 and sold as an add-on; the run had written "E7 or Agent 365". 5.3: the one-hour lag is no longer on Learn and went. 5.4: the sentence saying the badge follows Learn's preview label went, because the guard had put the tier back; the observability page's name and the Frontier wording corrected; changelog asides about what Learn used to say removed. 7.1: the ninety-day retention of detections is no longer on Learn and went; the registry page asks for E7 or Agent 365 to view agent risk where the Entra page asks for E7, and the section now says so. 7.3: the indicator list followed the retired page and now follows Learn's examples by dimension. Review date 15 December. Checked and unchanged: the agent map page, which the run could not reach, loads. No tier moved; four wait on Rodney. | #100, which supersedes #96 |
 | 15 December 2026 | 2 | FinOps decided out of scope by Rodney. 2.1 gains one paragraph: what FinOps is, Cost Management and Business Analytics in a sentence each, that both sit with the budget owner, and that a user at a spending limit loses access until the next month. The `business-analytics` board note now gives Learn's condition of 50 Copilot licences. Out of scope table and item 9 updated. | #100 |
 | 15 December 2026 | 3 | Entra's what's new, at Rodney's request. 6.6: Agent ID lifecycle policies (three rules, three actions, priority, licence), the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection and eligible Azure resource roles for agents in PIM. 7.1: Conditional Access policy plans; Dynamic permissions, which has a Learn page, so only Dynamic Conditional Access stays announced direction. Five status rows added: `agent-lifecycle-policies` GA on the November 2026 what's new entry, the other four preview. Six changelog-voice flags from the writing review applied, approved by Rodney. FinOps pages reviewed and not added; the review is at the top of this file. | #100 |
