@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://rodneymhungu.github.io/agent-365-guide/changes.html">
 <link rel="alternate" type="application/atom+xml" title="Changes to this guide" href="https://github.com/rodneymhungu/agent-365-guide/commits/main.atom">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"What changed in the Agent 365 field guide, and when","description":"Every change to the Agent 365 field guide for security and compliance engineers, dated, with the section it touched and the Microsoft Learn page behind it. Updated every Monday.","url":"https://rodneymhungu.github.io/agent-365-guide/changes.html","image":"https://rodneymhungu.github.io/agent-365-guide/images/og.png","datePublished":"2026-10-21","dateModified":"2026-11-28","inLanguage":"en-GB","author":{"@type":"Person","name":"Rodney Mhungu"},"isPartOf":{"@type":"TechArticle","name":"Agent 365 for security and compliance engineers","url":"https://rodneymhungu.github.io/agent-365-guide/"},"about":["Microsoft Agent 365","Microsoft Entra","Microsoft Purview","Microsoft Defender","Microsoft Intune"]}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"What changed in the Agent 365 field guide, and when","description":"Every change to the Agent 365 field guide for security and compliance engineers, dated, with the section it touched and the Microsoft Learn page behind it. Updated every Monday.","url":"https://rodneymhungu.github.io/agent-365-guide/changes.html","image":"https://rodneymhungu.github.io/agent-365-guide/images/og.png","datePublished":"2026-10-21","dateModified":"2026-12-15","inLanguage":"en-GB","author":{"@type":"Person","name":"Rodney Mhungu"},"isPartOf":{"@type":"TechArticle","name":"Agent 365 for security and compliance engineers","url":"https://rodneymhungu.github.io/agent-365-guide/"},"about":["Microsoft Agent 365","Microsoft Entra","Microsoft Purview","Microsoft Defender","Microsoft Intune"]}
 </script>
 
 <!-- Status, dates, prices and the changelog live in a365-data.js; read the comment there before editing.
@@ -68,8 +68,8 @@
   <h1>What changed in the Agent 365 field guide, and when</h1>
   <p class="lede">Agent 365 moves weekly, and so does the Learn documentation behind it. Every Monday each Learn page this guide cites is read again, and when one has moved the guide moves with it. This page is the record: one entry per change, newest first, with the section it touched and the Learn page it came from. Entries about the guide itself are marked Guide.</p>
   <div class="field-stats" aria-label="Page summary">
-    <span><b data-static="changes-count">73</b> changes logged</span>
-    <span><b data-val="reviewed">28 November 2026</b> last reviewed</span>
+    <span><b data-static="changes-count">85</b> changes logged</span>
+    <span><b data-val="reviewed">15 December 2026</b> last reviewed</span>
     <span><b>4 September 2026</b> first published</span>
     <span><b>Every Monday</b> Learn pages re-read</span>
   </div>
@@ -77,6 +77,26 @@
 </section>
 
 <!-- changes:start -->
+<section class="block" id="m2026-12">
+  <div class="shead"><span class="n">12</span><h2>December 2026</h2></div>
+  <section id="d2026-12-15">
+  <h3>15 December 2026</h3>
+  <ul class="changes">
+    <li><b><a href="index.html#s6-6">6.6</a></b> Agent ID lifecycle policies added: reconfirmation, sponsor and inactivity rules, the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection (preview) and eligible Azure resource roles for agents in Privileged Identity Management (preview) (Learn: agent-lifecycle-policies, agent-default-inactivity-policy, configure-hard-deletion-protection, pim-resource-roles-assign-roles).</li>
+    <li><b><a href="index.html#s7-1">7.1</a></b> Conditional Access policy plans (preview) and Dynamic permissions (preview) added. Dynamic permissions has a Learn page, which leaves Dynamic Conditional Access as the one announced direction without one (Learn: concept-conditional-access-policy-plans, dynamic-permissions-overview).</li>
+    <li><b><a href="index.html#s2-1">2.1</a></b> A short note on FinOps added: what Cost Management and Business Analytics are, who they are for, and that this guide stops at their licence rows. Business Analytics needs at least 50 Copilot licences in the tenant (Learn: usage-based-billing-overview-copilot-credits, business-analytics/introduction).</li>
+    <li><b><a href="index.html#s5-4">5.4</a></b> Connected platforms now lists eleven platforms, all labelled preview, with scheduled sync, workload identity federation, optional lifecycle permissions and observability for nine (Learn: connected-platforms, manage-platform-connections, third-party-agent-observability); SDK 3.0 drops the observability packages and the CLI needs .NET 10 (Learn: sdk-3-0-migration).</li>
+    <li><b><a href="index.html#s4-1">4.1</a></b> The external platforms list in the map and scenario table follows the Connected platforms page (Learn: connected-platforms).</li>
+    <li><b><a href="index.html#s7-1">7.1</a></b> Identity Protection for agents now states its licence (E7, or Agent 365 with Entra ID P2 or E5) and Dynamic agent risk is documented in preview, needing E7 (Learn: concept-risky-agents).</li>
+    <li><b><a href="index.html#s7-3">7.3</a></b> The Defender risk page is now Understand AI agent risk, the inventory tab is Cloud agents with exposure and blast radius columns, and Copilot Studio real-time protection covers the standard agent harness only (Learn: ai-agent-risk-assessment, ai-agent-inventory, ai-agent-real-time-protection).</li>
+    <li><b><a href="index.html#s7-3">7.3</a></b> Learn's screenshots of Dynamic agent risk added: the Cloud agents and Local agents inventories in 7.3 and one agent's risk summary in 7.1 (Learn: ai-agent-risk-assessment).</li>
+    <li><b><a href="index.html#s7-4">7.4</a></b> Runtime protection now lists Windows 11 KB5132061 and Defender Antivirus platform 4.18.26090.9 as prerequisites, and a Claude Enterprise managedSourcesBehavior merge caveat (Learn: configure-ai-agent-runtime-protection).</li>
+    <li><b><a href="index.html#s5-3">5.3</a></b> Registry risk is now described as Dynamic agent risk with an Agents at risk tile, and roles are set in each security portal (Learn: agent-registry).</li>
+    <li><b><a href="index.html#s6-8">6.8</a></b> The Frontier licence is renamed Microsoft 365 Frontier for AI Teammates (Learn: onboard).</li>
+    <li><b><a href="index.html#s2-1">2.1</a></b> Learn's licensing sentence now says extending Microsoft security features to agents requires Microsoft 365 E7; the feature pages still accept Agent 365 on a qualifying base plan (Learn: what-is-microsoft-entra-agent-id).</li>
+  </ul>
+  </section>
+</section>
 <section class="block" id="m2026-11">
   <div class="shead"><span class="n">11</span><h2>November 2026</h2></div>
   <section id="d2026-11-28">
@@ -269,7 +289,7 @@
   <div class="in">
     <div>
       <p><strong>About this page</strong></p>
-      <p>The changelog of <a href="index.html">Agent 365 for security and compliance engineers</a>, published on its own so each week's changes have an address. Assembled by Rodney Mhungu. Every factual claim in the guide is taken from Microsoft Learn and linked at the point of use. Built on my <a href="https://github.com/rodneymhungu/field-guide-principles" target="_blank" rel="noopener">field guide principles</a>. Reviewed <span data-val="reviewed">28 November 2026</span>.</p>
+      <p>The changelog of <a href="index.html">Agent 365 for security and compliance engineers</a>, published on its own so each week's changes have an address. Assembled by Rodney Mhungu. Every factual claim in the guide is taken from Microsoft Learn and linked at the point of use. Built on my <a href="https://github.com/rodneymhungu/field-guide-principles" target="_blank" rel="noopener">field guide principles</a>. Reviewed <span data-val="reviewed">15 December 2026</span>.</p>
       <p><strong>Found an error?</strong> <a href="https://github.com/rodneymhungu/agent-365-guide/issues/new?title=Correction%3A%20&amp;labels=correction" target="_blank" rel="noopener">Open an issue</a> with the section number and the Learn page that disagrees. It goes into the next review.</p>
     </div>
     <div>

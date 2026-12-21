@@ -757,7 +757,7 @@
         "entra"
       ],
       "source": {
-        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry#the-risks-column-and-risk-details",
+        "page": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry#agent-risks",
         "image": "https://learn.microsoft.com/en-us/microsoft-365/media/agents/agent-risk-details-pane.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
@@ -765,7 +765,8 @@
       "downscaled_to_max_width": null,
       "replaces": "learn-mac-risks-card",
       "replaced_on": "2026-11-29",
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL",
+      "note": "Checked against Learn on 15 December 2026: the page no longer shows this image or the Risks column section; it says the updated risk details experience is rolling out gradually. The caption says previous interface. Replace with a tenant capture in the Christmas design review."
     },
     {
       "id": "learn-mac-requests",
@@ -1017,30 +1018,88 @@
       "replace_when": "the Learn page replaces the image or the layout changes"
     },
     {
-      "id": "learn-xdr-agent-details",
-      "file": "images/learn-xdr-agent-details.png",
+      "id": "learn-xdr-risk-inventory",
+      "file": "images/learn-xdr-risk-inventory.png",
       "kind": "learn",
-      "feature": "Defender agent inventory and posture",
-      "view": "AI Agents (preview), Agents tab: inventory by platform, publish status, risk level and risk indicators; details pane for a Copilot Studio agent with risk level, Active Threat indicator, alert and recommendation counts",
+      "feature": "Defender AI agent risk: Cloud agents inventory",
+      "view": "AI Agents, Cloud agents tab: twelve Copilot Studio and Foundry agents sorted by Dynamic agent risk, with exposure level, blast radius level, recommendations, exposure indicators, blast radius indicators and alerts",
       "used_in": "#s7-3",
       "keywords": [
         "defender",
         "inventory",
-        "posture",
-        "risk level",
-        "risk indicators",
-        "details pane"
+        "cloud agents",
+        "dynamic agent risk",
+        "exposure",
+        "blast radius",
+        "indicators"
       ],
       "source": {
         "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory",
-        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-inventory/ai-agent-details-pane.png",
+        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-risk-assessment/agent-inventory-risk-levels.png",
         "licence": "CC BY 4.0 (Microsoft Learn documentation)"
       },
       "crop": null,
       "downscaled_to_max_width": 1600,
-      "replaces": "deck-s045",
-      "replaced_on": "2026-11-28",
-      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL"
+      "replaces": "learn-xdr-agent-details",
+      "replaced_on": "2026-12-15",
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL",
+      "note": "Learn dropped ai-agent-details-pane.png, the image behind learn-xdr-agent-details, when the page moved to Dynamic agent risk. Learn says the names, identifiers and counts in this screenshot are illustrative."
+    },
+    {
+      "id": "learn-xdr-risk-local",
+      "file": "images/learn-xdr-risk-local.png",
+      "kind": "learn",
+      "feature": "Defender AI agent risk: Local agents inventory",
+      "view": "AI Agents, Local agents tab: fourteen local agents, one row per device, with Dynamic agent risk, exposure level, blast radius level and device and user indicators",
+      "used_in": "#s7-3",
+      "keywords": [
+        "defender",
+        "inventory",
+        "local agents",
+        "dynamic agent risk",
+        "exposure",
+        "blast radius",
+        "device",
+        "risky user"
+      ],
+      "source": {
+        "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment#local-agent-risk",
+        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-risk-assessment/local-agent-inventory-risk-levels.png",
+        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
+      },
+      "crop": null,
+      "downscaled_to_max_width": 1600,
+      "replaces": null,
+      "replaced_on": "2026-12-15",
+      "replace_when": "the Learn page replaces its screenshot; re-download from the image URL",
+      "note": "Added 15 December 2026. Learn says the device names, identifiers, accounts, domains and counts are illustrative."
+    },
+    {
+      "id": "learn-xdr-risk-summary",
+      "file": "images/learn-xdr-risk-summary.png",
+      "kind": "learn",
+      "feature": "Dynamic agent risk: one agent's summary in Defender",
+      "view": "Travel Planning Assistant: Dynamic agent risk High, Runtime level High, Exposure level Medium with three exposure indicators, Blast radius level Low with a connection count",
+      "used_in": "#s7-1",
+      "keywords": [
+        "dynamic agent risk",
+        "runtime",
+        "exposure",
+        "blast radius",
+        "defender",
+        "summary"
+      ],
+      "source": {
+        "page": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-risk-assessment",
+        "image": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/media/ai-agent-risk-assessment/agent-dynamic-risk-summary.png",
+        "licence": "CC BY 4.0 (Microsoft Learn documentation)"
+      },
+      "crop": null,
+      "downscaled_to_max_width": null,
+      "replaces": null,
+      "replaced_on": "2026-12-15",
+      "replace_when": "the Learn page replaces its screenshot, or a capture of the same agent in the Entra Risky agents report is available",
+      "note": "Added 15 December 2026, 560px as published. A Defender view used in 7.1 because Learn has no screenshot of the Entra report."
     },
     {
       "id": "learn-xdr-prompt-evidence",

@@ -1,48 +1,192 @@
-Connect Anthropic Claude managed agents to Microsoft Agent 365
-Use this guide to connect Anthropic Claude managed agents to Microsoft Agent
-365.
+Connect Anthropic Claude Managed Agents to Microsoft Agent 365 (preview)
 Important
-Anthropic Claude managed agents APIs are in beta. The Anthropic Claude
-connected-platform integration is a preview feature.
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Anthropic Claude Managed Agents to Microsoft Agent 365 so that your
+managed agents appear in the agent registry, along with their session
+activity. One connection can discover agents in a single Anthropic workspace
+or across your entire Anthropic organization.
+Important
+The Anthropic Claude Managed Agents APIs are in beta.
+Two people usually share the setup:
+An Anthropic organization admin creates a service account and an API
+key in the Claude Console.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Anthropic Claude, complete these steps in order:
+Choose the connection scope.
+Create the API key.
+Generate test activity.
+Create the connection.
+Verify the connection.
+What the connection supports
+Capability
+Anthropic Claude support
+Agent ID
+Yes.
+Observability
+Yes. Agents need session activity. See step 3.
+Organizational-level support
+Yes. Choose Entire organization in step 1.
+Secretless authentication
+Coming soon. For now, the connection uses an API key. Rotate the key regularly. See Rotate or revoke access.
+For Claude managed agents, Agent 365 also shows agent details, knowledge
+sources, agent tasks, and costs. Security capabilities aren't available for
+Anthropic Claude.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
-Confirm that the platform administrator has an Anthropic Claude workspace.
-Don't use the default workspace because it doesn't expose the workspace ID
-required by the connection.
-Create an environment and a managed agent in the workspace.
-Create a workspace-scoped API key. To create the key, you need at least the
-Developer role.
-Prepare activity
-Create a session that uses the managed agent and environment. Interact with the
-agent to generate session activity before checking the Agent 365 Activity tab.
-Create the connection
+Get an API key, as described in step 2.
+Secretless authentication is coming soon.
+In Anthropic, create at least one environment and one managed agent in a
+named workspace. Don't use the Default Workspace. It doesn't have
+the workspace ID that a single-workspace connection needs, and
+organization-wide connections don't discover agents in it.
+Step 1: Choose the connection scope
+The connection scope decides which Anthropic workspaces Agent 365 reads. Choose it first, because each scope needs a different API key, and you can't change the scope after you create the connection.
+Connection scope
+Discovers agents in
+API key
+Enter in Agent 365
+Single workspace
+One named workspace.
+A key scoped to that workspace and linked to a service account.
+The API key and the workspace ID.
+Entire organization
+Every named workspace that the key's service account belongs to.
+An organization-wide key, linked to a service account and created with the organization scope.
+The API key only. You don't need an organization ID, because Agent 365 finds the organization from the key.
+Choose Entire organization when your managed agents are spread across
+workspaces. One connection then covers all of them, and you don't need a new
+connection when a team adds a workspace. For more information, see
+Organizational-level support.
+Entire organization is available only when organization-scoped
+connections are turned on for your environment. If you don't see it, use
+Single workspace.
+Step 2: Create the API key
+An Anthropic organization admin completes this step in the Claude Console.
+Both scopes use a service account, so the key keeps working when people
+leave your organization. Follow the procedure for the scope that you chose.
+Important
+Use a standard API key. Anthropic Admin API keys aren't supported.
+Create a key for a single workspace
+In the Claude Console, create a service account for the integration, such
+as agent365-discovery.
+Add the service account to the workspace that contains agents that you
+want to discover. Select Workspace Developer, the only role available
+when you add a service account to a workspace.
+Open the workspace and copy its ID. Workspace IDs start with wrkspc_.
+Go to API keys, and then select Create key.
+Set Linked account to the service account.
+Scope the key to the workspace, and then create the key.
+Copy the key, and share it and the workspace ID securely with the Agent
+365 AI administrator.
+Create a key for the entire organization
+In the Claude Console, create a service account for the integration, such
+as agent365-discovery.
+Add the service account to every workspace that contains agents that you
+want to discover, or to all workspaces. Select Workspace Developer, the
+only role available when you add a service account to a workspace.
+Go to API keys, and then select Create key.
+Set Linked account to the service account, and scope the key to the
+Organization. Don't select a workspace.
+Create the key, copy it, and share it securely with the Agent 365 AI
+administrator.
+Agent 365 discovers agents only in workspaces that the service account
+belongs to. When your organization adds a workspace, add the service account
+to it. Otherwise, Agent 365 won't discover that workspace's agents.
+Step 3: Generate test activity
+To confirm that observability works after you connect, make sure that the
+managed agent has recent session activity. In Anthropic, create a session
+that uses the managed agent and its environment, and then interact with the
+agent.
+You can skip this step if you only need the agent list. Agents appear in the
+registry without any activity.
+Step 4: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
 Open the Microsoft 365 admin center.
-Select Agents > All Agents.
-In Connected platforms, select Manage.
-Select + Connect a platform and choose Anthropic Claude.
-Enter the workspace ID and workspace-scoped API key.
-Validate the credentials.
-Save the connection.
-Select Sync agents.
-Verify activity
-After synchronization, open the imported agent and select Activity. After
-you interact with an agent in an Anthropic Claude session, allow 5 to 10
-minutes for the activity to appear in Agent 365.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Anthropic Claude, and then select Next.
+On Access, select the Connection scope that you chose in step 1.
+Single workspace: Enter the Workspace ID, which starts with
+wrkspc_, and the workspace-scoped API Key from step 2.
+Entire organization: Enter the organization-wide API Key from
+step 2. You don't need an organization ID
+or a workspace ID.
+For both scopes, the Authentication method is API key.
+Secretless authentication for Anthropic Claude is coming soon. Until
+then, connections use an API key.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a connection name, such as Anthropic – Entire
+organization. Under Import agents automatically, choose Never or
+On a schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away.
+Step 5: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents and
+their activity.
+On the Connected platforms page, select the Anthropic connection.
+Check the sync status and the number of agents.
+For Single workspace, compare the agents with the managed agents in
+that workspace.
+For Entire organization, compare the agents with the managed agents
+in every workspace that the service account belongs to. If Agent 365
+can't read one workspace, the sync shows partially completed. Agents
+from the other workspaces are still added.
+To check activity, interact with the agent in an Anthropic session, and
+then sync the connection on demand.
+Wait 10 to 15 minutes. Then open the agent in Agent 365 and select
+Activity.
+After the connection is working, Agent 365 picks up agent changes in Anthropic
+at each scheduled sync. To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+To rotate the API key:
+In the Claude Console, create a new API key with the same linked account
+and workspace settings.
+In Agent 365, edit the connection, and replace the API key.
+Sync the connection on demand to confirm access.
+In the Claude Console, delete the old key.
+To revoke access, delete the API key. For an Entire organization
+connection, you can also remove the service account from a workspace to stop
+discovery in that workspace only.
 Troubleshoot
 Symptom
 Likely cause
 Resolution
-Connection validation fails
-The workspace ID or key is incorrect, belongs to another workspace, or has expired
-Create a workspace-scoped key and verify the workspace ID.
-The connection saves but the agent doesn't appear
-The agent is in another workspace or synchronization isn't finished
-Confirm the workspace and run synchronization again.
-The agent appears but has no activity
-No session activity exists, collection is disabled, or processing is still in progress
-Interact with the agent and wait 5 to 10 minutes before checking Activity.
-A session doesn't appear in Agent Map
-Activity didn't finish processing
-Confirm the session appears on the agent Activity tab, then check Agent Map again.
-For connection issues that aren't specific to Anthropic Claude, see Troubleshoot connected platforms.
+Entire organization isn't available.
+Organization-scoped connections aren't turned on for your environment.
+Use Single workspace, or ask your Microsoft contact about availability.
+Validation reports that Admin API keys aren't supported.
+An Anthropic Admin API key was entered.
+Create an organization-wide key linked to a service account.
+Validation reports that the key is limited to one workspace.
+A workspace-scoped key was entered for Entire organization.
+Create an organization-wide key, or choose Single workspace.
+Validation fails.
+The key is incomplete, expired, or revoked, or the workspace ID is wrong.
+Check the key and the workspace ID. If needed, create a new key.
+A connection already exists.
+Another connection already uses the same organization or workspace ID.
+Use the existing connection.
+Expected agents don't appear.
+The agent is in the Default Workspace, in another workspace, or in a workspace that the service account doesn't belong to.
+Add the service account to the workspace, or move the agent to a named workspace. Then sync on demand.
+An agent appears but has no activity.
+The agent has no session activity yet, or processing isn't finished.
+Interact with the agent, sync on demand, and wait 10 to 15 minutes before you check Activity.
+A session doesn't appear in Agent Map.
+Activity processing isn't finished.
+Confirm that the session appears on the agent's Activity tab, and then check Agent Map again.
+For problems that aren't specific to Anthropic Claude, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)
