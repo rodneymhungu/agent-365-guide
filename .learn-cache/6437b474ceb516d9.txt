@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Generative AI Insights in Global Secure Access (preview)
 Generative AI Insights in Microsoft Entra Global Secure Access is a unified telemetry surface for Generative AI activity that flows through Internet Access. It captures both GenAI prompt requests sent to supported AI applications and Model Context Protocol (MCP) traffic between AI agents and remote MCP servers. Security and identity admins get a single page in the Microsoft Entra admin center where they can review prompt content, MCP operations, and the user identity, destination, and transaction that produced each event.
 Important

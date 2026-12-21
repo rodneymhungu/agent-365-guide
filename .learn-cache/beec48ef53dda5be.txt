@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Manage agent registry in Microsoft 365 admin center
 The agent registry in Microsoft 365 admin center provides a centralized view of all agents available for your organization. This list helps you monitor, manage, and govern agents for your organization.
 In this article, Registry refers to the agent inventory under Agents > All agents > Registry in the Microsoft 365 admin center. Use this inventory to manage agent records and their lifecycle. To manage plugins, skills, and MCP servers, use Agents > Tools.
@@ -79,7 +80,6 @@ Ownerless agent count - Administrators can view the total number of agents witho
 One-click filter - Selecting the dashboard pane instantly filters the agent list to display only shared agents missing an owner. This feature allows for quick triage and action.
 Real-time updates - The ownerless agent count automatically updates when you hard delete a user from the organization. This feature ensures that the dashboard reflects the current state without requiring manual refreshes.
 Agent risks
-The updated risk details experience is rolling out gradually. If you see the previous interface, the updated experience hasn't reached your region yet.
 The Agent Registry provides a consolidated view of agent risk across your tenant. Use this information to identify agents that need attention and work with your security team to investigate and remediate risks.
 Understand Dynamic Agent Risk
 Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview with an agent's exposure and blast radius to assess overall risk. The assessment reflects related security findings, rather than a count of individual detections.
@@ -92,6 +92,7 @@ Start with high-risk agents when you prioritize investigation. Work with the age
 For assessment coverage by agent type, licensing and roles, investigation and remediation, and risk-based Conditional Access, see Risky agents.
 Prerequisites for viewing agent risk
 Your tenant must have an E7 or Agent 365 (A365) license. To view your subscriptions in the Microsoft 365 admin center, select Billing > Licenses > Subscriptions. For more information, see Licensing for agent management.
+For supported agents that run locally on Windows devices, enable AI agent runtime protection with Microsoft Defender for Endpoint (preview) agents. It detects malicious prompts and risky actions and raises alerts for investigation.
 Investigate agent risks
 Review the agent's available risk assessment and supporting evidence. Use the source security portals for further investigation and remediation, subject to your roles and permissions.
 Each Microsoft security platform provides additional information about the risks it detects and the actions administrators can take.

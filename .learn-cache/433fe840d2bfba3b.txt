@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Agent 365 bulk onboarding with PowerShell
 Use Agent 365 bulk onboarding to reduce repetitive setup when onboarding multiple agents. Define agent identities, sponsors, owners, and registrations in one reviewable CSV, validate their relationships before provisioning, and review the results in one consolidated report. The scripts validate the complete file, calculate the dependency order, and then create each object by using Microsoft Graph.
 Use this workflow after you understand how to onboard a single agent with the Agent 365 CLI. When you need to onboard many agents at once or repeat tenant onboarding, define the objects and their relationships in one CSV file instead of running the CLI onboarding workflow separately for each agent.

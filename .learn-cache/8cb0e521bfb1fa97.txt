@@ -1,0 +1,208 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Connect ServiceNow to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect a ServiceNow instance to Microsoft Agent 365 so that its AI agents appear in the agent registry. Each connection reads one ServiceNow instance.
+This connection adds ServiceNow AI agents to the agent registry. It isn't a Microsoft 365 Copilot connector, and it doesn't index ServiceNow knowledge articles or other ServiceNow content.
+Two people usually share the setup:
+A ServiceNow administrator prepares agents in AI Control Tower and sets up sign-in in ServiceNow.
+An Agent 365 AI administrator creates the connection in the Microsoft 365 admin center.
+To connect ServiceNow, complete these steps in order:
+Prepare agents for synchronization.
+Choose how Agent 365 signs in.
+Create the connection.
+Verify the connection.
+What the connection supports
+Capability
+ServiceNow support
+Agent ID
+Yes.
+Observability
+Coming soon. Agents appear in the agent registry, but their Activity tab doesn't show data.
+Organizational-level support
+Yes. One connection discovers every eligible agent in the ServiceNow instance.
+Secretless authentication
+Yes. Use workload identity federation so that Agent 365 doesn't store a secret.
+What Agent 365 syncs
+Agent 365 syncs the AI agents that you build in ServiceNow AI Agent Studio
+and prepare in AI Control Tower, as described in step 1.
+For each agent, it maps these fields:
+Agent 365 field
+ServiceNow source
+Name
+The agent's name, or its sys_id when it has no name.
+Description
+The agent's description.
+Created and Last modified
+The agent's creation and update times.
+Every synced ServiceNow agent shows the status Active.
+Agent 365 doesn't sync an agent's instructions, model, tools, triggers, or
+status in ServiceNow.
+Before you begin
+Confirm that the Agent 365 AI administrator can create connections in the Microsoft 365 admin center.
+Get the HTTPS base URL of the ServiceNow instance, such as https://your-instance.service-now.com.
+Confirm that the instance uses the new AI Control Tower experience. Agent 365 doesn't read agents from the legacy AI Control Tower.
+Step 1: Prepare agents for synchronization
+Creating an agent in ServiceNow doesn't make it available to Agent 365. Agent 365 reads only agents that ServiceNow exposes as publishable assets. A ServiceNow administrator completes these steps for each agent:
+Create the agent in ServiceNow AI Agent Studio.
+In AI Control Tower, confirm that the agent appears in the inventory. A new agent might not appear right away.
+Change the agent from Unmanaged to Managed.
+In the agent's lifecycle, set the Deploy phase task to Approved and Completed, and then save.
+The Deploy phase task is a governance approval in the ServiceNow lifecycle. Completing it doesn't deploy or run the agent.
+Step 2: Choose how Agent 365 signs in
+Agent 365 can sign in to ServiceNow in either of these ways:
+Sign-in method
+How it works
+What to do now
+Workload identity federation (recommended)
+Agent 365 signs in with its Microsoft Entra ID token. ServiceNow checks the token and signs Agent 365 in as a service account. No secret is stored.
+Nothing. You set it up while you create the connection.
+Stored credential
+Agent 365 stores a client ID and client secret and uses them on every sync.
+Create the client credentials.
+Create the client credentials
+Complete this section only if you use a stored credential. A ServiceNow administrator completes these steps.
+Create a dedicated user for the integration, such as agent365.integration. Don't use a person's account.
+Assign these roles to the user:
+Role
+Why it's needed
+sn_ai_governance.retrieve_publishable_asset
+Lets Agent 365 read the agents that ServiceNow exposes as publishable assets.
+admin
+Lets Agent 365 read the instance_id system property, which it uses in each agent's ID. By default, only administrators can read system properties.
+Important
+The admin role gives the integration user full access to the ServiceNow instance. Keep the client secret secure, or use workload identity federation instead.
+Go to Inbound integrations, and create an integration that uses OAuth - Client credentials grant.
+Enter a name that identifies the integration, such as Microsoft Agent 365.
+For OAuth Application User, select the integration user.
+For Auth scope, select sn_ai_governance.retrieve_publishable_asset.
+Clear Allow access only to APIs in selected scope. If it's selected, Agent 365 can't call the publishable assets API.
+Save the integration, and then copy the client ID and client secret.
+Share the instance URL, client ID, and client secret securely with the Agent 365 AI administrator.
+Inbound client credentials can depend on a ServiceNow system property that's turned off by default. For more information, see Client credentials in the ServiceNow documentation.
+Step 3: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin center. For a description of each page in the Add a connection pane, see Create a platform connection.
+Open the Microsoft 365 admin center.
+Select Agents > All agents, and then select Manage connected platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select ServiceNow, and then select Next.
+On Access, under Sign-in method, select Workload identity federation (recommended) or Stored credential. Then complete the steps for that method, and select Next:
+Workload identity federation
+Stored credential
+Agent 365 validates the connection. If validation fails, see Troubleshoot.
+On Configuration, enter a connection name, such as ServiceNow – Production. Under Import agents automatically, choose Never or On a schedule. For details, see Synchronize agents. Select Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away. Scheduled sync times use the time zone of the browser where you save the connection.
+Workload identity federation
+The setup script creates everything that Agent 365 needs in ServiceNow, so you don't need to create a user or client credentials.
+The Agent 365 AI administrator completes steps 1 and 4. A ServiceNow administrator completes steps 2 and 3.
+On Access, select Download setup script, or select Copy script. Give the script to the ServiceNow administrator.
+The script works only for your Microsoft 365 tenant, and its file name reflects that. To connect another tenant, download the script from that tenant's admin center.
+In ServiceNow, sign in as an administrator, go to System Definition > Scripts - Background, paste the script, and then select Run script.
+The script sets up an OIDC provider that accepts only Agent 365's Microsoft Entra ID token from your organization, and a service account that can only call web services and has the sn_ai_governance.retrieve_publishable_asset role. It also lets that role read the instance_id system property.
+Review the script output, and complete any manual steps that it lists.
+Back on Access, enter the instance URL, such as https://your-instance.service-now.com.
+Use the public HTTPS base URL on service-now.com, without a record or API
+path. Workload identity federation doesn't support custom instance domains. Confirm that the script
+ran in this instance, not a development or test instance with a similar
+name.
+Before you select Next, confirm that the OIDC provider exists, the
+web-service account is active, and the role and instance_id access from
+the script are in place. Don't assign the admin role to the service account
+as a workaround. Successful sign-in doesn't make unprepared agents
+publishable. Complete step 1
+in the new AI Control Tower.
+ServiceNow describes external token validation under OAuth inbound authentication.
+Use the setup card's tenant-specific values for this connection, not a
+user SSO configuration. Observability is coming soon, so an empty
+Activity tab doesn't indicate a sign-in failure.
+To set up ServiceNow without the script, expand Set it up by hand instead on Access, and follow the steps there.
+Stored credential
+On Access, enter these values:
+Field
+Value
+Instance URL
+The HTTPS base URL only, such as https://your-instance.service-now.com. Don't include an API path or a link to a record.
+Client ID
+The client ID from Create the client credentials.
+Client secret
+The client secret from the same integration.
+Step 4: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents.
+On the Connected platforms page, select the ServiceNow connection.
+Check the sync status and the number of agents.
+Compare the agents with the agents that you prepared in step 1.
+Agent 365 adds agents that you prepare later at the next scheduled sync, or when someone selects Sync agents. Removing an agent from ServiceNow doesn't always remove it from the agent registry. For more information, see Current limitations.
+To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Each ServiceNow instance can have only one connection. To change how Agent 365 signs in, edit the existing connection instead of creating a new one.
+Workload identity federation: There's no secret to rotate. To revoke access, delete the OIDC provider that the setup script created, deactivate the service account, or remove the sn_ai_governance.retrieve_publishable_asset role from the service account. Running the setup script again restores access.
+Stored credential: ServiceNow doesn't generate a new secret for an existing inbound integration, so rotate the credential by replacing the integration. Do this as often as your security policy requires.
+In ServiceNow, create a new inbound integration for the same integration user. Follow steps 3 through 9 in Create the client credentials.
+In Agent 365, edit the ServiceNow connection, and replace the client ID and client secret with the new values.
+Open the connection, and select Sync agents to confirm that Agent 365 can still read your agents.
+In ServiceNow, delete the old inbound integration.
+To revoke access, delete the inbound integration, or remove the sn_ai_governance.retrieve_publishable_asset role from the integration user.
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+ServiceNow isn't listed on Platform.
+ServiceNow connections aren't available in your environment.
+Ask your Microsoft contact about availability.
+Validation fails with Authentication failed.
+With a stored credential, ServiceNow refused the client ID and client secret, or refused the request to list agents. The values might be from different inbound integrations, or the integration might be deleted. The integration user might not have the sn_ai_governance.retrieve_publishable_asset role, Auth scope might be wrong, or Allow access only to APIs in selected scope might be selected.
+Copy the client ID and client secret from the same inbound integration, and check the client credentials system property for your ServiceNow release. Then check the role, Auth scope, and Allow access only to APIs in selected scope in Create the client credentials.
+Validation fails with Connection validation failed.
+The instance URL is wrong, or AI Control Tower isn't installed on the instance, so the publishable assets API doesn't exist.
+Check the instance URL. Make sure that AI Control Tower is installed on the instance.
+Validation fails with Invalid instance URL.
+Agent 365 doesn't allow connections to the address, for example a private or internal network address.
+Enter the instance's public URL, such as https://your-instance.service-now.com.
+Validation says that the address must end in service-now.com.
+Workload identity federation works only with instance URLs on service-now.com, not with custom domains.
+Enter the instance's service-now.com URL, or use a stored credential.
+Validation fails with ServiceNow didn't accept Agent 365's Microsoft Entra ID token.
+The setup script wasn't run, didn't finish, or was downloaded from another Microsoft 365 organization. Or the OIDC provider was deleted, or the service account is inactive or locked out.
+Download the setup script on Access, run it again, and complete any steps that it lists.
+Validation says that Agent 365 signed in but its service account can't read AI agents.
+The service account doesn't have the sn_ai_governance.retrieve_publishable_asset role.
+Run the setup script again, or add the role to the service account by hand.
+Validation says that Microsoft Entra ID didn't issue a keyless sign-in token.
+Microsoft Entra ID couldn't issue a token for your organization.
+Try again later. If it keeps happening, use a stored credential, or contact Microsoft support.
+Validation fails with A connection to this ServiceNow instance already exists, or says that a connection already uses this instance URL and client ID combination.
+Each ServiceNow instance can have only one connection.
+Use the existing connection. To change how it signs in, edit it.
+A sync fails with Access denied or Sign-in failed.
+The credentials stopped working after the connection was created. With a stored credential, the inbound integration might be deleted, or the client secret might have changed. With workload identity federation, the OIDC provider might be deleted, or the service account might be inactive.
+Edit the connection with the current client ID and client secret, or run the setup script again. Then select Sync agents.
+A sync fails with Missing permissions.
+With workload identity federation, the service account lost the sn_ai_governance.retrieve_publishable_asset role.
+Run the setup script again, or add the role by hand. Then select Sync agents.
+A sync fails with Too many requests.
+ServiceNow is limiting requests from Agent 365.
+Wait a few minutes, and then select Sync agents.
+A sync fails with Agents couldn't be saved.
+Agent 365 can't read the instance_id system property, so it can't build the agents' IDs.
+With workload identity federation, run the setup script again, and complete any steps that it lists. With a stored credential, assign the admin role to the integration user. Then select Sync agents.
+Validation succeeds, but expected agents don't appear.
+The agent isn't Managed, or its Deploy task isn't Approved and Completed. Or the agent is in the legacy AI Control Tower.
+Complete step 1 in the new AI Control Tower, and then select Sync agents.
+A new agent isn't in AI Control Tower.
+The AI Control Tower inventory hasn't updated yet.
+Wait, and then check AI Control Tower again.
+An agent that you removed from ServiceNow still appears.
+Agent 365 removes agents only after a sync that reads every agent. A failed or partial sync doesn't remove any.
+Fix the sync failure, and then select Sync agents. If the agent still appears, remove it from the agent registry.
+An agent's Activity tab doesn't show data.
+Observability for ServiceNow isn't available yet.
+This behavior is expected.
+For problems that aren't specific to ServiceNow, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Troubleshoot connected platforms

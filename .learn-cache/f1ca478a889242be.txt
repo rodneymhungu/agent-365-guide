@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Salesforce Agentforce to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -29,6 +30,39 @@ Organizational-level support
 Yes. One connection discovers the active agents in one Salesforce org. To discover agents in several orgs with one connection, choose Entire organization when you create the connection.
 Secretless authentication
 Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the Agentforce agents in each Salesforce org that the
+connection reads. For each agent, it maps these fields:
+Agent 365 field
+Salesforce source
+Name
+The agent's label.
+Version
+The agent's version.
+Status
+Active or Inactive, from the agent's state in Salesforce.
+Created and Last modified
+The agent's CreatedDate and LastModifiedDate.
+Platform details
+The agent type and the Salesforce instance URL.
+Instructions
+The agent's planner instructions.
+Tools
+The agent's actions (planner functions).
+Connected agents
+The agent's plugins.
+Topics
+The agent's topics.
+Agent 365 doesn't sync agent descriptions, so Salesforce agents show No
+description provided.
+Warning
+Remove from platform deletes the agent in Salesforce. You can't undo it.
+To delete agents, the user that Agent 365 signs in as (the Run As user or
+the integration user) needs the Manage AI Agents permission. This
+permission lets a user manage, activate, and deactivate agents. For
+details, see Access Agentforce Studio. Salesforce
+can't delete an active agent, so deactivate the agent in Salesforce before
+you remove it. For more information, see Delete an Agent or Agent Version.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
@@ -48,8 +82,8 @@ For more information, see Step 3: Access.
 Step 1: Create an external client app
 If you use workload identity federation, skip this step. The setup script in
 Set up workload identity federation
-deploys its own external client app, named Agent 365, which needs no
-consumer secret.
+deploys its own external client app, named Agent 365, which doesn't need
+a consumer secret.
 A Salesforce administrator completes this step. The app's Run As user is
 the identity that Agent 365 uses to read agents and activity.
 In Salesforce, select Setup, and then search for App Manager.
@@ -73,7 +107,7 @@ Data 360 data space.
 On the app's Settings tab, expand OAuth Settings, select
 Consumer Key and Secret, and copy the consumer key and consumer
 secret.
-In Setup > My Domain, copy the Current My Domain URL.
+In Setup, go to My Domain, and copy the Current My Domain URL.
 Share the My Domain URL, consumer key, and consumer secret securely with
 the Agent 365 AI administrator.
 Step 2: Turn on Agentforce session tracing
@@ -151,6 +185,9 @@ The script says which Microsoft 365 organization it's for, shows what it's
 going to deploy, and asks you to confirm. Sign in to the org as a
 Salesforce admin in the browser window that opens. Then enter the username
 of the integration user that Agent 365 signs in as.
+Confirm the target org before you approve deployment. If
+AGENT365_SF_TARGET_ORG is set from earlier work, check that it identifies
+this org. The script can use that value instead of the URL.
 When the script finishes, it prints the My Domain URL and the consumer key.
 On the Access page, enter them in Domain URL and Consumer Key,
 and then select Next to check the connection.
@@ -183,6 +220,17 @@ Lets the handler read Microsoft Entra ID's signing keys from https://login.micro
 Token exchange handler
 Agent365
 Turns on the Apex class for the app. It runs as the integration user, and never creates users or contacts.
+The Agent 365 keyless sign-in permission set permits sign-in only. It
+doesn't grant access to agents or Data 360. To delete agents from Agent 365,
+also give the integration user the Manage AI Agents permission. Before you select Next, check
+that deployment succeeded, the handler is enabled for the app, and the
+integration user is active, has the permission set, and can read the agents.
+For activity, also check that the user can query the default Data 360
+data space and that session tracing
+is on.
+For Salesforce's token validation and user mapping model, see OAuth 2.0 token exchange handlers.
+Use the Agent 365 script's handler and tenant restrictions rather than
+replacing them with a generic example.
 Running the script again is safe. It updates the same components, and the
 consumer key stays the same. Run it again after you change the integration
 user, or if the values on the card change. To use an org that the Salesforce
@@ -266,6 +314,9 @@ Run a new conversation after tracing is on. If needed, select Refresh Now on the
 A session appears in Data 360, but Activity is empty.
 Observability collection is off, the connection hasn't synced since the conversation, tracing uses another data space, or the Run As user can't query Data 360.
 Turn on Collect agent observability data, sync on demand, and give the Run As user access to Data 360, for example with the Data Cloud Architect permission set.
+Remove from platform fails.
+The agent is active in Salesforce, or the user that Agent 365 signs in as doesn't have the Manage AI Agents permission.
+Deactivate the agent in Salesforce, give the user the Manage AI Agents permission, and then try again.
 For problems that aren't specific to Salesforce Agentforce, see Troubleshoot connected platforms.
 Related content
 Connected platforms in Microsoft Agent 365

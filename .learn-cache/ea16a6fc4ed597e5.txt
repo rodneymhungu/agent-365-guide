@@ -1,10 +1,10 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Agent settings in Microsoft 365 admin center
 The Agent settings page in Microsoft 365 admin center provides centralized controls for managing AI agents across your organization. These settings help administrators enforce security, compliance, and governance standards while enabling flexibility for collaboration and productivity.
 Overview
 The Agent settings page includes the following configuration options:
 Agent management rules - Set and run rules to manage or perform actions on agents.
 Agent and plugin access - Specify which categories of AI agents and plugins are permitted for use within the organization.
-Security templates - Create preset policies, rules, and allow lists for new AI agents to ensure consistency and compliance.
 Sharing - Manage who can share AI agents within your organization and define the methods they can use to share them.
 User access - Control which users or groups can interact with AI agents and plugins, aligning access with organizational roles and permissions.
 Agent feedback sharing - Control whether agent usage feedback is shared with agent developers to help improve agent quality and reliability.
@@ -22,7 +22,6 @@ Agent management rules currently support the following governance scenarios:
 Install Microsoft agents
 Reassign ownerless agents created with Agent Builder to manager
 Block ownerless agents without usage
-Apply a template to agents
 Reject agent publish requests older than a specified number of days
 Install Microsoft agents
 Microsoft first-party (1P) agents are consistently among the most installed and widely used agents. However, administrators currently lack a scalable way to install these agents proactively across their tenant.
@@ -40,16 +39,6 @@ Review ownerless agents before reassignment
 Transfer ownership by using a bulk reassignment action to the manager of the previous owner based on Microsoft Entra ID hierarchy
 Block ownerless agents without usage
 Admins can create a custom rule to block multiple ownerless agents that have no usage.
-Apply a template
-Use the Apply template action in an agent management rule to apply security policies to existing agents. This action helps you apply policies at scale after agents are published instead of applying policies to each agent individually.
-When you create the rule, define conditions that identify the agent instances you want to manage. The rule evaluates agents in the registry that have an agent identity. It doesn't apply to agent blueprints or AI teammates.
-To apply a template:
-In the Microsoft 365 admin center, go to Agents > Settings > Agent management rules, and then select Add rule.
-Select Apply template as the rule action.
-Define the applicable criteria that determine which agent instances the rule applies to.
-Choose a preexisting template, or select policies from the Custom section to create a custom configuration. Review the selected policies, and then save the rule.
-In the rule details pane, choose all agents or select a subset of agents from the list. Run the rule to apply the template.
-The Apply template action is a one-time bulk operation. It isn't a scheduled rule.
 Reject agent publish requests older than a specified number of days
 Admins can create a custom rule to reject multiple agent publish requests that are older than a specified number of days.
 Agent and plugin access
@@ -60,9 +49,6 @@ Allow agents and plugins built by external publishers - Enables users to install
 Tip
 If you disable an option, agents and plugins of that type don't appear for users in the Agent store.
 Users see agents and plugins built by Microsoft even if you disable the setting, but they can't install those agents and plugins.
-Policy templates
-To enhance governance and security for agents, apply a template that includes predefined security policies.
-For more information about templates, see Policy templates.
 Sharing
 Use Sharing to set who can share agents within your organization and how sharing works.
 Options include:

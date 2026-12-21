@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Agent management roles and permissions in Microsoft 365 admin center
 Access to agent management in Microsoft 365 admin center is controlled by Microsoft Entra admin roles.
 While several administrative and security roles can view agent-related information for monitoring and reporting purposes, only select roles are authorized to perform governance actions such as approving agent requests or assigning ownership.

@@ -1,0 +1,382 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Connect Google Gemini Enterprise to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect Google Gemini Enterprise to Microsoft Agent 365 to discover agents in
+your Gemini Enterprise apps and view them in the agent registry. You can also
+collect their activity. One connection can discover agents in one Google
+Cloud project or across your entire Google Cloud organization.
+Agent 365 reads Gemini Enterprise agents through the Discovery Engine API
+(discoveryengine.googleapis.com). To connect agents deployed directly to
+Vertex AI Agent Engine instead, see Connect Google Vertex AI.
+The setup involves two administrator roles:
+A Google Cloud administrator configures authentication, grants roles, and
+turns on telemetry.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect Google Gemini Enterprise, complete these steps in order:
+Choose the connection scope.
+Create the service account.
+Turn on telemetry.
+Create the connection.
+Verify the connection.
+What the connection supports
+Capability
+Google Gemini Enterprise support
+Agent ID
+Yes.
+Observability
+Yes. Grant the observability roles in step 2, and turn on telemetry in step 3.
+Organizational-level support
+Yes. One connection can discover agents in every project in your Google Cloud organization. See step 1.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the agents of the assistant in each Gemini Enterprise app
+that the connection can read. For each agent, it maps these fields:
+Agent 365 field
+Gemini Enterprise source
+Name
+The agent's display name, or its resource name when it has none.
+Description
+The agent's description.
+Instructions
+The agent's instructions.
+Model
+The assistant's default model and allowed models.
+Tools
+The agent's enabled tools. For agents built with the Agent Development Kit (ADK), the methods that the agent exposes.
+Guardrails
+The Model Armor settings.
+Owner
+The agent's owner in Google Cloud IAM.
+An enabled agent is Published, and any other agent is Draft. The
+status is Active or Inactive.
+Agent 365 doesn't sync an agent's knowledge sources.
+Before you begin
+Confirm that the Agent 365 AI administrator can create connections in the
+Microsoft 365 admin center.
+Identify the Google Cloud project ID that contains your Gemini Enterprise
+app, and the app's location: Global, US, or EU.
+Confirm that billing is enabled for the project that contains the service
+account (or the workload identity pool). Google bills the Discovery Engine,
+Cloud Logging, and BigQuery requests that Agent 365 makes to that project.
+To connect the entire organization, get your numeric Google Cloud
+organization ID, and confirm that you have permission to grant roles on the
+organization.
+Choose a sign-in method:
+Workload identity federation (recommended): A Google Cloud
+administrator runs a setup script in Google Cloud Shell while you create
+the connection. The script sets up Google Cloud to trust only Agent 365.
+Agent 365 doesn't store a secret.
+Stored credential: You need a JSON key for the service account.
+For more information, see Step 3: Access.
+Step 1: Choose the connection scope
+The connection scope decides which Google Cloud projects Agent 365 reads.
+Connection scope
+Discovers agents in
+What the Google Cloud administrator sets up
+One project
+Every Gemini Enterprise app in one project and location.
+A service account in that project with the roles in step 2, or workload identity federation in that project.
+Entire Google Cloud organization
+Every project in the organization where the identity has the required roles.
+A service account (or workload identity pool) in a management project, with the Browser role on the organization and the roles in step 2 on the organization or in each target project.
+Choose the organization scope when your Gemini Enterprise apps are spread
+across projects. The Browser role lets Agent 365 list the organization's
+projects. If you grant the step 2 roles in each project instead of on the
+organization, grant them in each project that your organization adds later.
+For more information, see Organizational-level support.
+Step 2: Create the service account
+A Google Cloud administrator completes this step.
+If you use workload identity federation, don't create a service account or a
+JSON key. The setup script grants roles directly to Agent 365's federated
+identity. The discovery and observability roles in this step still apply,
+but you grant them to that federated identity. Continue with
+step 3, and then set up workload identity federation.
+Create a service account for the integration, such as agent365-gemini-discovery.
+For organization scope, create it in a management project.
+Grant the service account the Discovery Engine Viewer role
+(roles/discoveryengine.viewer) or a custom role with these Discovery
+Engine permissions in each project that contains a Gemini Enterprise app
+to synchronize:
+discoveryengine.collections.list
+discoveryengine.engines.list
+discoveryengine.assistants.list
+discoveryengine.assistants.get
+discoveryengine.agents.list
+discoveryengine.agents.get
+If your Gemini Enterprise app includes Agent Development Kit (ADK)
+agents that run on Vertex AI Agent Engine, also grant
+aiplatform.reasoningEngines.get (provided by Vertex AI Viewer,
+roles/aiplatform.viewer) in each project that hosts those Agent
+Engines.
+Add discoveryengine.agents.delete only if administrators should be
+able to delete an agent in Gemini Enterprise by removing it in Agent
+365.
+For Entire organization, also grant the Browser role
+(roles/browser) on the organization so Agent 365 can list projects:
+resourcemanager.organizations.get
+resourcemanager.folders.get
+resourcemanager.folders.list
+resourcemanager.projects.get
+resourcemanager.projects.list
+You can grant the Discovery Engine permissions on the organization or in
+each target project.
+To collect activity, also grant these roles in each project that contains
+a Gemini Enterprise app:
+Role
+Role ID
+Lets Agent 365
+Logs Viewer
+roles/logging.viewer
+Read Gemini Enterprise usage logs to find the agent's interactions.
+BigQuery Data Viewer
+roles/bigquery.dataViewer
+Read the trace tables linked from Cloud Trace.
+BigQuery Job User
+roles/bigquery.jobUser
+Run the queries that retrieve spans.
+Both BigQuery roles are required to collect activity. BigQuery Data Viewer
+reads the tables, and BigQuery Job User runs the queries. For ADK agents
+that run on Vertex AI Agent Engine in another project, also grant both
+BigQuery roles in that project, because Agent 365 reads those agents'
+spans from the project where the Agent Engine runs. For Entire
+organization, grant these roles on the organization, or in each project
+that contains agents.
+Create a JSON key for the service account, and share it securely with the
+Agent 365 AI administrator. Share the complete key file, including the
+opening and closing braces, not only the
+private_key value.
+Step 3: Turn on telemetry
+A Google Cloud administrator completes this step in each project that
+contains a Gemini Enterprise app. Agent 365 can't turn on usage logs or trace
+collection, or create the linked dataset for you. Skip this step if you only
+need the agent list.
+Enable the Discovery Engine API, Cloud Logging API, BigQuery API, and
+Cloud Trace API.
+Turn on Gemini Enterprise usage logs (user activity logging) so that
+Gemini Enterprise writes the
+discoveryengine.googleapis.com/gemini_enterprise_user_activity log. For
+instructions, see Set up usage audit logs
+in the Google Cloud documentation.
+Turn on OpenTelemetry trace collection in the Gemini Enterprise
+observability settings. For instructions, see Manage observability settings
+in the Google Cloud documentation.
+Create a Cloud Trace linked BigQuery dataset, and confirm that the
+trace_analytics_link dataset and its _AllSpans view exist.
+For ADK agents that run on Vertex AI Agent Engine in another project, also
+enable the BigQuery API and Cloud Trace API, and create the linked dataset in
+that project.
+Prompt and response logging is a separate Gemini Enterprise setting. It's
+optional, and the connection doesn't turn it on.
+Step 4: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
+Open the Microsoft 365 admin center.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select Google, and then select Gemini Enterprise.
+Select Next.
+On Access, under Connect to, choose Single Google Cloud project
+or Entire organization, as you decided in step 1. For Entire organization, also
+enter the Organization Id. Then, under Region, select the location
+of your Gemini Enterprise app: Global, US, or EU.
+Under Sign-in method, select one of these options:
+Workload identity federation (recommended): This option is selected
+by default. Complete Set up workload identity federation, and then enter the
+Workload identity provider and Project Id that the setup script
+prints.
+Stored credential: Enter the Project Id. Under Secret access
+key, select Browse, and choose the service account's JSON key
+file.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a connection name, such as Google Gemini
+Enterprise – Production. Under Import agents automatically, choose
+Never or On a schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away.
+To synchronize agents from multiple Google Cloud projects with one
+connection, by using workload identity federation or a stored credential, see Configure cross-project access for Google Vertex AI (preview).
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to Google Cloud
+by using a short-lived token from your organization's Microsoft Entra tenant, so
+you don't need to create or store a service account key. Google Cloud trusts
+that token through a workload identity pool and an OpenID Connect (OIDC)
+provider. Google's Security Token Service exchanges it for a
+short-lived Google Cloud access token.
+When you select Workload identity federation (recommended) on the
+Access page, the Sign in with Microsoft Entra ID card appears. A
+Google Cloud administrator completes these steps. They need permission to
+create workload identity pools and to grant Identity and Access Management
+(IAM) roles in the project, or in the organization for Entire organization.
+On the card, select Download setup script. The script contains the
+values that Google Cloud uses to verify tokens for your organization. None
+of them is a secret.
+Each script is made for one Microsoft 365 organization, one Connect
+to choice, and one Google Cloud project or organization. If you change
+Connect to, the project ID, or the organization ID, download the
+script again. If you manage more than one Microsoft 365 organization,
+download the script from the admin center of the organization that you're
+connecting.
+Select Open Google Cloud Shell. In Cloud Shell, select More >
+Upload, and upload the script.
+Run gcloud config get-value project, and confirm the project that will
+hold the pool before you run the script.
+In Cloud Shell, run the downloaded script. Review the organization,
+Connect to choice, and proposed changes, and then confirm.
+On the Agent 365 Access page, enter the Workload identity
+provider and Project Id values that the script prints. The provider
+name looks like
+projects/123456789012/locations/global/workloadIdentityPools/agent365/providers/entra-id.
+It uses the project number, not the project ID. Copy the full resource
+name without adding https:// or //iam.googleapis.com/. In Project
+Id, use the project ID that the script prints, not a numeric project
+number or organization ID.
+The setup script runs gcloud commands that:
+Enable the APIs that it needs, including IAM, Security Token Service,
+Cloud Resource Manager, Discovery Engine, Cloud Logging, and BigQuery.
+Create the workload identity pool agent365, and the OIDC provider
+entra-id in it. The provider trusts your Microsoft Entra tenant as the
+issuer, and accepts only Agent 365's audience. Its attribute condition
+accepts a token only when the token's tenant (tid) and subject (sub)
+match your tenant and Agent 365.
+Grant roles to Agent 365's federated identity, including Discovery Engine
+Viewer (roles/discoveryengine.viewer), Logs Viewer
+(roles/logging.viewer), BigQuery Data Viewer
+(roles/bigquery.dataViewer), and BigQuery Job User
+(roles/bigquery.jobUser), plus Browser (roles/browser) on the
+organization for Entire organization.
+The script doesn't create a service account key. If the provider already
+exists, the script updates it. For ADK agents that run on Vertex AI Agent
+Engine in another project, also grant Vertex AI Viewer and both BigQuery
+roles in that project to the same federated identity principal
+(principal://iam.googleapis.com/projects/<project-number>/locations/global/workloadIdentityPools/agent365/subject/<subject>).
+To set up workload identity federation without the script:
+On the card, select See the values for manual setup.
+Create the pool and provider with the Issuer URI and Allowed
+audience values.
+Map google.subject to assertion.sub, and map attribute.tid to
+assertion.tid.
+Set the attribute condition to the Tenant ID and Subject values,
+and then grant the roles to the principal for the Subject value.
+Confirm access for discovery and activity
+For Entire organization, confirm that the federated principal has the
+Browser role on the organization and the Discovery Engine Viewer
+role in each target project, directly or inherited.
+Grant Logs Viewer and both BigQuery roles to the same federated
+principal where it reads usage logs and traces and runs queries. Don't
+assume that creating the pool or granting project-listing access grants
+access to every project's telemetry.
+For ADK agents in another project, also check Vertex AI Viewer, both
+BigQuery roles, and the linked dataset in the Agent Engine project. Complete
+step 3 even when the script succeeds. Creating a
+trust doesn't turn on usage logs or trace collection.
+Before you select Next, check that the provider is enabled, the script
+completed, and the selected app location is Global, US, or EU
+as appropriate. If the pool or provider already serves another connection,
+check its trust before changing or deleting it.
+For Google's trust and IAM concepts, see Configure Workload Identity Federation with other identity providers.
+Use the Agent 365 values and mappings from the setup card. This connection
+grants access directly to the federated principal. It doesn't need a service
+account key or service account impersonation.
+Step 5: Verify the connection
+When the first sync finishes, verify agent discovery. Complete steps 3
+through 5 only if you configured activity collection.
+On the Connected platforms page, select the Google Gemini Enterprise
+connection.
+Check the sync status and the number of agents. For organization scope,
+confirm that agents from each expected project appear.
+Start a new conversation with a synchronized agent in the Gemini
+Enterprise app.
+After the activity is available in Google Cloud, sync the connection on
+demand.
+Open the agent in Agent 365, and select Activity.
+Agent 365 collects activity for conversations that users start in the Gemini
+Enterprise app after you turn on usage logs and trace collection.
+Conversations that started earlier don't produce activity. Activity can take
+15 minutes or more to appear after an agent runs.
+A connection can sync agents but return no activity when the roles, APIs,
+usage logs, trace collection, or linked dataset aren't set up in the project
+where the Gemini Enterprise app (or an ADK agent's Agent Engine) runs.
+To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Connections that use workload identity federation have no secret to rotate.
+To rotate a JSON key for a stored credential:
+In Google Cloud, create a new JSON key for the service account.
+In Agent 365, edit the connection. Under Secret access key, upload the
+new JSON key file.
+Sync the connection on demand to confirm access.
+In Google Cloud, delete the old key.
+To revoke access for a stored credential, delete the service account key or
+disable the service account.
+For workload identity federation, delete the entra-id provider and the
+agent365 workload identity pool, and remove the roles that the setup script
+granted. Before you run the following commands, replace <project-id> with
+the ID of the project that contains the pool.
+Important
+Deleting the provider or pool revokes access for every connection that uses
+it. Confirm that no other connection needs these resources before you
+delete them.
+gcloud iam workload-identity-pools providers delete entra-id --workload-identity-pool=agent365 --location=global --project=<project-id>
+gcloud iam workload-identity-pools delete agent365 --location=global --project=<project-id>
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+Validation fails with "Authentication failed" and the key is correct.
+Billing is disabled for the service account's project, or a network restriction blocks Agent 365.
+Enable billing for the service account's project. Check the VPC Service Controls guidance in Network requirements.
+Validation reports that a VPC Service Controls perimeter blocked the request.
+The perimeter doesn't allow the service account or federated identity.
+Allow the identity through the perimeter for the Discovery Engine API (discoveryengine.googleapis.com) and, for Entire organization, the Cloud Resource Manager API (cloudresourcemanager.googleapis.com).
+Validation fails with "Google Cloud refused the sign-in."
+The provider's issuer, allowed audience, or attribute condition doesn't match the values on the card. The provider name might be incorrect, or the setup script might be from another organization's admin center.
+Download the setup script from this organization's admin center, run it, and enter the provider name and project ID that it prints. For manual setup, compare the provider with the values under See the values for manual setup.
+Validation fails with "Google Cloud denied access."
+The sign-in works, but Agent 365's identity is missing a role in the project or the organization.
+Download the setup script on the Access page and run it again for the connection's Connect to choice, or grant Discovery Engine Viewer (and Browser on the organization for Entire organization).
+The Workload identity provider box shows an error.
+The value isn't a full provider resource name.
+Enter the name that the setup script prints, such as projects/123456789012/locations/global/workloadIdentityPools/agent365/providers/entra-id. Use the project number, not the project ID.
+Sync completes, but no agents appear.
+Discovery Engine Viewer is missing, or the selected location doesn't match the Gemini Enterprise app.
+Grant Discovery Engine Viewer in the project, and select the app's location (Global, US, or EU).
+An organization-scoped connection misses a project.
+The identity doesn't have Discovery Engine Viewer in that project, or doesn't have Browser on the organization.
+Grant the missing roles, and then sync on demand.
+ADK agents appear with limited metadata.
+aiplatform.reasoningEngines.get is missing in the Agent Engine project.
+Grant Vertex AI Viewer (roles/aiplatform.viewer) in the project that hosts the Agent Engine.
+Agents sync, but no activity appears.
+Observability isn't configured.
+Complete the roles in step 2 and the telemetry setup in step 3.
+No activity, and validation warns that usage logs can't be read.
+roles/logging.viewer is missing.
+Grant Logs Viewer to the identity.
+Queries fail, although the tables can be read.
+roles/bigquery.jobUser is missing.
+Grant BigQuery Job User to the identity.
+_AllSpans doesn't exist.
+The Cloud Trace linked dataset isn't created.
+Create the linked dataset, and confirm the trace_analytics_link dataset and _AllSpans view exist.
+No activity for ADK agents.
+The Agent Engine project lacks the BigQuery roles or linked dataset.
+Grant both BigQuery roles and create the linked dataset in the Agent Engine project.
+No activity for an existing conversation.
+The conversation started before usage logs and trace collection were turned on.
+Start a new conversation with the agent.
+For problems that aren't specific to Google Gemini Enterprise, see
+Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Connect Google Vertex AI
+Monitor third-party agent activity (preview)

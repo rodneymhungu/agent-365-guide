@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Understand AI agent risk in Microsoft Defender
 AI agent risk in Microsoft Defender helps security administrators prioritize agents for investigation and security improvements. Review overall risk together with runtime risk, exposure, and blast radius to understand the security conditions associated with an agent.
 The inventory includes cloud agents registered with Microsoft Agent 365 and local agents discovered on endpoint devices. Discovery doesn't mean that every risk dimension is supported for an agent. Dynamic agent risk is in preview. For licensing and roles in Microsoft Entra ID Protection, see Risky agents in Microsoft Entra ID Protection.

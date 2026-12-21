@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Microsoft Agent 365
 Microsoft Agent 365 is a Microsoft 365 service that provides a centralized control plane for AI agents. It enables organizations to discover, manage, govern, and secure agents across their environments. Agent 365 works with agents built on Microsoft platforms and with agents built or acquired from third‑party sources; and integrates with Microsoft 365 administration, identity, security, and compliance capabilities.
 Available plans

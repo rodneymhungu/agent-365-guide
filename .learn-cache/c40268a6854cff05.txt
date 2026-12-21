@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What's new in Microsoft Defender XDR
 Lists the new features and functionality in Microsoft Defender XDR.
 For more information on what's new with other Microsoft Defender security products and Microsoft Sentinel, see:
@@ -9,6 +10,8 @@ What's new in Microsoft Defender for Cloud
 What's new in Microsoft Sentinel
 What's new in Microsoft Purview
 You can also get product updates and important notifications through the message center.
+December 2026
+(Preview) The DisruptionAndResponseEvents table in advanced hunting now records the outcome of each automatic attack disruption action request (succeeded, failed or skipped) and links it to the alert that triggered the action. New columns include AlertId and FailureReason.
 November 2026
 Domain filter in device inventory portal: You can now filter devices by their Active Directory domain in the device inventory. This makes it easier to narrow the inventory to devices belonging to a specific domain for investigation and device management. For more information, see Device inventory field and filter reference.
 Expanded identity activity visibility in advanced hunting: Advanced hunting now includes additional Active Directory activity in identity event tables. Use IdentityDirectoryEvents for DRSR and GPO update events, IdentityQueryEvents for LDAP search and LDAP ping events, and IdentityLogonEvents for Kerberos and LDAP bind extended events. For more information, see Advanced hunting schema tables.

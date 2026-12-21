@@ -1,7 +1,8 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Understand use case classification in Microsoft Cowork and Agent 365 (Frontier)
 Important
 This feature is part of Frontier preview program. Frontier connects you directly with Microsoft’s latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities may change over time.
-Use case classification is currently available for Frontier tenants with at least 50 Copilot licenses. Frontier tenants with fewer than 50 Copilot licenses will receive access in a future release.
+Use case classification is currently available for Frontier tenants with more than 20 Copilot licenses. Frontier tenants with 20 or fewer Copilot licenses will receive access in a future release.
 Use case classification identifies the type of work people perform in Microsoft Cowork and agents perform in supported agent sessions, and classifies it against a built-in taxonomy of use cases. Use cases help you identify adoption patterns, assess where AI delivers value, and find opportunities to optimize investments.
 Use case classification applies to two kinds of activity:
 Agent sessions – Sessions with agents, including custom and third-party agents, that you review in the Microsoft 365 admin center for an individual agent or in Agent Map. This category includes agents built with Copilot Studio and Azure AI Foundry as well as declarative agents and third-party connected platform agents.

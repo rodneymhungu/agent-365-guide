@@ -1,5 +1,7 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Understand agent details in Microsoft 365 admin center
-You can view and manage agent details for each agent listed in the agent registry within Microsoft 365 admin center. When you select an agent from the list, you can view these details in a fly-out pane. The Details pane provides information and actions, as well as additional information provided within tabs. Each tab provides capabilities and details specifically for the selected agent. Many of the tabs are standard to all agents, but some tabs are provided based on an agent's capabilities. For example, if an agent is designed to provide information and answers from other agents, the Connected Agents tab is provided. In addition to providing information about an agent in the details fly-out pane, you can also select specific actions for the agent, such as Install, Block, Uninstall, and Pin for users.
+You can view and manage agent details for each agent listed in the agent registry within the Microsoft 365 admin center. When you select an agent from the list, you can view these details in a fly-out pane. The Details pane provides information and actions, as well as additional information provided within tabs. Each tab provides capabilities and details specifically for the selected agent. Many of the tabs are standard to all agents, but some tabs are provided based on an agent's capabilities. For example, if an agent is designed to provide information and answers from other agents, the Connected Agents tab is provided. In addition to providing information about an agent in the details fly-out pane, you can also select specific actions for the agent, such as Install, Block, Uninstall, and Pin for users.
+You can also open agent details from Agent Map. To visualize an agent's observed interactions with users, tools, and other agents, see Single Agent Map (preview).
 View agent details
 To access the details available for an agent, use the following steps:
 Sign in to the Microsoft 365 admin center.
@@ -30,7 +32,7 @@ Select up to five tags from the tags available in your organization.
 The applied tags appear on the agent's page and in the Tags column of the agents list. To find related agents, filter the list by tag. This filter is useful when you want to review all agents owned by one team or all agents that support a particular function.
 Admins manage the tags available in your organization from Agent settings. If the tag you need isn't available, see Manage tags.
 Tabs provided within agent details
-The information, actions, and tabs provided in the agent details fly-out pane are based on agent capabilities.
+The information, actions, and tabs provided in the agent details pane are based on agent capabilities.
 The displayed tabs for an agent are based on the agent's capabilities. The tabs listed in the following table don't apply to every agent.
 The following table provides agent tabs based on agent capability:
 Agent tab
@@ -39,7 +41,7 @@ Details
 This tab provides a description, instructions, status, and other general details about the agent.
 Users
 This tab allows you to view and select the allowed users for the agent. You can select users that have the agent preinstalled and users that have the agent available to install.
-Data & Tools
+Data & tools
 This tab provides details about Microsoft Purview protections, such as capabilities, knowledge sources, and tools available to the agent. Also, it provides Microsoft Entra protection details, such as Agent User ID and Agent ID.
 Security
 This tab provides details about monitoring agent activity, protecting sensitive data, and evaluating compliance gaps.
@@ -102,14 +104,19 @@ Use this information to understand the data the agent has access to, the externa
 Important
 Admins with the AI Administrator or Global Administrator role have full access to view Data & tools for all agents. Use roles with the fewest permissions. Accounts with lower permissions help improve security for your organization. Global Administrator is a highly privileged role. Limit its use to emergency scenarios when you can't use an existing role. For more information, see About admin roles in the Microsoft 365 admin center.
 View data and tools of an agent
-To access the Data and tools tab for an agent, use the following steps:
+To access the Data & tools tab for an agent, use the following steps:
 Select an agent from the Agent Registry list within Microsoft 365 admin center.
 In the agent details pane, select the Data & tools tab.
-The Data & tools tab is read-only and shows metadata reported by the agent platform. To change an agent's data sources or tools, the agent developer must update the agent configuration in the authoring platform, such as Copilot Studio, or Foundry.
+The Data & tools tab is read-only and shows metadata reported by the agent platform. To change an agent's data sources or tools, the agent developer must update the agent configuration in the authoring platform, such as Copilot Studio or Foundry.
 Some agents might have an empty Data & tools tab. This condition occurs based on the following conditions:
 The agent developer didn't configure knowledge sources or tools for the agent.
 The agent type doesn't support these metadata fields.
 The agent's metadata isn't yet synced to Microsoft 365 admin center.
+Understand data sources
+Tables on the Data & tools and Connected Agents tabs can include information from two sources:
+Agent definition: Shows what the agent is configured to use, including connections to other agents. A configured connection doesn't mean the agent used it.
+Agent events: Shows what the agent actually used, as reported through Agent 365 observability data during the selected reporting period.
+Observed activity depends on available Agent 365 observability data. Not all agents report the same information. The data reflects the selected reporting period rather than an agent's complete history. Unlike these tables, Single Agent Map shows only observed activity.
 Agent capabilities
 The Capabilities section of the Data & tools tab shows the types of content and data sources the agent can access to provide accurate, contextual responses.
 The Can read section indicates the categories of content the agent has read access to. The following table provides examples of content that can be included:
@@ -126,7 +133,7 @@ Agent can read calendar events
 The capabilities shown depend on the permissions you configure for the agent and might vary by agent type and platform.
 Public sites refers to when the agent can access publicly available web content. This access doesn't mean the agent has unrestricted internet access. It can read public web pages as a knowledge source to inform its responses.
 Agent knowledge sources
-The Knowledge sources section provides data sources and URLs that the agent uses to answer questions accurately. These knowledge sources are the external or internal references the agent draws from when responding to user queries.
+The Knowledge sources section lists data sources and URLs that the agent uses to answer questions. These knowledge sources are the external or internal references the agent uses when responding to user queries.
 The following table provides knowledge sources and examples that you can include with the agent:
 Source type
 Examples
@@ -139,8 +146,17 @@ Specific documents or folder paths configured as the agent's knowledge base
 Graph connectors
 Data indexed via Microsoft Graph connectors
 Review knowledge source URLs to verify the agent is only referencing approved, trusted sources. Unfamiliar or external URLs might indicate the agent has access to data outside your organization's boundaries.
+The Knowledge table shows knowledge declared in the agent definition. Depending on the agent's configuration, resources can include Word documents, Excel documents, and websites.
+Column
+Description
+Name
+Name of the knowledge resource. Select a linked resource name to open it.
+Sensitivity
+Document sensitivity label, when available.
+Sensitivity labels don't apply to every resource type, such as websites.
+You can open linked documents only if you already have permission to access them. Seeing a document in the Knowledge table doesn't grant access to its contents.
 Agent tools
-The Tools section within the Data & Tools tab shows the processes, connectors, and actions that the agent uses to handle requests. Tools show what the agent can do, not just what it can read.
+The Tools section within the Data & tools tab shows the processes, connectors, and actions that the agent can use to handle requests. Tools show what the agent can do, not just what it can read.
 The following table lists tool types and examples that you can include with the agent:
 Tool type
 Examples
@@ -224,7 +240,7 @@ You can find the details of all types of permissions in the Permissions tab on t
 Select a deployed agent from the Agent Registry list in the Microsoft 365 admin center.
 In the agent details pane that opens, select the Permissions tab to view all the permissions granted to the agent.
 Agent certification
-The Certification tab in the agent's details pane in the Microsoft 365 admin center gives you a single place to review the trust and attestation signals that are available for the selected agent before you deploy the agent across your organization. For Microsoft-built agents and agents from external publishers, this tab surfaces the publisher attestation provided by the agent's developer, along with any Microsoft 365 Certification status that's earned through Microsoft's app certification program. Publisher attestation captures the developer's self-reported information about how the agent handles data, security, and compliance. Microsoft 365 Certification reflects an independent security and compliance assessment that's valid for 12 months and helps confirm that the agent meets Microsoft's standards for handling tenant data. By reviewing the Certification tab alongside the Overview, Data & tools, and Security tabs, you can make an informed governance decision for the agent, where you can approve, deploy, block, or remove the agent. Your decision may largely be based on who built the agent, what it has been validated against, and the level of trust the publisher has documented.
+The Certification tab in the agent's details pane in the Microsoft 365 admin center gives you a single place to review the trust and attestation signals that are available for the selected agent before you deploy the agent across your organization. For Microsoft-built agents and agents from external publishers, this tab surfaces the publisher attestation provided by the agent's developer, along with any Microsoft 365 Certification status that's earned through Microsoft's app certification program. Publisher attestation captures the developer's self-reported information about how the agent handles data, security, and compliance. Microsoft 365 Certification reflects an independent security and compliance assessment that's valid for 12 months and helps confirm that the agent meets Microsoft's standards for handling tenant data. By reviewing the Certification tab alongside the Overview, Data & tools, and Security tabs, you can make an informed governance decision for the agent, where you can approve, deploy, block, or remove the agent. Your decision may largely be based on who built the agent, what it was validated against, and the level of trust the publisher documented.
 Agent activity
 The Activity tab in the agent details of the Microsoft 365 admin center provides a focused view of how a single agent is used and how it performs across the tenant. By default, the metrics on this tab reflect the last 30 days, but you can adjust the date range to scope the view to a different time window.
 You need a Microsoft E7 or Agent 365 license to see the Activity tab details of third-party agents.
@@ -260,16 +276,36 @@ Total sessions - The total number of sessions over the last 30 days.
 Owner - The owner of the agent instance.
 Selecting a row opens that instance's details. Based on your assigned role, such as AI Administrator or Global Administrator, you can manage individual instance settings, review security and compliance status, assign or update Microsoft 365 licenses, and take lifecycle actions such as Block, Unblock, or Delete the instance.
 For more information about agent instances, see Manage agent instances in Microsoft 365 admin center.
-Connected agents
-The Connected Agents tab allows you to connect the selected agent with other agents. When users use the selected agent, they can get more information and answers from the connected agents. You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker. Depending on how the agent maker connected the agents, you might be able to remove them.
+Connected Agents
+Use the Connected Agents tab to connect the selected agent with other agents. When users use the selected agent, they can get more information and answers from the connected agents. You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker. Depending on how the agent maker connected the agents, you might be able to remove them.
 Important
 You must ensure the connected agents are available to everyone who needs access.
-The Connected agents tab provides a table of agents that are currently connected.
+Through Microsoft Frontier Public Preview, the Connected Agents tab shows configured connections from the agent definition and observed agent-to-agent calls reported through agent events. For the distinction between configured connections and observed use, see Understand data sources. To visualize observed connections, see Single Agent Map (preview).
+Column
+Description
+Agent
+Name of the connected agent.
+Source
+Whether the connection comes from the agent definition or agent events.
+Status
+Status of the connected agent.
+Calls made
+Number of calls the selected agent made to the connected agent during the selected reporting period.
+Calls received
+Number of calls the selected agent received from the connected agent during the selected reporting period.
+Exceptions
+Number of reported errors from outgoing calls made by the selected agent. This count doesn't include errors from incoming calls.
+Last call
+Date of the most recent reported call.
+For example, when Agent A calls Agent B, Agent A has made a call and Agent B has received a call.
+Important
+An instrumented agent can report calling another agent that isn't instrumented. The relationship might appear when you view the reporting agent but not when you view the other agent. For example, a call from instrumented Agent A to noninstrumented Agent B might appear in Agent A's connections but not in Agent B's connections.
+The absence of an observed connection doesn't necessarily mean two agents didn't communicate. It might mean the required observability data isn't available.
 Add a connected agent
 To add a connected agent in the Agent Registry list in Microsoft 365 admin center:
 Select an agent from the Registry list.
 The agent details are displayed.
-Select the Connected agents tab.
+Select the Connected Agents tab.
 Select Connect agents.
 Use the search box to add the name of the agent to connect.
 Select the check box next to the agent.

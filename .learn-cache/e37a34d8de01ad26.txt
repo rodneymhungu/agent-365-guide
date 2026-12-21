@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Agent identity sponsor tasks in Lifecycle Workflows
 Governing agent identities sponsors is a critical aspect of maintaining lifecycle governance and access control in your organization. Agent identity sponsors are responsible for overseeing the lifecycle and access decisions of agent identities. Keeping sponsor information up to date helps with effective governance and compliance. For an overview of agent identity governance including access packages and sponsor responsibilities, see Governing Agent Identities.
 Lifecycle Workflows currently contain the following tasks that involve the governing of sponsors of agent identities:

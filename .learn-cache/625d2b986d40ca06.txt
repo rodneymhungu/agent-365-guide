@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Secure autonomous agents with Conditional Access
 Use Conditional Access to control access for autonomous agents that authenticate with their own agent identity and no signed-in user. This access pattern includes agents that run in the background, respond to events, run on a schedule, or are published for public use without delegated user context.
 In this access pattern, the access token's subject is the agent identity. Conditional Access policies therefore target the agent identity, not a user or an agent's user account.

@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "15 December 2026",
+  reviewed: "21 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,6 +41,11 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
+    { date: "21 December 2026", section: "s5-5", text: "Defender for Endpoint local agent discovery now lists Linux and Windows Subsystem for Linux (43 tools each) in preview, and MCP discovery on Linux needs the Insiders-Slow channel (Learn: ai-agent-support-matrix, local-agent-discovery-overview, whats-new-in-microsoft-defender-endpoint)." },
+    { date: "21 December 2026", section: "s5-5", text: "The Shadow AI and Local agents Learn pages dropped the Preview title and the Frontier notice. Their notes say the label moved and the tiers stay Frontier preview (Learn: agent-shadow-ai, agent-local)." },
+    { date: "21 December 2026", section: "s7-3", text: "The default real-time protection rule audits and raises alerts without blocking, and only custom block rules write BehaviorInfo behaviours (Learn: ai-agent-real-time-protection)." },
+    { date: "21 December 2026", section: "s6-3", text: "Agent management rules are four, not five: Learn no longer lists the rule that applies a policy template (Learn: agent-settings)." },
+    { date: "21 December 2026", section: "s5-2", text: "The agent map is opened from Agent Map in the left navigation, not Agents, All agents, Map (Learn: agent-map)." },
     { date: "15 December 2026", section: "s10", text: "Four statuses follow Learn's labels: Connected platforms moves from GA to preview, third-party agent observability from Frontier preview to preview, and agent identifiers for connected platforms and Dynamic agent risk from early preview to preview (Learn: connected-platforms, third-party-agent-observability, concept-risky-agents)." },
     { date: "15 December 2026", section: "s6-6", text: "Agent ID lifecycle policies added: reconfirmation, sponsor and inactivity rules, the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection (preview) and eligible Azure resource roles for agents in Privileged Identity Management (preview) (Learn: agent-lifecycle-policies, agent-default-inactivity-policy, configure-hard-deletion-protection, pim-resource-roles-assign-roles)." },
     { date: "15 December 2026", section: "s7-1", text: "Conditional Access policy plans (preview) and Dynamic permissions (preview) added. Dynamic permissions has a Learn page, which leaves Dynamic Conditional Access as the one announced direction without one (Learn: concept-conditional-access-policy-plans, dynamic-permissions-overview)." },
@@ -145,8 +150,8 @@ window.A365 = {
     { key: "business-analytics", name: "Agent 365 Business Analytics: spend, usage and value for business leaders", tier: "frontier", note: "Frontier public preview in the service description; Learn's introduction asks for at least 50 Copilot licences in the tenant", sec: "s2-1", where: "Microsoft 365 admin centre" },
     { key: "cost-management",    name: "Agent 365 Cost Management: spend tracking, limits, alerts and model controls", tier: "roadmap", note: "Listed in the service description and usage-based billing pages with no preview label; the Ignite post calls it a preview, so the tier is unconfirmed", sec: "s2-1", where: "Microsoft 365 admin centre" },
     { key: "byo-mcp",            name: "Bring your own MCP server", tier: "preview", sec: "s6-5", where: "Admin centre and CLI" },
-    { key: "shadow-ai-page",     name: "Shadow AI page", tier: "frontier", sec: "s5-5", where: "Microsoft 365 admin centre" },
-    { key: "local-agents-page",  name: "Local agents page", tier: "frontier", sec: "s5-5", where: "Microsoft 365 admin centre" },
+    { key: "shadow-ai-page",     name: "Shadow AI page", tier: "frontier", note: "The Learn page no longer carries the Preview title or the Frontier notice; tier held until a release note confirms it", sec: "s5-5", where: "Microsoft 365 admin centre" },
+    { key: "local-agents-page",  name: "Local agents page", tier: "frontier", note: "The Learn page no longer carries the Preview title or the Frontier notice; tier held until a release note confirms it", sec: "s5-5", where: "Microsoft 365 admin centre" },
     { key: "local-agent-id",     name: "Entra Agent ID for local agents (GitHub Copilot CLI and Claude Code first)", tier: "roadmap", note: "Ignite announcement of 17 November 2026; no Learn page yet", sec: "s5-5", where: "Entra" },
     { key: "local-agent-governance", name: "Allow, restrict or block discovered local agents across Intune, Defender and Global Secure Access", tier: "roadmap", note: "Ignite announcement of 17 November 2026; no Learn page yet", sec: "s5-5", where: "Intune; Defender; Global Secure Access" },
     { key: "use-case-classification", name: "Use case classification of agent sessions", tier: "frontier", note: "On by default; opt out under Agents, Settings", sec: "s6-4", where: "Microsoft 365 admin centre" },
@@ -170,7 +175,7 @@ window.A365 = {
     { key: "defender-nrt",       name: "Defender near-real-time detection", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-mcs",   name: "Defender real-time protection for Copilot Studio agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-foundry", name: "Defender real-time protection for Foundry agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
-    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; WSL and the macOS VS Code extension entries stay preview", sec: "s5-5", where: "Defender for Endpoint" },
+    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; Linux, WSL and the macOS VS Code extension entries stay preview", sec: "s5-5", where: "Defender for Endpoint" },
     { key: "mde-runtime",        name: "Defender for Endpoint runtime protection", tier: "preview", note: "Microsoft's Ignite post of 17 November 2026 calls it GA on Windows; the Learn overview and configuration pages still carry the preview title, and the Defender what's new has no GA entry", sec: "s7-4", where: "Defender for Endpoint" },
     { key: "gsa-copilot-studio", name: "Global Secure Access for Copilot Studio agents, prompt injection protection", tier: "ga", note: "Device and prompt-injection paths need Entra Internet Access", sec: "s7-5", where: "Global Secure Access" },
     { key: "gsa-shadow-ai",      name: "Global Secure Access Shadow AI discovery", tier: "ga", sec: "s5-5", where: "Global Secure Access" },

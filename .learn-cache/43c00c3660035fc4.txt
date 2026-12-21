@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Detect and investigate threats to AI agents using Microsoft Defender (Preview)
 Important
 This feature is currently in public preview. The Microsoft Defender preview terms apply to features that are in public preview.
@@ -21,7 +22,7 @@ To enrich alert investigation with the prompt snippets that triggered a detectio
 Investigate AI agent threats and hunt for risks using Advanced Hunting
 Microsoft Defender correlates AI agent alerts into incidents and surfaces the related context so security teams can quickly assess impact and prioritize response. Advanced Hunting then lets analysts query Agent 365 observability data by using Kusto Query Language (KQL) to investigate incidents and hunt for risks throughout their environment.
 Investigate incidents and alerts
-Microsoft Defender correlates AI agent alerts from near‑real‑time detections into incidents. Real‑time protection audit and block events are recorded as behaviors in the BehaviorInfo table, which you can correlate with alerts during investigation.
+Microsoft Defender correlates AI agent alerts from near‑real‑time detections into incidents. Real‑time protection block events are recorded as behaviors in the BehaviorInfo table, which you can correlate with alerts during investigation.
 Security analysts can use the incident graph and investigation experience to understand the full context of a potential attack, including relationships between involved entities and the blast radius of AI agent threats. For more information, see Incidents and alerts in the Microsoft Defender portal.
 Block events from Microsoft Prompt Shields for Foundry and Microsoft Copilot Agent Builder are also recorded as behaviors. This isn't yet supported for agents built with Microsoft Copilot Studio.
 Correlate alerts and Agent 365 observability data and hunt for risks using Advanced Hunting
@@ -49,7 +50,7 @@ AlertEvidence
 Contains entities and artifacts associated with alerts, such as agents, users, tools, URLs, or resources.
 Understand the scope of an alert and identify related entities involved in an AI agent incident.
 BehaviorInfo
-Contains behaviors that record real-time protection rule activity, including audit and block events, as queryable telemetry.
+Contains behaviors that record real-time protection block events, as queryable telemetry.
 Build custom detections, hunting queries, and downstream automation based on real-time protection events.
 BehaviorEntities
 Contains the entities and artifacts associated with behaviors, such as agents, users, tools, and resources.

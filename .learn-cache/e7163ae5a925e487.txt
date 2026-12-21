@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Anthropic Claude Managed Agents to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -34,6 +35,41 @@ Coming soon. For now, the connection uses an API key. Rotate the key regularly. 
 For Claude managed agents, Agent 365 also shows agent details, knowledge
 sources, agent tasks, and costs. Security capabilities aren't available for
 Anthropic Claude.
+What Agent 365 syncs
+Agent 365 syncs the managed agents in the workspaces that the connection can
+read. For each agent, it maps these fields:
+Agent 365 field
+Claude source
+Name
+The agent's name, or its ID when the agent has no name.
+Description
+The agent's description. Coordinator agents get the prefix [Coordinator Agent].
+Instructions
+The agent's system prompt.
+Model
+The agent's model.
+Tools
+The agent's tools. MCP toolsets appear as mcp:<server name>.
+MCP servers
+The agent's MCP servers, with each server's name and URL.
+Skills
+The agent's skills.
+Memory
+The memory stores that the agent's sessions use.
+Knowledge
+The files in the workspace. Every agent in the workspace shows the same files.
+Connected agents
+For a coordinator agent, the agents that it coordinates.
+Triggers
+Scheduled deployments of the agent that aren't archived.
+Created and Last modified
+The agent's created_at and updated_at.
+Agent 365 also reads each agent's sessions. An agent with at least one
+session that isn't archived is Published, and an agent without one is
+Draft. If Agent 365 can't read the sessions, the publishing status is
+blank until the next sync.
+An archived agent shows the status Archived. Other agents show
+Active.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
@@ -97,7 +133,7 @@ Agent 365 discovers agents only in workspaces that the service account
 belongs to. When your organization adds a workspace, add the service account
 to it. Otherwise, Agent 365 won't discover that workspace's agents.
 Step 3: Generate test activity
-To confirm that observability works after you connect, make sure that the
+To confirm that observability works after you connect, ensure that the
 managed agent has recent session activity. In Anthropic, create a session
 that uses the managed agent and its environment, and then interact with the
 agent.

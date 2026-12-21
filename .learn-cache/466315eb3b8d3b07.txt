@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Policy templates
 Agent 365 policy templates provide a streamlined approach to governance and security management for agents in your organization. Templates bundle predefined policies and protections from Microsoft Entra, Purview, SharePoint Online, and Defender to ensure consistent security and compliance controls across all your agents.
 This article covers how to create, update, and delete policy templates, and explains supported default and custom policies.
@@ -122,7 +123,7 @@ As an administrator, choose a default template or custom template to apply based
 Default policy template for all agents except AI teammates.
 Default policy template for AI teammates in Frontier.
 AI teammates are in preview and available only for Frontier tenants.
-When you activate an agent, a dropdown menu displays both Microsoft default templates and custom templates. Select the desired template to apply its policies to the agent. For more information, see Policy templates.
+When you activate an agent, a dropdown menu displays both Microsoft default templates and custom templates. Select the desired template to apply its policies to the agent.
 Frequently asked questions (FAQ)
 Can I apply the policy to already approved agents?
 Agent 365 policy templates support only new agent activation. You can't apply the policy to approved agents.

@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Overview of the Tools page in Microsoft 365 admin center
 The Tools page in the Microsoft 365 admin center provides a centralized view of the AI-powered tools available in your organization, including plugins, skills, Model Context Protocol (MCP) servers, and connectors. Use this page to monitor tool availability, manage access, and help ensure compliance with organizational policies. For more information about how plugins extend Microsoft Copilot, see Plugins hub on Microsoft Learn.
 Use the Registry tab to discover and manage tools available in your tenant. Use the Requests tab to review and approve user requests for tools.

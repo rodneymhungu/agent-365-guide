@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Data handling, data residency, and compliance in Agent 365 observability
 Agent 365 is Microsoft's unified platform for managing AI agents built across Microsoft Copilot, Copilot Studio, Foundry, SharePoint, and third-party runtimes. As organizations scale their use of autonomous agents, robust observability becomes essential for security, compliance, and auditability.
 Agent 365 introduces advanced observability capabilities designed to support enterprise-grade agent governance. Developers are required to implement observability. It's a strategic move that allows full transparency, security, and accountability across the agent lifecycle.

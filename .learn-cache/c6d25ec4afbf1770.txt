@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 AI agent discovery in Global Secure Access (preview)
 AI agent discovery in Microsoft Entra Global Secure Access gives security teams a network-level view of the AI agents that run in their organization. Global Secure Access analyzes the network traffic that agents generate. It builds an inventory of managed and shadow agents and attributes each agent's activity to the users and devices that ran it.
 Discovery covers two kinds of agent activity: local agents that run on endpoints whose traffic Global Secure Access acquires, and cloud agents that run in Microsoft Copilot Studio. Unclassified agent discovery extends this coverage to agentic traffic that doesn't match a known agent type, including custom-built agents.
@@ -111,6 +112,7 @@ To start applying network controls to AI agents, select Enable GSA Security Poli
 To see more detail about agent connections, review the agent traffic logs and the MCP servers that agents use.
 Related content
 Shadow AI discovery in Global Secure Access
+MCP server discovery in Global Secure Access
 How to view Model Context Protocol (MCP) traffic logs in Global Secure Access
 Configure Global Secure Access MCP firewall to secure MCP traffic
 Configure Secure Web and AI Gateway for Microsoft Copilot Studio agents

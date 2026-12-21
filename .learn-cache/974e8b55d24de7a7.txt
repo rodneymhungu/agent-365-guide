@@ -1,0 +1,305 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Create and manage connected platform connections in Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Use the Connected platforms page in the Microsoft 365 admin center to
+connect a third-party agent platform to Microsoft Agent 365, keep its agents in
+sync, and fix connections that need attention.
+To learn what connected platforms are and which capabilities each platform
+supports, see Connected platforms in Microsoft Agent 365.
+This article describes agent-platform connections and agent synchronization.
+For tool catalog and gateway connections, use Connect a GitHub Enterprise tool catalog or Tools Gateway overview. Follow each integration's guide for its setup and synchronization options. Databricks Unity Gateway uses the same connection to synchronize both agents and MCP servers.
+Prerequisites
+You're an Agent 365 AI administrator.
+The platform administrator completed the preparation steps in the
+platform's configuration guide. For the list of guides, see Supported platforms.
+If you plan to use workload identity federation, someone who can sign in to
+the source platform as an administrator is available during setup.
+Connection lifecycle
+Every connection follows the same lifecycle:
+Prepare: Work with the platform administrator to choose the
+organization, account, project, workspace, compartment, or region to
+connect, and to set up the credentials and permissions that the platform's
+configuration guide lists. If the platform restricts network access, allow
+the Agent 365 outbound IP addresses listed in Network requirements.
+Connect: Create the connection. Agent
+365 tests the connection and starts the first sync when you select
+Connect.
+Synchronize: Choose a sync schedule so that the
+agent registry stays up to date.
+Verify: Confirm the expected agents, metadata, and capabilities with
+the platform administrator.
+Operate: Monitor the connection,
+sync on demand after known changes in the source platform, rotate
+key-based credentials, and delete connections that you no longer need.
+Open the Connected platforms page
+Open the Microsoft 365 admin center.
+In the navigation pane, select Agents > All agents, and then
+select Manage connected platforms.
+Start with the summary at the top of the page. Healthy shows how many
+connections synced successfully, and Needs attention shows how many have a
+problem that you need to fix. To find a specific connection, use Search
+connections, or filter the list by Type or Status.
+Each connection in the list shows the following information.
+Column
+What it shows
+Connection
+The name of the connection. Select it to open the connection's details.
+Status
+Healthy if the last sync succeeded. Otherwise, the reason that the connection needs attention, such as Some resources couldn't be read, Access denied, or Agents couldn't be saved.
+Type
+Whether the connection is a platform or a tool catalog.
+Source
+The source platform, such as Databricks Genie or Amazon Bedrock.
+Provides
+The areas of Agent 365 that the connection supports: Registry, Observability, Governance, Security, Cost, or a combination.
+Synced data
+What the last sync found, such as the number of agents or MCP servers.
+Last sync
+The date and time of the most recent sync.
+From this page, you can:
+Add a connection. See Create a platform connection.
+Check whether each connection is healthy and when it last synced.
+Find connections that failed to sync, and see why.
+Open a connection to review its details, sync on demand, change its
+settings, or delete it. See Manage an existing connection.
+For help with a connection that needs attention, see Troubleshoot connected platforms.
+Create a platform connection
+The Add a connection pane guides you through five steps: Connect,
+Platform, Access, Configuration, and Review.
+Open the Connected platforms page.
+Select + Add connection. The Add a connection pane opens.
+Complete each step in the pane, and then select Next. The following
+sections describe each step.
+You can select Back to return to an earlier step, or Cancel to close
+the pane without creating the connection.
+Step 1: Connect
+Choose what you want to connect to Agent 365.
+Option
+Choose it when you want to
+Platform
+Sync agents and their activity from an agent platform, such as Databricks or Salesforce Agentforce.
+Tool catalog
+Make a catalog of tools and MCP servers available to agents in your organization.
+To connect an agent platform, select Platform. The rest of this procedure
+describes platform connections.
+Step 2: Platform
+In Platform, select the source platform.
+If the platform offers more than one product, choose the product that you
+use. For example, for Databricks, choose Azure Databricks for
+workspaces hosted in Microsoft Azure, or Databricks platform for
+workspaces on AWS or Google Cloud.
+The What's supported in Agent 365 panel lists the capabilities that the
+connection provides, grouped by area: Registry, Observability,
+Governance, Security, and Cost. Capabilities that the platform
+doesn't support yet are grayed out. Capabilities can differ by product. For
+example, for Google, Vertex AI supports Security and Cost
+capabilities, but Gemini Enterprise doesn't. Every platform includes the agent
+list. To compare platforms, select View detailed platform support, or see
+Management.
+Step 3: Access
+Give Agent 365 access to the source platform. The page has two parts:
+Where to connect: the workspace that the connection syncs from, such as
+a region, a workspace URL, a workspace ID, a project, or a database. The
+fields depend on the platform. Some platforms also offer a scope choice,
+such as Connect to or Connection scope, so that one connection can
+cover your entire organization. For more information, see
+Organizational-level support.
+Authentication: how the connection signs in. On platforms that support
+both options, choose workload identity federation or a stored credential
+under Sign-in method. Other platforms show a fixed Authentication
+method. The platform's article has the details.
+On some platforms, the workspace box also lists the
+workspaces that Agent 365 can reach with the sign-in details that
+you entered. Open the list, and select a workspace, or type its value. If the
+list can't load, the box says We couldn't load the list. Type the value
+instead. In that case, type the value.
+Sign-in method
+How it works
+Choose it when
+Workload identity federation (recommended)
+Agent 365 presents a short-lived Microsoft Entra ID token to the source platform. The platform checks the trust that its administrator configured for Agent 365 in your tenant. Most platforms don't require a stored secret. OCI still requires a confidential application's client secret.
+The platform supports it and the capabilities you need. Check the platform guide for observability limitations.
+Stored credential
+You provide a secret, such as a client secret or access key, from the source platform. Agent 365 stores it encrypted and uses it on every sync.
+Workload identity federation isn't available or doesn't support the capabilities you need, or your organization requires a key-based credential.
+Set up workload identity federation
+Workload identity federation proves who is connecting. It doesn't
+by itself grant access to agents or turn on activity collection. Complete
+these three tasks with the platform administrator:
+Task
+Where you configure it
+What to confirm
+Trust Agent 365.
+The source platform's identity settings.
+Accept only the issuer, audience, and workload identity shown on this connection's setup card.
+Grant access to agents.
+The source platform's roles, scopes, and resource permissions.
+The connection identity can list and read agents in every selected account, project, workspace, or compartment.
+Enable activity collection, if supported.
+The source platform's telemetry settings and permissions, and the Agent 365 connection settings.
+New activity exists at the source, the connection identity can read it, and Collect agent observability data is on.
+For an explanation of the token exchange and the platform exceptions, see
+Secretless authentication.
+Use this setup sequence:
+Confirm both administrators and the target. Sign in to the Microsoft
+365 tenant that you want to connect. Ask the platform administrator to
+confirm the source account, project, workspace, or compartment and their
+setup permissions. An Agent 365 AI administrator role doesn't grant
+permissions in the source platform.
+Choose the scope before you download anything. Enter the source
+details and regions on Access. For example, Snowflake's script grants
+access to the database and schema that you enter, or to the entire account
+when you leave both blank.
+Under Sign-in method, keep Workload identity federation
+(recommended) if the platform offers it. Keep the setup card open. Use its
+values, not the values from another tenant, another platform, or a
+vendor's example.
+Configure the source platform. Have its administrator follow the
+platform's configuration guide and the setup card. On most platforms,
+they download and review the setup script, confirm the signed-in source
+account, and run it in the specified shell. Check the output for failures
+and required manual steps before continuing. OpenAI uses manual provider
+and mapping setup. Azure Databricks Genie in the same tenant uses direct
+Microsoft Entra sign-in.
+Copy the results back. Enter the IDs that the script or manual setup
+produced in the matching fields. A client ID, object ID, role name, and
+role ARN aren't interchangeable. Don't paste a token into an ID field.
+If you change the tenant, source, or scope, repeat the platform's setup
+for those values, downloading a fresh script if the platform uses one.
+Validate, connect, and verify. Select Next to validate access.
+Complete Configuration and Review, and then select Connect.
+After the first sync, compare the agent list with the source platform.
+For an organization connection, check every expected account or project,
+not only the total. If you need activity, follow the platform's
+verification steps to generate new activity, wait until it's available
+at the source, sync again, and check the agent's Activity tab.
+Important
+Successful validation isn't proof that every agent or its activity can be
+read. For example, AWS organization validation checks account listing, not
+access in each account. Databricks and Snowflake can return an empty list
+when the identity can't see agents. Don't treat setup as complete until
+you verify the expected agents and, where supported, their activity.
+Don't delete an existing trust, pool, service user, or connection to fix a
+validation failure without checking what else uses it. Follow the platform's
+repair steps and Troubleshoot workload identity federation.
+Use a stored credential
+Select Stored credential, and enter the values
+described in the platform's article. Platforms that offer only one way to
+sign in don't show Sign-in method. Instead, they show a fixed
+Authentication method, such as API key for Claude Managed Agents or
+Client credentials for SAP. Enter the credential that the platform's
+article describes.
+Connecting a platform might share provider-scoped identifiers and agent
+telemetry with that platform. You're responsible for complying with the
+platform's license terms, and the provider might charge for data access.
+Step 4: Configuration
+Choose how the connection appears in the list, and how often it syncs.
+Under Name, review the Connection name and Description that
+Agent 365 fills in. Use a name that identifies the platform and scope,
+such as Databricks – Analytics workspace, so that other administrators
+can recognize the connection in the list. You can change the name and
+description later from the connection's details.
+Under Import agents automatically, choose Never or On a
+schedule. For On a schedule, select the frequency and the times. For
+details, see Synchronize agents.
+The workspace that the connection syncs comes from the Access step. To
+change it, select Back.
+Step 5: Review
+Check the connection details before you connect. The Review
+page summarizes these settings:
+Name: the connection name and description.
+Platform and Data to sync.
+Sign-in: the sign-in method, and whether Agent 365 verified it. When
+you connect, Agent 365 checks the sign-in details again if a setting
+changed after it verified them.
+The workspace that the connection syncs, such as Workspace URL or
+OpenAI project ID, on platforms that have one.
+Sync schedule.
+To change a setting, select Edit next to it. When the details are
+correct, select Connect.
+Agent 365 creates the connection and starts the first sync immediately. The
+first sync can take several minutes. You can close the pane while it runs.
+Agents appear in the agent registry as they sync. To open the new connection,
+select View connection, or select Done to return to the list.
+Synchronize agents
+Synchronization is how Agent 365 discovers agents in the source platform and
+adds or updates them in the agent registry. The first sync starts when you
+create the connection. After that, the connection's sync schedule controls
+when Agent 365 checks the source platform for new or changed agents.
+Option under Import agents automatically
+How it works
+Choose it when
+Never
+Agents update only when someone starts a sync. The Review page shows this schedule as Manual.
+Agents in the source platform rarely change, or you want to control exactly when the registry updates.
+On a schedule
+Agent 365 syncs automatically at the frequency and times that you choose.
+You want the registry to stay current without remembering to sync.
+For On a schedule, choose the following settings:
+Frequency: Select Daily to sync every day, or Weekly to sync on
+the days that you select under Days of week. Select at least one day.
+Times of day: Select one or more times of day to sync, such as 5:00 AM.
+Scheduled times use the time zone of the browser that you use to create the
+connection.
+With either option, you can sync on demand from the connection's details at
+any time. Sync on demand after you add, update, or remove agents in the source
+platform, and before reviews that depend on current registry data.
+To change the sync schedule, open the connection and edit its settings.
+Turn observability data collection on or off (preview)
+For platforms that support
+observability, each connection has a
+Collect agent observability data setting. When it's on, Agent 365 reads
+activity telemetry, such as agent sessions and usage, from the source
+platform. This data appears on the agent's Activity tab in the Microsoft
+365 admin center and in Defender Alerts & insights.
+New connections collect observability data by default: when you create a
+connection to a platform that supports observability, Agent 365 turns on
+collection. The Platform step shows a notice about sharing data with the
+platform and possible provider charges. Connections created before this
+setting existed keep collecting data until you turn it off.
+To change the setting:
+Open the Connected platforms page.
+Select the connection, and then edit its settings.
+Select or clear Collect agent observability data.
+Save the connection.
+To get telemetry, Agent 365 might query the provider's logging or data
+services, such as Google BigQuery or Amazon S3. The provider might charge
+for that access. Review the provider's pricing before you turn on
+collection.
+When you turn off collection, Agent 365 stops collecting new observability
+data for the connection's agents. Data that was already collected stays until
+its retention period ends. For more information, see Data handling.
+Manage an existing connection
+On the Connected platforms page, select a connection to open its details.
+From the details, you can:
+Confirm the platform and the account, project, workspace, compartment, or
+region that the connection syncs.
+Review the status and time of the last sync, and the number of agents or
+other resources that it found.
+Investigate sync errors. When a connection needs attention, its status
+shows the reason, such as Access denied.
+Sync on demand.
+Change the connection name, description, scope, or sync schedule.
+Turn Collect agent observability data on or off.
+To rotate a credential or revoke access, follow the Rotate or revoke
+access section of the platform's configuration guide. For guidance on
+credential storage and rotation, see Security model.
+Remove a connection
+Before you remove a connection, confirm which agents and management tasks
+depend on it.
+On the Connected platforms page, select the connection, and then
+remove it.
+In the source platform, revoke the connection's access as described in the
+Rotate or revoke access section of the platform's configuration guide.
+Removing a connection stops synchronization immediately. Agents that the
+connection already synced stay in the agent registry with their last synced
+details, and they don't receive further updates. Agent 365 doesn't mark them
+as orphaned. To remove agents that you no longer need, delete them from the
+agent registry individually.
+Related content
+Connected platforms in Microsoft Agent 365
+Troubleshoot connected platforms
+Monitor third-party agent activity (preview)

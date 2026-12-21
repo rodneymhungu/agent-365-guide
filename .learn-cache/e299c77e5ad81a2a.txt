@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Shadow AI discovery in Global Secure Access
 Shadow AI discovery in Microsoft Entra Global Secure Access is a network-based feature that provides visibility into unsanctioned AI applications and tools used in your organization. It identifies traffic to AI services like ChatGPT, Claude, SaaS MCP servers, and AI Model Provider frameworks (for example, DeepSeek, Anthropic Claude API) by analyzing network traffic. Shadow AI discovery lets administrators see which generative AI apps or tools employees are using without IT approval.
 Why shadow AI discovery matters

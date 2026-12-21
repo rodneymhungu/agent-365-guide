@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What's new in Microsoft Purview
 Whether it's adding new solutions, updating existing features based on your feedback, or rolling out fresh and updated documentation, Microsoft Purview helps you stay on top of the ever-changing data governance, data security, and risk and compliance areas. Take a look at the following information to see what's new in Microsoft Purview.
 What's planned for Microsoft Purview

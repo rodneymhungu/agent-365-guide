@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Onboard a single agent with the Agent 365 CLI
 Use the Agent 365 CLI to create the Microsoft Entra identity objects for an agent and register the agent with Agent 365. Start with one nonproduction agent so you can validate the identity, permissions, consent, and registration before you onboard agents in bulk.
 This article uses Expense Review as the base name for a standard agent that reviews expense reports on behalf of a signed-in employee. It uses on-behalf-of (OBO) authentication and doesn't need its own Microsoft Entra user account, mailbox, or Teams presence.

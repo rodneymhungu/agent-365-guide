@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What is Microsoft Entra Agent ID?
 Microsoft Entra Agent ID is an identity and security framework that extends Microsoft Entra capabilities to AI agents. As organizations deploy assistive, autonomous, and user-like agents, they need purpose-built identity constructs to authenticate, authorize, govern, and protect these nonhuman identities. Microsoft Entra Agent ID addresses these needs by providing a unified platform for managing agent identities at enterprise scale.
 Microsoft Entra Agent ID brings together identity management, access protection, governance, and compliance for AI agents.

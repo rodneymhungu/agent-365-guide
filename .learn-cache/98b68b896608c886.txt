@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Data handling and data residency for Agent 365 observability for Azure agents
 Microsoft Agent 365 observability collects agent activity data to support analytics, security, compliance, and governance experiences across Microsoft.
 This article explains data handling, data residency, and administrator controls for agents that operate within the Azure compliance boundary. These agents send observability data to Agent 365.

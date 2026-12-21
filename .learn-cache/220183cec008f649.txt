@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Preview Microsoft Agent 365 features through the Frontier program
 The Microsoft Frontier Program allows you to opt in to experimental and emerging AI features before they’re generally available. By enrolling in Frontier, organizations can test and provide feedback on pre-release capabilities for Microsoft Agent 365, helping shape the future of new features before they reach general availability.
 Enrolling in the Frontier program

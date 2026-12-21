@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Snowflake Cortex to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -5,7 +6,7 @@ Preview features aren't meant for production use and might have restricted funct
 Preview features are rolling out gradually and might not yet be available in your region.
 Connect Snowflake Cortex Agents to Microsoft Agent 365 so that your agents
 appear in the agent registry. A connection reads the agents in one database
-and schema of a Snowflake account. With workload identity federation, a
+and schema of a Snowflake account. By using workload identity federation, a
 connection can instead read the agents in every database and schema in the
 account.
 Two people usually share the setup:
@@ -211,7 +212,7 @@ you to download it again. If you manage more than one Microsoft 365
 organization, download the script from the admin center of the
 organization that you're connecting.
 In the script, replace the warehouse placeholder, <warehouse>, with the
-name of the warehouse that runs your agents, such as COMPUTE_WH.
+name of the warehouse for Agent 365's queries, such as COMPUTE_WH.
 Agent 365 runs its sync and observability queries in this warehouse.
 In Snowsight, open a SQL worksheet, and run the script with the
 ACCOUNTADMIN role. For one database and schema, you can instead use
@@ -220,6 +221,18 @@ database. If a GRANT statement fails because the database or schema
 doesn't exist, correct the name on the Access page, download the
 script again, and run it again.
 Back on the Access page, select Next to check the connection.
+Before validation, confirm that the script ran in the same Snowflake account
+as Account identifier, no placeholders remain, and every required
+statement succeeded. A created service user doesn't prove the warehouse or
+resource grants succeeded. The user's default role needs the privileges in
+Required permissions, including warehouse USAGE
+and agent MONITOR for activity.
+If AGENT365_SERVICE already exists, CREATE USER IF NOT EXISTS doesn't
+repair its trust values. Compare its workload identity with Values the
+service user trusts, and follow the steps in Troubleshoot
+rather than dropping the user. Other schema connections might share it. This
+connection uses TYPE = OIDC, not the TYPE = AZURE examples in general
+Snowflake guidance.
 The setup script:
 Creates the AGENT365_ROLE role and the AGENT365_SERVICE service user.
 The user's workload identity is TYPE = OIDC, with the issuer, subject,
@@ -324,6 +337,10 @@ items.
 Compare the agents with the Cortex Agents in the account, or in the
 database and schema. To find them in the agent registry, go to Agents >
 All agents, and filter Platform by Snowflake AI.
+For activity, run an agent in Snowflake, wait until the run is at least
+30 minutes old, and then sync again. Check its Activity tab. If it's
+empty, check the warehouse and grants in Collect observability data
+before changing the trust.
 To manage the connection later, see Manage an existing connection.
 Collect observability data
 Agent 365 reads the traces of your Cortex Agents from Snowflake AI
@@ -401,7 +418,7 @@ In Snowflake, remove the public key from the old user, or drop the user if
 nothing else uses it:
 ALTER USER agent365_user UNSET RSA_PUBLIC_KEY;
 Rotate or revoke access
-Connections that use workload identity federation have no secret to rotate.
+Connections that use workload identity federation don't have a secret to rotate.
 To rotate the key pair for a stored credential:
 Generate a new key pair, and assign the new public key to the user's
 second key slot:

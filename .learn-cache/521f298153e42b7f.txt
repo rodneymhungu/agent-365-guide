@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Microsoft Agent 365 SDK overview
 The Microsoft Agent 365 SDK connects an agent you already own and run to Microsoft Agent 365. Use it for code-level access to capabilities such as agent identity, governed Work IQ tools, or notifications.
 Where the SDK fits

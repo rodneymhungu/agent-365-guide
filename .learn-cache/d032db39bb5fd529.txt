@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Oracle Generative AI Agents to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -29,7 +30,26 @@ Yes.
 Organizational-level support
 Coming soon. Create one connection for each compartment that contains agents.
 Secretless authentication
-Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+Not fully secretless. Workload identity federation (recommended) removes the API key but still requires a confidential application's client secret. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the Generative AI agents in the connected compartment that
+are in the Active state. Agents in any other state aren't synced. For
+each agent, it maps these fields:
+Agent 365 field
+OCI Generative AI Agents source
+Name
+The agent's display name.
+Description
+The agent's description.
+Instructions
+The agent's routing instructions.
+Created and Last modified
+The agent's timeCreated and timeUpdated. If the agent isn't updated, Last modified is the creation date.
+Model
+The model that the agent uses.
+Skills
+The agent's knowledge bases.
+Agent 365 doesn't sync tools, a publishing status, or the agent's creator.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
@@ -121,8 +141,12 @@ By using workload identity federation, Agent 365 signs in to OCI with its
 Microsoft Entra ID token through an identity propagation trust in your OCI
 identity domain. The setup creates the trust, a service user and group, a
 policy, and a confidential application in the identity domain.
-The connection still needs the confidential application's client secret, but
-the secret works only together with Agent 365's Microsoft Entra ID token.
+Important
+OCI federation removes the API key, not every secret. The connection still
+needs the confidential application's client secret together with Agent
+365's Microsoft Entra ID token. Protect this secret and manage its
+lifecycle under your OCI policies. Don't use the Stored credential
+API-key instructions to troubleshoot this sign-in method.
 An OCI administrator who administers the identity domain and can also manage
 policies in the tenancy completes these steps:
 On Access, enter the Identity domain URL, the Tenancy OCID, and
@@ -148,15 +172,33 @@ choose that option.
 On Access, enter the Client ID and Client secret that the
 script prints, and then select Next to check the connection. The
 script shows the secret only once and doesn't save it.
+Before validation, check that the domain URL is the identity domain's URL,
+not the OCI Console URL. The client ID and client secret must come from the
+same confidential app in that domain. Check that the trust, service user,
+group membership, and policy were created for the intended tenancy and
+compartment. Changing the region in Agent 365 doesn't change the
+compartment that the policy covers.
+For activity, choose the script's observability option and turn on
+Collect agent observability data for the connection. Discovery access
+alone doesn't establish that activity can be read.
+For OCI's trust and confidential-app model, see Exchange a JWT for an OAuth access token.
+Use the Agent 365 script for this integration's configuration.
 Step 5: Verify the connection
 When the first sync finishes, confirm that Agent 365 found your agents.
 On the Connected platforms page, select the Oracle connection.
 Check the sync status and the number of agents. Compare the agents with
 the agents in the compartment.
 Open a synchronized agent, and check its metadata.
+If you enabled observability during setup, generate new activity in OCI.
+Confirm that the source records it, sync the connection on demand, and
+check the agent's Activity tab.
 To manage the connection later, see Manage an existing connection.
 Rotate or revoke access
 Connections that use workload identity federation don't use an API key.
+They still depend on the confidential application's client secret. If it
+expires or is revoked, update the connection with a valid secret for that
+application and validate again. Don't replace the trust or create an API
+key to repair an expired confidential-app secret.
 To rotate the API key for a stored credential:
 In OCI, add a new API key to the service user, and note its fingerprint.
 In Agent 365, edit the connection, and replace the Private key and
@@ -184,6 +226,9 @@ With a stored credential, create the policy in step 3 for the connection's compa
 Agents in another compartment are missing.
 Each connection reads one compartment.
 Create a connection for each compartment that contains agents.
+Agents sync through workload identity federation, but activity is empty.
+The script's observability option wasn't selected, collection is off, or no new source activity is available.
+Check the observability option and script output, turn on Collect agent observability data, and verify new activity at the source before syncing again.
 For problems that aren't specific to Oracle Generative AI Agents, see
 Troubleshoot connected platforms.
 Related content

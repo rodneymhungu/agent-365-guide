@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Protect agent identities with Microsoft Entra
 Microsoft Entra Agent ID provides the identity platform capabilities for Microsoft Agent 365, enabling organizations to securely manage AI agents throughout their lifecycle. With Microsoft Entra Agent ID, you can control their access to resources and monitor their activities within your organization's security and compliance framework.
 Manage AI agents at scale

@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connected platforms in Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -126,6 +127,7 @@ Observability
 Organizational-level support
 Secretless authentication
 Amazon Bedrock (preview)
+Yes, with a stored credential
 Google (preview)
 Claude Managed Agents (preview)
 Coming soon
@@ -138,6 +140,7 @@ UiPath (preview)
 Snowflake Cortex (preview)
 Oracle Generative AI Agents (preview)
 Coming soon
+Not fully secretless; federation also requires a client secret
 OpenAI (preview)
 SAP (preview)
 Coming soon
@@ -190,6 +193,7 @@ telemetry in the source platform, such as trace capture or log export. The
 configuration guide for each platform lists the required steps.
 The metrics available differ by platform. To view activity and learn what
 each metric means for third-party agents, see Monitor third-party agent activity (preview).
+Support can also depend on the sign-in method.
 Reading telemetry can incur data access or query charges from the source
 platform's provider.
 You can turn collection on or off for each connection. See Turn observability data collection on or off (preview).
@@ -237,17 +241,17 @@ platform supports it, restrict access so that it applies only to units in
 your organization.
 The following examples show how organizational-level support works on two
 platforms:
-Amazon Bedrock: The connection uses an AWS Identity and Access
-Management (IAM) user in the AWS Organizations management account. That
-user lists the accounts in the organization, and then assumes a
-synchronization role in each target account. The role grants the Amazon
-Bedrock and Amazon Bedrock AgentCore permissions that synchronization
-requires. The IAM user needs the organizations:ListAccounts and
-sts:AssumeRole permissions.
-Google: The connection uses a service account in a management project.
-The service account has the Browser role on the Google Cloud
-organization, which lets it list projects. It also has a custom role with
-the required Vertex AI permissions in each target project.
+Amazon Bedrock: The connection signs in to the AWS Organizations
+management account as an IAM role for workload identity federation, or as
+an IAM user for a stored credential. That identity needs organizations:ListAccounts and
+sts:AssumeRole. It assumes a synchronization role in each included
+account, including the management account. The synchronization roles need
+the Amazon Bedrock and AgentCore permissions.
+Google: The connection uses a federated principal for workload identity
+federation, or a service account for a stored credential. That identity
+needs the Browser role on the organization to list projects, plus the product's discovery permissions
+and any telemetry permissions in the target projects. Creating a workload
+identity pool in a management project doesn't grant those permissions.
 For other platforms, see the configuration guide in Supported
 platforms.
 When organizational-level support is Coming soon for a platform, create
@@ -267,14 +271,29 @@ platform to trust Microsoft. When the connection needs access, the source
 platform verifies a token issued by Microsoft and returns a short-lived
 credential that expires automatically. Common standards for this pattern
 include workload identity federation and OpenID Connect (OIDC) federation.
-In the Add a connection pane, secretless authentication appears as the
+In the Add a connection pane, federation appears as the
 Workload identity federation (recommended) sign-in method, which is
-selected by default. Agent 365 signs in with a short-lived token that
-Microsoft Entra ID issues to Agent 365 for your organization. A platform
+selected by default where available. Agent 365 signs in with a short-lived
+token that Microsoft Entra ID issues to Agent 365 for your organization. A platform
 administrator sets up the source platform to trust that token only when it
 comes from Agent 365 in your organization's Microsoft Entra tenant. Tokens
 for other apps or other organizations don't work. The alternative sign-in
 method, Stored credential, uses a secret. For the steps, see Step 3: Access.
+The connection uses this trust to read the platform. It doesn't change how
+your agents sign in or run. Agent discovery permissions and telemetry
+permissions are separate from the trust.
+The sign-in method isn't fully secretless in every configuration. OCI
+federation still requires a confidential application's client secret.
+OpenAI whole-organization connections still require an Admin API key to
+discover projects and mappings, even when each project uses federation.
+For background, see Workload identity federation in Microsoft Entra ID.
+That article describes external workloads accessing Microsoft Entra
+resources. These connections use the other direction: Microsoft Entra ID
+issues a token for Agent 365, and the source platform validates it. Follow
+the platform guide in the following table, not the steps to create a federated
+identity credential on your own Microsoft Entra app registration. Don't substitute a
+generic audience such as api://AzureADTokenExchange for the value on the
+connection's setup card.
 On most platforms, the pane generates a setup script that already contains
 your organization's values. The platform administrator runs it in the source
 platform, and then enters the IDs that it prints in the pane.
@@ -287,9 +306,15 @@ Set up workload identity federation
 Claude Managed Agents (coming soon)
 Not available yet. Connections use an API key for now.
 Connect Claude Managed Agents
-Databricks
-On Databricks platform, a service principal with a federation policy, created by a Python setup script. On Azure Databricks, the M365 App Management Service application, added to the workspace as a service principal.
-Genie: Set up workload identity federationUnity Gateway: Set up workload identity federation
+Databricks Genie on AWS or Google Cloud, or in another Microsoft Entra tenant
+A Databricks service principal with a federation policy, created by a Python setup script.
+Set up workload identity federation
+Azure Databricks Genie in the same Microsoft Entra tenant
+The M365 App Management Service application, added to the workspace as a service principal. No federation policy is needed for this direct sign-in.
+Azure Databricks
+Databricks Unity Gateway on any supported cloud
+A Databricks service principal with a federation policy and Unity Catalog privileges. This setup differs from same-tenant Azure Databricks Genie.
+Set up workload identity federation
 Google
 A workload identity pool and provider, and roles for the pool's identity, created by a setup script in Cloud Shell.
 Set up workload identity federation for Vertex AISet up workload identity federation for Gemini Enterprise
@@ -311,24 +336,35 @@ Set up workload identity federation
 UiPath
 An external application with a federated credential that trusts Agent 365, added by a setup script.
 Set up workload identity federation
-If the platform administrator sets up or changes the trust by hand instead of
+If the platform administrator sets up or changes the trust manually instead of
 running the setup script, keep these three checks in it, with the values that
 the pane shows:
-Issuer: exactly your organization's Microsoft Entra tenant, for example
+Issuer: who issued the token. Use exactly your organization's Microsoft Entra tenant, for example
 https://sts.windows.net/<tenant-id>/. Never use common, organizations,
-or a wildcard. Microsoft Entra ID signs the tokens of every organization
-with the same keys, so only the issuer shows which organization a token
-came from.
-Audience: the value for that platform.
-Subject: the object ID of the Agent 365 service principal in your
-tenant. If the platform can only match an application ID, match it together
-with the issuer.
+or a wildcard. Signature verification alone doesn't restrict a trust to
+your tenant.
+Audience: the intended recipient of the token. Use the value for that
+platform, exactly as shown. Don't add or remove an api:// prefix.
+Subject: the workload allowed to connect. Use the object ID of the
+Agent 365 service principal in your tenant as shown on the card. If the
+platform can only match an application ID, match it together with the issuer.
 A trust that skips one of these checks can accept a token that another app in
 your organization, or another organization, got from Microsoft Entra ID.
-Secretless authentication provides these benefits:
-No stored secret exists that can be leaked or stolen.
-No secret expires and interrupts synchronization.
-No secret needs to be rotated.
+Copy values rather than retyping them. Preserve letter case and URL paths,
+including trailing slashes, as shown on the card. The service principal's
+object ID, the application's client ID, and your tenant ID identify different
+things. Don't interchange them. Use each platform's field mapping, including
+OpenAI's appid and tid matches, rather than assuming every platform uses
+the same claim names.
+Fully secretless configurations remove the risk of a leaked or expired
+stored secret and the need to rotate one. The OCI and OpenAI
+whole-organization exceptions described earlier in this section still
+require secret lifecycle management.
+The trust and resource permissions still need maintenance. A deleted role,
+disabled service account, changed authentication policy, or blocked network
+path can interrupt synchronization even when there's no secret to expire.
+Before you remove or replace a shared trust resource, check every connection
+that uses it.
 When secretless authentication is Coming soon for a platform, the
 connection uses a stored credential. Grant the credential only the
 permissions that the connection needs. For how Agent 365 stores the
@@ -341,7 +377,7 @@ Where
 What you can do
 What changes
 Agent registry, in the Microsoft 365 admin center
-View the agent's details and activity. Take the lifecycle actions that the platform supports, such as delete for Amazon Bedrock, or suspend and resume (preview) for Databricks Unity Gateway.
+View the agent's details and activity. Take the lifecycle actions that the platform supports, such as delete for Amazon Bedrock and Salesforce Agentforce, or suspend and resume (preview) for Databricks Unity Gateway.
 The agent's entry in the registry. A lifecycle action also changes the agent on the source platform, but only when the connection has the optional permission for that action.
 Microsoft Security products, through the agent identifier
 For Amazon Bedrock, apply Global Secure Access network policies to the agent's traffic (private preview). For other platforms, runtime controls aren't available yet.

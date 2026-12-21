@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Amazon Bedrock to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -23,9 +24,9 @@ What the connection supports
 Capability
 Amazon Bedrock support
 Agent ID
-Yes. Synced agents get an agent identifier. The Global Secure Access AI Connector (private preview) uses this identifier to apply your network policies to the agent's traffic.
+Yes. Synced agents get an agent identifier. The Global Secure Access AI Connector uses this identifier to apply your network policies to the agent's traffic.
 Observability
-Yes, with a stored credential. Turn on activity collection in AWS in step 3. Connections that use workload identity federation don't collect activity yet.
+Yes, with a stored credential. Turn on activity collection in AWS in step 3.
 Organizational-level support
 Yes. One connection can discover agents in every account in your AWS organization. See step 1.
 Secretless authentication
@@ -67,14 +68,17 @@ Connected agents: For an agent with multi-agent collaboration turned on, its col
 Memory: The agent's memory settings: the memory types, the number of days that memory is kept, and the maximum number of recent sessions.
 Guardrail: The ID and version of the guardrail that the agent uses.
 For a harness, Agent 365 also records each AgentCore gateway that uses the Model Context Protocol (MCP) as an MCP server, with the gateway's name, description, and URL.
+For AgentCore, an agent runtime that has a ready endpoint serving a live version is Published.
 Tools work differently in each environment:
 Agents Classic: Agent 365 syncs the functions of the action groups that you define with function details, with each function's description. It doesn't sync action groups that you define with an API schema, or the built-in user input and code interpreter action groups. If the agent uses knowledge bases, they appear together as one tool named AmazonBedrockKnowledgeBases. That tool lists each knowledge base with its description and state, and each of its data sources with the data source's name, status, and configuration, such as the Amazon S3 bucket that it reads.
 AgentCore: Each target of a harness's AgentCore gateways appears as a tool. The tool's name is the target's name followed by the target type, such as Lambda or OpenApiSchema. Agent 365 doesn't sync harness tools of other types.
 For Agents Classic, Agent 365 reads each agent's working draft, not a numbered version or an alias. Changes to the working draft appear in Agent 365 after the next sync, even before you prepare the agent.
 If Agent 365 can't read an agent's details, for example because the IAM identity is missing bedrock:GetAgent, it syncs only what the list of agents includes, such as the agent's name, description, and status. It doesn't sync the agent's instructions, model, or tools.
 Agent 365 identifies each agent by its ARN, which appears as Source agent ID. It also records the AWS account and Region that contain the agent.
-When activity collection is on, Agent 365 also reads each agent's activity and shows it on the agent's Activity tab. For details, see Step 3: Turn on activity collection. Connections that use workload identity federation don't collect activity yet.
-You can delete Amazon Bedrock agents from Agent 365 if you grant the delete permissions in Step 2: Grant permissions. Deleting an agent in Agent 365 also deletes the agent, harness, or runtime in AWS. Agent 365 can't suspend or resume Amazon Bedrock agents.
+When activity collection is on, Agent 365 also reads each agent's activity and shows it on the agent's Activity tab. For details, see Step 3: Turn on activity collection.
+You can delete Amazon Bedrock agents from Agent 365 if you grant the delete permissions in Step 2: Grant permissions. Agent 365 can't suspend or resume Amazon Bedrock agents.
+Warning
+Deleting an agent in Agent 365 with Remove from platform also deletes the agent, harness, or runtime in AWS. You can't undo it.
 Before you begin
 Check that the Agent 365 AI admin can create connections in the
 Microsoft 365 admin center.
@@ -118,8 +122,8 @@ ID. Then grant the role the permissions in step 2 and step 3.
 Agent 365 lists every active account in your organization, including the
 management account, and assumes the synchronization role in each one, except
 accounts that you exclude. An account without the role shows up as a failure in
-every sync. If the Access page shows Excluded accounts, exclude the
-accounts that you don't set up.
+every sync. On the Access page, enter the accounts that you don't set up
+under Excluded accounts.
 To assume the role, Agent 365 uses the management account identity's AWS
 credentials to call AWS Security Token Service (AWS STS) AssumeRole.
 Cross-account access works only when the caller has permission to assume
@@ -174,8 +178,6 @@ Step 3: Turn on activity collection
 An AWS administrator completes this step. Agent 365 reads activity that AWS
 already records. It doesn't invoke agents or write or delete activity
 records. Skip this step if you only need the agent list.
-To collect activity, use a stored credential. Connections that use workload
-identity federation don't collect activity yet.
 For an organization connection, Agent 365 reads each agent's activity in the
 account where the agent lives, by using the synchronization role. Complete
 these steps in every target account, and grant the permissions to
@@ -243,6 +245,12 @@ On Review, check the details, and then select Connect.
 Agent 365 creates the connection and starts the first sync right away.
 To use one IAM user's credentials to sync agents from multiple AWS accounts, see Configure cross-account access for Amazon Bedrock (preview).
 Set up workload identity federation
+Important
+Choose this method for agent discovery without an access key. Amazon
+Bedrock connections that use workload identity federation don't collect
+observability data yet. If you need activity in
+Agent 365, use a stored credential and complete step 3.
+Adding logging permissions to the keyless role doesn't remove this limitation.
 With workload identity federation, Agent 365 calls AWS STS
 AssumeRoleWithWebIdentity with a short-lived token from your organization's
 Microsoft Entra tenant. Your AWS account trusts that token through an IAM
@@ -275,6 +283,8 @@ of the organization that you're connecting.
 Select Open AWS CloudShell, and sign in to the AWS account that you're
 connecting. For Entire organization, sign in to your organization's
 management account.
+Run aws sts get-caller-identity, and confirm that Account is the
+intended account before you deploy anything.
 In AWS CloudShell, select Actions > Upload file, and upload the
 script.
 Run the command that the card shows, with the name of the script that you
@@ -288,6 +298,10 @@ On the Agent 365 Access page, enter the account ID and role name that
 the script prints in AWS management account ID and AWS assumed role
 name. The role name defaults to MAC-KeylessAgentSync-Role, and the
 script uses the name that's in the box.
+For a single-account connection, use that account's ID even though the
+field says AWS management account ID. Enter the role's name, not its
+ARN. Confirm that the CloudFormation stack finished successfully before
+you validate.
 For Entire organization, also set up your member accounts. Under Set
 up multi-account access, select See CloudFormation template to see or
 download the organization template. Deploy it to your member accounts with
@@ -327,8 +341,7 @@ If the role is set up for the other Connect to choice, the script asks
 before it changes the role's permissions. After the change, a connection
 that uses the role with the other choice stops working.
 The script never creates an access key, and it's safe to run again: it
-updates the stack. Connections that use workload identity federation don't
-collect activity yet. To collect activity, use a stored credential.
+updates the stack.
 If you later change Connect to for a connection that uses workload
 identity federation, download the script again, and run it for the new
 choice. Agent 365 checks the access again before it saves the change.
@@ -348,12 +361,21 @@ URL, Audience (aud), Original audience (oaud), and Subject
 the Federated principal, and allow the sts:AssumeRoleWithWebIdentity
 action. Each condition key is the identity provider URL without https://,
 followed by :aud, :oaud, or :sub.
+Before you return to Access, confirm that the keyless role exists in the
+account whose ID you enter. For Entire organization, also confirm that
+the synchronization role exists in every included account, including the
+management account, and trusts the keyless role's ARN. These are two
+different roles. Don't enter the cross-account role name as the initial
+sign-in role.
+For the AWS trust model, see Create an OIDC identity provider in IAM
+and AssumeRoleWithWebIdentity.
+Use the values on the Agent 365 card, not the values in AWS examples.
 Step 5: Verify the connection
-When the first sync finishes, check that Agent 365 found your agents and
-their activity.
+When the first sync finishes, check that Agent 365 found your agents.
+Check activity only if you use a stored credential and completed step 3.
 On the Connected platforms page, select the Amazon Bedrock connection.
 Check the sync status and the number of agents. For organization scope,
-make sure agents from each expected account appear.
+ensure agents from each expected account appear.
 Open a synced agent, and check its metadata.
 To check activity, run the agent in AWS, sync the connection on demand,
 and then open the agent in Agent 365 and select Activity.
@@ -403,7 +425,7 @@ The account already has an identity provider for the same URL.
 Run the setup script, which adds Agent 365's audience to the existing provider. If you use the template yourself, add the audience to the existing provider, and set the template's CreateIdentityProvider parameter to No.
 A sync partially succeeds and lists FailedToAssumeRoleInAccount with an account ID.
 Agent 365 couldn't assume the synchronization role in that account. Common causes include the following: the account is the management account, which StackSets skip, the account doesn't have the role, or the role still trusts an older identity, like the IAM user from a stored credential setup after you switched to workload identity federation. The management account identity might also be missing sts:AssumeRole, or a service control policy (SCP) might deny it. Validation doesn't check the sync role, so this problem appears only in the sync results.
-Create the role in the account. StackSets skip the management account, so create a separate stack there. With workload identity federation, use Target mode as described in Set up workload identity federation. Make sure that the role's trust policy names the identity that the connection uses now, and that the role has the permissions in step 2. If you don't want to set up the account and the Access page shows Excluded accounts, exclude the account. Then sync on demand.
+Create the role in the account. StackSets skip the management account, so create a separate stack there. With workload identity federation, use Target mode as described in Set up workload identity federation. Make sure that the role's trust policy names the identity that the connection uses now, and that the role has the permissions in step 2. If you don't want to set up the account, add it to Excluded accounts on the Access page. Then sync on demand.
 Agents have limited metadata.
 bedrock:GetAgent or the AgentCore get permissions are missing.
 Grant the get permissions for your environment.

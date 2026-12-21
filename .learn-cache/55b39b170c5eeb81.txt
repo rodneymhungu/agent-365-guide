@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Discover AI agents and assess security posture using Microsoft Defender
 Microsoft Defender provides a centralized inventory of AI agents in your organization and assesses their security posture.
 The inventory includes:

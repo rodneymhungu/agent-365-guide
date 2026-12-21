@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Migrate to Microsoft Agent 365 SDK 2.0
 Microsoft Agent 365 SDK 2.0 is available for Python, JavaScript, and .NET. This release includes breaking changes, but most of them affect only the deprecated observability packages, and each change has a direct migration path. Use this article to find the changes that apply to your agent and update your code.
 Summary of breaking changes
