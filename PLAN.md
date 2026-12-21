@@ -338,7 +338,9 @@ Newest first. One line per item shipped, with the pull request.
 2. If a drift pull request is open, review it first. The guide's value is
    that every claim traces to Learn; a stale page is worse than a quiet week.
    Merge it if the edit is verified against the Learn page it cites, then log
-   the change under focus 3.
+   the change under focus 3. Since 21 December 2026 a scheduled task does this
+   every Tuesday: `CLAUDE.md` holds the rules, `.claude/weekly-verify.md` the
+   order of work, and `scripts/README.md` explains the gate and the switch.
 3. Take the focus the digest names, or the next one in the rotation table
    after the last logged entry. Do that one thing to "done" as defined above.
 4. Add a row to the log with the pull request number. Update "Where we are"
@@ -359,9 +361,16 @@ Newest first. One line per item shipped, with the pull request.
    approves, log the ones kept. This includes every distribution draft in
    `distribution/` before it is posted, the digest-generated ones included. Rodney's standing instruction from
    21 September 2026 is to run it on every prose update without being asked.
+   In an unattended run (Rodney, 21 December 2026) nobody is there to approve:
+   apply the flags that are mechanical and keep the meaning, list the others
+   in the pull request, and do not hold a factual correction back for style.
 9. The Learn cache starts on 5 September 2026. Before saying a name or
    feature was never Microsoft's, check the Message Center archive at
    mc.merill.net and the page's earlier title. Learnt on 6 October 2026:
    "registry sync" was called the guide's own term for a day; Microsoft had
    announced the feature under that name in April, and five cited Learn
    pages still use it.
+10. Status tiers (Rodney, 21 December 2026): an unattended run may move a
+    status down when the Learn page carries the lower label. A move up, a
+    move to GA, and a new or removed capability wait for Rodney in a pull
+    request labelled `needs-rodney`.
