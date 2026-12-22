@@ -175,7 +175,7 @@ window.A365 = {
     { key: "defender-nrt",       name: "Defender near-real-time detection", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-mcs",   name: "Defender real-time protection for Copilot Studio agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-foundry", name: "Defender real-time protection for Foundry agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
-    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; Linux, WSL and the macOS VS Code extension entries stay preview", sec: "s5-5", where: "Defender for Endpoint" },
+    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; Linux, WSL and the macOS VS Code extension entries are in preview", sec: "s5-5", where: "Defender for Endpoint" },
     { key: "mde-runtime",        name: "Defender for Endpoint runtime protection", tier: "preview", note: "Microsoft's Ignite post of 17 November 2026 calls it GA on Windows; the Learn overview and configuration pages still carry the preview title, and the Defender what's new has no GA entry", sec: "s7-4", where: "Defender for Endpoint" },
     { key: "gsa-copilot-studio", name: "Global Secure Access for Copilot Studio agents, prompt injection protection", tier: "ga", note: "Device and prompt-injection paths need Entra Internet Access", sec: "s7-5", where: "Global Secure Access" },
     { key: "gsa-shadow-ai",      name: "Global Secure Access Shadow AI discovery", tier: "ga", sec: "s5-5", where: "Global Secure Access" },
