@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Monitor third-party agent activity in Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -20,7 +21,8 @@ Your organization needs a Microsoft E7 or Agent 365 license to see
 Activity tab details for third-party agents.
 You're an Agent 365 AI administrator.
 The platform supports observability. Check the
-Management table.
+Management table and the platform's
+sign-in-method limitations.
 The connection has Collect agent observability data turned on. New
 connections collect data by default. See Turn observability data collection on or off (preview).
 The platform administrator turns on telemetry in the source platform.
@@ -32,7 +34,7 @@ Platform
 Where Agent 365 reads activity
 Setup
 Amazon Bedrock
-Agents Classic: trace capture. AgentCore: Amazon CloudWatch Logs with Transaction Search.
+Stored-credential connections only. Agents Classic: trace capture. AgentCore: Amazon CloudWatch Logs with Transaction Search.
 Step 3: Turn on activity collection
 Google Vertex AI
 Cloud Trace, exported to BigQuery through Trace Analytics.

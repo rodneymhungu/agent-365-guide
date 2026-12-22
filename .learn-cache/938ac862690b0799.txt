@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Google Vertex AI to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -33,6 +34,31 @@ Organizational-level support
 Yes. One connection can discover agents in every project in your Google Cloud organization. See step 1.
 Secretless authentication
 Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the agents (reasoning engines) that you deploy to Vertex AI
+Agent Engine in the projects that the connection can read. For each agent,
+it maps these fields:
+Agent 365 field
+Vertex AI source
+Name
+The agent's display name.
+Description
+The agent's description.
+Created and Last modified
+The agent's createTime and updateTime.
+Project
+The Google Cloud project ID.
+Tools
+The methods that the deployed agent exposes.
+Guardrails
+Agent Gateway guardrails that apply to the agent.
+Location
+The region where the agent is deployed.
+Endpoint
+The agent's query endpoint.
+Agent Engine doesn't expose an agent's instructions or model, so Agent 365
+doesn't sync them. Agent 365 also doesn't sync a publishing status or
+triggers for Vertex AI agents.
 Before you begin
 Confirm that the Agent 365 AI administrator can create connections in the
 Microsoft 365 admin center.
@@ -67,7 +93,9 @@ Step 2: Create the service account
 A Google Cloud administrator completes this step.
 If you use workload identity federation, don't create a service account or a
 JSON key. The setup script grants roles directly to Agent 365's
-federated identity. Skip to step 3, and see Set up workload identity federation.
+federated identity. The observability roles in this step still apply, but
+you grant them to that federated identity, not to a service account. Continue with
+step 3, and then set up workload identity federation.
 Create a service account for the integration, such as agent365-discovery.
 For organization scope, create it in a management project.
 Grant the service account a custom role with these Vertex AI permissions,
@@ -140,7 +168,7 @@ On a schedule. For details, see Synchronize agents. Select
 Next.
 On Review, check the details, and then select Connect.
 Agent 365 creates the connection and starts the first sync right away.
-To use one service account to synchronize agents from multiple Google Cloud projects, see Configure cross-project access for Google Vertex AI (preview).
+To synchronize agents from multiple Google Cloud projects with one connection, by using workload identity federation or a stored credential, see Configure cross-project access for Google Vertex AI (preview).
 Set up workload identity federation
 By using workload identity federation, Agent 365 signs in to Google Cloud
 with a short-lived token from your organization's Microsoft Entra tenant, so
@@ -170,6 +198,8 @@ organization, download the script from the admin center of the
 organization that you're connecting.
 Select Open Google Cloud Shell. In Cloud Shell, select More >
 Upload, and upload the script.
+Run gcloud config get-value project, and confirm the project that will
+hold the pool. Don't rely on a project left selected from earlier work.
 Run the script, with the name of the file that you downloaded. For
 example:
 bash agent365-vertex-setup-contoso.onmicrosoft.com-project.sh
@@ -181,7 +211,10 @@ On the Agent 365 Access page, enter the Workload identity
 provider and Project Id values that the script prints. The
 provider name looks like
 projects/123456789012/locations/global/workloadIdentityPools/agent365/providers/entra-id.
-It uses the project number, not the project ID.
+It uses the project number, not the project ID. Copy the full resource
+name without adding https:// or //iam.googleapis.com/. In Project
+Id, enter the project ID that the script prints, not the numeric
+project number or the organization ID.
 The setup script runs gcloud commands that:
 Turn on the APIs that it needs: IAM, Security Token Service, Cloud Resource
 Manager, Vertex AI, and BigQuery.
@@ -220,6 +253,26 @@ and Allowed audience values. Map google.subject to assertion.sub, and
 map attribute.tid to assertion.tid. Set the attribute condition to the
 Tenant ID and Subject values, and then grant the roles to the
 principal for the Subject value.
+Confirm access for discovery and activity
+The pool's project identifies the federated principal. It doesn't grant
+that principal access to other projects. For Entire organization,
+confirm Browser on the organization and Vertex AI Viewer in each
+target project, either directly or inherited from the organization.
+To collect activity, grant the federated principal both BigQuery roles in
+every project where it reads trace tables or runs queries, and
+Monitoring Viewer and Cloud Trace User where it reads metrics and
+spans. The script's organization-level discovery grants don't cover all
+these telemetry permissions. Complete step 3 in
+each agent project too. To grant these roles in many projects at once, see
+Configure cross-project access with workload identity federation.
+Before you select Next, check that the provider is enabled, its values
+match the card, and every setup operation succeeded. If an existing provider
+trusts another Microsoft 365 tenant, don't overwrite it to bypass the
+script's check.
+For Google's trust and IAM concepts, see Configure Workload Identity Federation with other identity providers.
+Use the Agent 365 issuer, allowed audience, mappings, and condition from the
+setup card. You don't need to create a service account key or set up service
+account impersonation for this connection.
 Step 5: Verify the connection
 When the first sync finishes, confirm that Agent 365 found your agents and
 their activity.
@@ -234,7 +287,7 @@ telemetry, or trace export aren't set up in the project and region where the
 agent is deployed.
 To manage the connection later, see Manage an existing connection.
 Rotate or revoke access
-Connections that use workload identity federation have no secret to rotate.
+Connections that use workload identity federation don't have a secret to rotate.
 To rotate a JSON key for a stored credential:
 In Google Cloud, create a new JSON key for the service account.
 In Agent 365, edit the connection. Under Secret access key, upload the
@@ -267,8 +320,8 @@ The Workload identity provider box shows an error.
 The value isn't a full provider resource name.
 Enter the name that the setup script prints, such as projects/123456789012/locations/global/workloadIdentityPools/agent365/providers/entra-id. Use the project number, not the project ID.
 An organization-scoped connection misses a project.
-The service account doesn't have the required roles in that project, or it doesn't have the Browser role on the organization.
-Grant the missing roles, and then sync on demand.
+The connection identity doesn't have the required roles in that project, or it doesn't have the Browser role on the organization.
+Grant the missing roles to the federated principal for workload identity federation, or to the service account for a stored credential. Then sync on demand.
 Agents sync, but no activity appears.
 Observability isn't set up.
 Complete the roles in step 2 and step 3.
@@ -277,7 +330,7 @@ A BigQuery role is missing, or trace export is off.
 Grant both BigQuery roles, and turn on trace export.
 Queries fail, although the tables can be read.
 roles/bigquery.jobUser is missing.
-Grant BigQuery Job User to the service account.
+Grant BigQuery Job User to the connection identity in the project where the query runs. For workload identity federation, use the federated principal, not a service account.
 Request-count or latency metrics are missing.
 The Monitoring Viewer role or the Cloud Monitoring API is missing.
 Grant Monitoring Viewer, and turn on the Cloud Monitoring API.

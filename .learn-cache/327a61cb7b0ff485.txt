@@ -1,12 +1,17 @@
-Local agents in Microsoft 365 admin center (Preview)
-Important
-This feature is part of Frontier preview program. Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
-The Local agents page in the Microsoft 365 admin center helps IT administrators discover, monitor, and govern unmanaged AI agents used within their organization.
-This preview capability provides a dedicated view for viewing how these local agents, which include local agentic developer tools are currently used within their organization.
-Local Agents is currently in public preview. Features, supported agents, and behaviors might change before general availability.
+Documentation index: https://learn.microsoft.com/llms.txt
+Local agents in Microsoft 365 admin center
+Local agents are known AI agents that run on your users' devices, such as coding agents, desktop assistants, and Visual Studio Code extensions. Microsoft Defender for Endpoint discovers these agents on onboarded devices, and Agent 365 adds them to the Agent registry in the Microsoft 365 admin center, marked as local agents. You can see local agents alongside your other agents, review where and how they're used, and apply controls such as blocking, restricting network access, or enabling runtime protection.
+What are local agents?
+A local agent is a known, identifiable agent that runs on a device. Running locally doesn't make an agent shadow AI. When Microsoft can identify an agent, it appears in the Agent registry and you govern it with your other agents.
+Shadow AI is agentic activity that isn't yet understood well enough to govern, such as a homegrown agent or an unidentified executable. For more information, see Shadow AI in Microsoft 365 admin center.
 Prerequisites
-To use Local Agents detection and governance, you need:
-A Microsoft 365 E3 license to view Local Agents.
+To discover and govern local agents, you need:
+A Microsoft 365 E3 license to view local agents.
+Microsoft Defender for Endpoint Plan 2, which is included in Microsoft 365 E5 and Microsoft 365 E7. Devices must be onboarded to Defender for Endpoint. For more information, see Local AI agent discovery with Microsoft Defender for Endpoint.
+Devices that run a supported version of Windows or macOS. Local agent discovery is available in the commercial cloud only. Sovereign and national clouds aren't supported.
+To block agents: Windows devices enrolled in Microsoft Intune.
+To view risk levels: Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft Defender for Endpoint Plan 2.
+To view network traffic and usage metadata, or to restrict network access: Global Secure Access (GSA) enabled for your tenant and devices, with a Microsoft Entra Internet Access, Microsoft Entra Suite, or Microsoft 365 E7 license. For more information, see Tutorial: Enable Internet Access traffic forwarding.
 At least one of the following roles:
 Security Administrator.
 AI Administrator.
@@ -16,152 +21,349 @@ Security Operator.
 Reports Reader.
 User Experience Success Manager.
 Intune Administrator.
-Microsoft Intune enrollment for managed Windows devices.
-Opt in to the Frontier preview experience in the Microsoft 365 admin center.
-To view more metadata about how detected agents are being used, enable Global Secure Access (GSA) for your tenant and enrolled devices by using a Microsoft Entra Internet Access (IA) license, Microsoft Entra Suite license, or Microsoft 365 E7 license. For more information, see Tutorial: Enable Internet Access traffic forwarding.
-What are Local Agents?
-Local Agents are developer-controlled tools and extensions—such as IDE plugins, CLIs, and code editors—intentionally integrated into development workflows with explicit configuration. These agents include extensions for VS Code and similar developer-focused applications built to enhance productivity during the software development lifecycle.
-How Local Agents differs from Shadow AI: Local Agents are intentionally chosen developer tools managed within known environments, while Shadow AI consists of unmanaged, autonomous applications deployed without organizational awareness.
-Available features
-During public preview, the Local Agents experience allows admins to detect the following local agents:
-Name
-Detection
+Needed services
+Each local agent capability depends on a Microsoft service. Use the following table to confirm which services you need for the capabilities you plan to use.
+Capability
+Service
+Purpose
+Agent discovery
+Microsoft Defender for Endpoint (active mode)
+Discover 60+ local agents running on devices
+Agent discovery
+Global Secure Access
+Discover agent network traffic for some local agents, and discover unknown agents
 Blocking
+Microsoft Intune
+Node.js-based blocking, App Control for Business blocking, and VS Code extension blocking
+Restriction: network traffic
+Global Secure Access
+Restrict agent network traffic. Prevent agents from accessing all websites or specific websites.
+Restriction: runtime protection
+Microsoft Defender for Endpoint (active mode)
+Protect against malicious agent activity at runtime
+Restriction: runtime protection
+Microsoft Intune
+Deploy and manage runtime protection policies
+Supported local agents
+Agent 365 shows the following local agents when Defender discovers them on your devices. The Windows and macOS columns show where Defender can discover each agent. Blocking applies to Windows devices enrolled in Intune. Restricting network access requires Global Secure Access and is in preview. For Defender's discovery support details for each agent, see AI agent discovery support.
+Agent
+Publisher
+Block
+Restrict network access (preview)
+Amp CLI
+Amp
 Antigravity CLI
-Available
-Not Available
+Google
+Yes, launcher only
 Antigravity Desktop
-Available
-Not Available
+Google
+Yes, launcher only
 Antigravity IDE
-Available
-Not Available
+Google
+Yes, launcher only
+Buzz
+Block
+Yes, launcher only
+ChatGPT Classic
+OpenAI
+ChatGPT Desktop
+OpenAI
+Yes, launcher only
 Claude Code
-Available
-Not Available
+Anthropic
+Claude Desktop
+Anthropic
+Clawpilot
+Microsoft
+Cline CLI
+Cline
+CoCo CLI
+Snowflake
+Yes, launcher only
+CoCo Desktop
+Snowflake
 Codex CLI
-Available
-Not Available
+OpenAI
 Codex Desktop
-Available
-Not Available
+OpenAI
+Yes, launcher only
 Cursor
-Available
-Not Available
+Anysphere
+DeepSeek Harness
+DeepSeek
+Devin CLI
+Cognition
 Devin Desktop
-Available
-Not Available
-GitHub Copilot App
-Available
-Not Available
-GitHub Copilot CLI
-Available
-Not Available
-Junie CLI
-Available
-Not Available
-Kiro CLI
-Available
-Not Available
-Kiro IDE
-Available
-Not Available
-Microsoft Scout
-Available
-Not Available
-Warp
-Available
-Not Available
-Windsurf
-Available
-Not Available
+Cognition
+Yes, launcher only
+Droid CLI
+Factory
+Factory App
+Factory
+Foundry Local
+Microsoft
+Yes, launcher only
 Gemini CLI
-Available
-Available
+Google
+GitHub Copilot App
+GitHub
+Yes, launcher only
+GitHub Copilot CLI
+GitHub
+Yes, launcher only
+Goose CLI
+Agentic AI Foundation
+Goose Desktop
+Agentic AI Foundation
+Grok Bot
+SpaceXAI
+Yes, launcher only
+Grok Build
+SpaceXAI
+Hermes Agent
+Nous Research
+Junie CLI
+JetBrains
+Yes, launcher only
+Kilo CLI
+Kilo Code
+Kimi Code CLI
+Moonshot AI
+Kimi Work
+Moonshot AI
+Kiro CLI
+Amazon
+Kiro IDE
+Amazon
+Yes, launcher only
+LM Studio
+Element Labs
+LM Studio Bionic
+Element Labs
+Microsoft Scout
+Microsoft
+Nanobot
+Claw
+Oh My Pi
+Stencil
+Ollama Desktop
+Ollama
+OpenClaw
+OpenClaw Foundation
+OpenCode
+Anomaly
+Perplexity Desktop
+Perplexity
+Pi Coder
+Earendil Works
+Poe Desktop
+Quora
+QClaw
+Tencent
+Qwen Code
+Alibaba Cloud
+Qwen Code Desktop
+Alibaba Cloud
+Yes, launcher only
+Qwen Studio
+Alibaba Cloud
+Yes, launcher only
+Replit Agent
+Replit
+Trae IDE
+ByteDance
+Yes, launcher only
+VS Code AI Foundry Extension
+Microsoft
+VS Code Windows AI Studio Extension
+Microsoft
 VSCode Claude Code Extension
-Available
-Available
+Anthropic
 VSCode Cline Extension
-Available
-Available
+Cline
 VSCode Codex Extension
-Available
-Available
+OpenAI
 VSCode Gemini Code Assist Extension
-Available
-Available
+Google
 VSCode GitHub Copilot Extension
-Available
-Available
+GitHub
+VSCode Kimi Code Extension
+Moonshot AI
 VSCode Roo Code Extension
-Available
-Available
-Shadow AI detection and blocking currently apply only to managed Windows devices enrolled with Microsoft Intune.
-Access the Local Agent (Frontier) page
-The Local Agents (Frontier) page in the Microsoft 365 admin center is a dedicated experience separate from the All agents page. It focuses exclusively on unmanaged AI agents that require detection and governance.
-To access the Local Agents (Frontier) page in the Microsoft 365 admin center, follow these steps:
+Roo Code
+Warp
+Warp
+Windsurf
+Cognition
+Yes, launcher only
+ZCode
+Z.ai
+Yes, launcher only
+ZeroClaw
+Claw
+Launcher only means the block stops the agent's launcher, not every way the agent can run. For details, see How local agents are blocked.
+View local agents
+Local agents appear in the Agent registry with your other agents.
 Sign in to the Microsoft 365 admin center.
-Select All Agents > Local Agents (Frontier).
-The Local Agents (Frontier) page displays a list of known local agents that you can detect in your environment.
+Select Agents > All agents.
+Filter the list to Local agents.
+Each local agent appears once in the list, with the number of instances, devices, and users where Defender discovered it.
 View the details of a local agent
-Use the following step to view the details for a local agent:
-Select the agent from the Local Agents list in the Local Agents (Frontier) page.
-The Details pane opens for the selected local agent.
-Select the Details tab.
-The Details pane provides the following agent information:
+Select a local agent from the list to open its details pane. The Details tab provides the following information:
 Details tile:
-First accessed: Date the agent was first accessed.
-Most recent activity: Date the agent was last used.
-Last scanned: Date the agent was last detected.
-Detections tile:
-Devices: Count of devices that this agent is detected running on.
-Users: Unique count of users that are detected using this agent.
-Total traffic tile:
-Unique endpoints: Number of unique fully qualified domain names (FQDN) the agent accessed.
-Requests: Number of network requests made by the agent.
-Data sent: Network traffic sent by the agent.
-Data received: Network traffic received by the agent.
-The following fields are populated only if Global Secure Access (GSA) is enabled:
-Users
-Most recent activity
-Last scanned
-Unique endpoints
-Requests
-Data sent
-Data received
-View detected devices for a Local Agent
-You can view detected devices for an agent in the Local Agent details pane. Follow these steps:
-Select the agent from the Local Agents list in the Local Agents (Frontier) page.
-The Details pane opens for the selected local agent.
-Select the Detected devices tab.
-You see a list of detected devices.
-View devices listed in the device table, or search for a specific device name.
-The Detected devices table provides the following device data:
-Device information
+First used: Date the agent was first used in your organization.
+Last detected: Date Defender most recently detected the agent on a device.
+Publisher: The company or organization that publishes the agent.
+Agent type identifier: The identifier for this type of agent.
+View instances
+An instance is one occurrence of the agent for a user on a device. Defender counts an agent that runs in several project folders on the same device for the same user as a single instance.
+Select the Instances tab to see each instance with its agent instance ID, device, first and last seen dates, and the MCP servers the instance has configured, including local and remote MCP servers.
+View instance details
+Select an instance name to open its details. The instance details have three tabs: Details, Data and tools, and Security.
+Details tab
+Field
 Description
+Dynamic agent risk
+The current risk level of this instance.
+LLM model
+The large language model the instance uses.
+Last detected
+Date Defender most recently detected the instance.
+Entra agent identifier
+The Microsoft Entra identifier for the agent.
 Device name
-Name of the device
-Model
-Type of device, such as Desktop, Virtual Machine, Server, or Laptop.
+Name of the device the instance runs on.
+Device type
+Type of device, such as Desktop or Laptop.
 Operating system
 Operating system installed on the device.
-Last Seen
-The last time Microsoft Defender detected the agent on the device.
-Block a Local agent
-After you enable detection and identify the Local AI agent in your environment, you can block it to prevent execution on managed devices. When you block a Local AI agent, it blocks common ways of running it by creating a new Microsoft Intune policy that automatically propagates to all managed Windows devices enrolled in Intune.
-To view the policy details, search for the policy name A365 - Block OpenClaw in the article Assign policies in Microsoft Intune. Depending on how Intune is configured in your organization, this Intune policy update could take anywhere from 15 minutes up to 8 hours to apply. Full policy details, including when Intune policy applies, can be found in Intune. You can also edit policies in Intune to add more controls.
-To block a Local AI agent, follow these steps:
-In the Local AI agent details pane, select Security policies.
-Under Security policies, select Block agent > Apply Policies.
+Data and tools tab
+Lists the MCP tools available to the instance.
+Security tab
+Dynamic agent risk: Shows the Overall risk level for the instance, broken down into Runtime risk, Exposure risk, and Blast radius risk, along with the number of Security recommendations.
+Related cases: Lists the investigations opened for risks associated with this instance. A case can cover one or more risks. For each case, you see the case name, Source, Severity, Status, Assigned to, and Created on date. Select View all to see every related case.
+Risk details: Expand a category to see its details: Runtime alerts, Exposure indicators, Blast radius indicators, and Security recommendations. Select View details to open a category in Microsoft Defender. You can also select Create case to open a new case, or Export all risks to export the risks for this instance.
+View activity
+Select the Activity tab to see the current number of instances, devices, and users for the agent, along with a graph of instance and user counts over time. When Global Secure Access is enabled, the tab also shows network traffic metadata.
+Understand local agent risk
+Agent 365 shows a risk level for each local agent. The risk level comes from dynamic agent risk, which combines runtime signals across identity, access, data, endpoints, cloud, and network with the agent's exposure, and updates as the agent's behavior changes. The same risk level appears in Microsoft Defender, Microsoft Entra, and Microsoft Purview, so IT and security teams work from the same view. To learn more about agent risk, see Risky agents (preview).
+Block a local agent
+When you block a local agent, Agent 365 creates a Microsoft Intune policy. Blocking works only on Windows devices enrolled in Intune. VS Code extension and Node.js blocks apply to all managed Windows devices enrolled in Intune. App Control for Business blocks apply only to the Microsoft Entra groups you choose. For example, blocking OpenClaw creates a policy named A365 - Block OpenClaw. To find the policy, see Assign policies in Microsoft Intune. Depending on how Intune is configured in your organization, VS Code extension and Node.js block policies can take up to 8 hours to apply, and App Control for Business block policies can take up to 24 hours. Devices that are turned off or not connected get the policy the next time they check in with Intune. You can review the policy in Intune, including when it applies, and edit it to add more controls. For details on group targeting, see Block agents with App Control for Business.
+How local agents are blocked
+Agents run in different ways, so Agent 365 uses a different block method for each.
+Block method
+Applies to
+What's blocked
+App Control for Business
+Agents that run as standalone executables, such as Claude Code, Cursor, and Warp
+The agent's executable
+App Control for Business (launcher only)
+Agents such as ChatGPT Desktop, GitHub Copilot CLI, and Windsurf
+The agent's launcher. Other ways of starting the agent might still work.
+VS Code extension policy
+Agents that run as Visual Studio Code extensions
+The extension, enforced by Visual Studio Code
+Node.js block (Intune policy)
+Node.js-based agents: OpenClaw, QClaw, Nanobot, and Gemini CLI
+Node.js, so every agent and process that runs on Node.js
+Block agents with App Control for Business
+Most local agents are blocked with App Control for Business. Agent 365 creates an App Control for Business block policy in Intune and assigns it to the Microsoft Entra groups you onboard. Intune delivers the policy to the devices in those groups, and Windows then stops the agent's executable, or its launcher, from starting. Unlike the VS Code extension and Node.js blocks, an App Control for Business block doesn't apply to every device.
+Why groups must be onboarded first
+An App Control for Business policy turns on user mode code integrity (UMCI) on every device it reaches. UMCI changes how Windows validates every user-mode app and script on the device, so turning it on for the first time can disrupt devices such as kiosks, shared displays, or lab machines. Agent 365 doesn't turn on UMCI for your organization. Before Agent 365 can create a block policy for a group, every device in the group must already have UMCI enforced by your organization's own App Control for Business policy. For more information about UMCI, see Understand App Control for Business policy rules and file rules.
+Agent 365 can't create a block policy for a group if:
+The group contains users. The group must contain only devices.
+Any device in the group doesn't have UMCI enforced.
+Step 1: Onboard groups
+You onboard a group once. After a group is onboarded, you can use it for every agent that's blocked with App Control for Business.
+In the Set up App Control agent blocking banner, select View readiness.
+In Device groups, search by group name or paste a group ID, and add each Microsoft Entra device group you want to onboard.
+Select Check readiness.
+Checking readiness assigns a detection-only readiness check to the selected groups in Intune. The check doesn't block apps or turn on App Control enforcement. Devices report results as they check in with Intune, usually within about an hour, but this could take up to 24 hours. Devices that are turned off or not connected report after their next check-in.
+Come back later and then select View readiness to see the results. The banner shows when the last readiness check started and which groups it covers. Agent 365 doesn't notify you when the check is complete.
+Under Readiness by group, each group shows one of the following statuses:
+Status
+Meaning
+Ready
+Every device in the group is enforcing App Control (UMCI). The group can be onboarded.
+Not available
+The group can't be onboarded, for example because it has no devices managed by Intune.
+For each group with devices, the results show the percentage of devices enforcing App Control (UMCI), and the number of devices that are Enforcing, Reported, not configured, Not reported, or Dormant. To see the devices, select the device count link, such as View 1 device.
+Select Onboard to onboard the groups that are ready. To change the groups, select Add or change groups. To run the check again, select Check again.
+If a group isn't ready:
+If the group has no devices managed by Intune, add Intune-managed devices to the group, or select another group. The readiness check stays assigned to the group, so devices you add later are measured after their next Intune check-in.
+If any device in the group doesn't have UMCI enforced, contact your Intune admin. Your Intune admin can turn on App Control for Business for those devices, or remove them from the group. Then select Check again.
+Step 2: Block the agent
+After a group is onboarded, you can apply the App Control for Business block to it.
+Select the agent, and then select Block.
+In Device groups, enter the name of an onboarded group. Add each group you want to apply the block to.
+Select Apply policies.
+Agent 365 creates the block policy in Intune for the groups you chose. The block applies only to devices in these groups. The block policy can take up to 24 hours to reach devices.
+Agent 365 doesn't apply a block automatically after a readiness check finishes. Onboarding and blocking are two separate steps, and you must complete each one.
+Some agents share an App Control for Business rule, so blocking one of them also blocks the others. For example, blocking GitHub Copilot CLI also blocks the GitHub Copilot app.
+Important
+You can't remove an App Control for Business block from the Microsoft 365 admin center. To remove the block, contact your Intune admin.
 Block and unblock VS Code extension agents
-Block agents that run as Visual Studio Code extensions by using a VS Code extension policy. Deploy the policy to managed devices and enforce it by using Visual Studio Code.
-You can view blocked VS Code extension agents in Visual Studio Code under the allowed extension list. For more information, see Manage extensions in enterprise environments.
-Blocking and unblocking Node.js–based agents
-Node.js–based agents share a single run type, so blocking one blocks them all. When you block any of the following agents, you block all of them:
+Agents that run as Visual Studio Code extensions are blocked by a VS Code extension policy. The policy is deployed to managed devices and enforced by Visual Studio Code. You can view blocked extensions in Visual Studio Code under the allowed extensions list. For more information, see Manage extensions in enterprise environments.
+To block an agent that runs as a Visual Studio Code extension:
+Select the agent, and then select the Access tab.
+Under Block, select Block agent.
+Select Apply policies.
+To unblock the agent:
+Select the agent, and then select the Access tab.
+Under Block, clear the Block agent checkbox.
+Select Apply policies to remove the block policy.
+To review the policy in Intune, select Manage in Intune.
+Block and unblock Node.js-based agents
+Node.js-based agents share a single run type, so blocking one blocks them all. When you block any of the following agents, you block all of them, along with every other process that runs on Node.js on managed devices:
 OpenClaw
 QClaw
-Claw/Nanobot
+Nanobot
 Gemini CLI
-Blocking a Node.js–based agent blocks all agents and processes of that run type on managed devices. Ensure no legitimate business processes depend on these agents before applying the policy. Learn more about this Intune Policy. Removing a block on any Node.js–based agent removes the Node.js block for all other Node.js–based agents, not just the one you selected.
-Additional information
+Learn more about this Intune policy.
+Warning
+Make sure no legitimate business processes depend on Node.js before you apply the policy. Removing the block from any Node.js-based agent removes it for all of them, not just the one you selected.
+To block a Node.js-based agent:
+Select the agent, and then select the Access tab.
+Under Block, select Block agent.
+Select Apply policies.
+To unblock the agent:
+Select the agent, and then select the Access tab.
+Under Block, clear the Block agent checkbox.
+Select Apply policies to remove the block policy.
+To review the policy in Intune, select Manage in Intune.
+Restrict a local agent
+Restricting lets a local agent keep running with guardrails, instead of blocking it. You can apply these restrictions:
+Restriction
+What it does
+Applies to
+Restrict network access (preview)
+Blocks the agent from reaching specific websites, or all websites. Requires Global Secure Access.
+Local agents that don't run as Visual Studio Code extensions
+Enable runtime protection (preview)
+Microsoft Defender inspects the agent at runtime and stops malicious actions, such as a prompt injection, without blocking the agent.
+Claude Code, Codex CLI, GitHub Copilot app, and GitHub Copilot CLI
+Restrict network access for a local agent (Preview)
+Before you start, ensure Global Secure Access is enabled for your tenant and devices. For more information, see Prerequisites.
+Sign in to the Microsoft 365 admin center and select Agents > All agents.
+Select the local agent to open its details pane.
+Select Restrict.
+Select Restrict network access, and then choose the websites the agent can't reach, or block all of the agent's network access.
+Select Apply policies.
+The agent's status changes to Restricted. The restriction can take up to 8 hours to take effect on devices.
+To change or remove a restriction, open the agent's details pane and select Manage restrictions. If you later block an agent that's restricted, its status shows Blocked, because a block takes precedence over a restriction.
+Enable runtime protection (Preview)
+Runtime protection uses Microsoft Defender to inspect critical points in the agent loop and block malicious instructions, such as a prompt injection, before the agent acts on them. The agent keeps running. Each detection raises an alert in Microsoft Defender. Runtime protection is in preview. For more information, see AI agent runtime protection with Microsoft Defender for Endpoint (Preview).
+Runtime protection is available for Claude Code, Codex CLI, the GitHub Copilot app, and GitHub Copilot CLI. These four agents share one runtime protection policy, so enabling or disabling it for one agent enables or disables it for all four.
+Select the agent, and then select the Access tab.
+Select Block AI agents with Microsoft Defender.
+Select Apply policies.
+To turn off runtime protection, clear the Block AI agents with Microsoft Defender checkbox.
+Related content
 Shadow AI in Microsoft 365 admin center
+Local AI agent discovery with Microsoft Defender for Endpoint
+Microsoft Defender for Endpoint AI agent support matrix
+AI agent runtime protection with Microsoft Defender for Endpoint (Preview)
+Understand App Control for Business policy rules and file rules
+Risky agents (preview) - Microsoft Entra ID Protection
+Configure the MCP firewall in Global Secure Access
+Tutorial: Enable Internet Access traffic forwarding

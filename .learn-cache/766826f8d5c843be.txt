@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Use Microsoft Purview to manage data security & compliance for Microsoft Agent 365
 Microsoft Purview service description
 Capabilities supported

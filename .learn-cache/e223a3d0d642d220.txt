@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Use developer experiences to manage MCP servers
 Microsoft Agent 365 provides developer infrastructure for discovering, configuring, testing, and governing Model Context Protocol (MCP) servers. Use these experiences to add Microsoft-hosted MCP servers to a custom agent, build a scenario-focused server, register an existing remote server for governance, or connect a server to a developer client.
 For an introduction to the available MCP server options, see Understand MCP server options in Agent 365.

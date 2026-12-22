@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What is Global Secure Access?
 Overview
 The way people work changed. Instead of working in traditional offices, people now work from nearly anywhere. As applications and data move to the cloud, the modern workforce needs an identity-aware, cloud-delivered network perimeter. This new network security category is called Security Service Edge (SSE).

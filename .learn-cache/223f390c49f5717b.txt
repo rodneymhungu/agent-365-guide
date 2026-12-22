@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Connect Databricks Genie to Microsoft Agent 365 (preview)
 Important
 This is a preview feature.
@@ -33,6 +34,30 @@ Organizational-level support
 Coming soon. Create one connection for each workspace that contains Genie agents.
 Secretless authentication
 Yes. Choose Workload identity federation (recommended) when you create the connection. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the Genie agents (spaces) that the service principal can
+access in the connected workspace. Each Genie agent appears as one agent in
+the registry. For each agent, it maps these fields:
+Agent 365 field
+Databricks source
+Name
+The Genie agent's title.
+Description
+The Genie agent's description.
+Instructions
+The Genie agent's text instructions.
+Knowledge
+The tables and metric views that the Genie agent uses.
+Created
+The Genie agent's create_time.
+Last published
+The Genie agent's update_time.
+Location
+The region of the workspace's metastore.
+Workspace
+The Databricks workspace URL.
+A Genie agent that's shared with more than one user or group is
+Published, and any other Genie agent is Draft.
 What Agent 365 can access
 Agent 365 reads Genie agents as a Databricks service principal. With that
 access, Agent 365:
@@ -83,8 +108,11 @@ For Azure Databricks, add Agent 365's own Microsoft Entra
 application to the workspace instead of creating a service principal, and
 then share Genie agents with it as described in step 3.
 For both, see Set up workload identity federation.
-Use a Databricks-managed service principal. Don't use the application ID
-and secret from a Microsoft Entra app registration.
+For a stored credential, use a Databricks-managed service principal.
+Don't use the application ID and secret from a Microsoft Entra app
+registration. Workload identity federation for Azure Databricks in the same
+tenant uses the Microsoft Entra application described in
+Azure Databricks instead.
 Get the workspace URL
 Sign in to the Databricks workspace.
 Copy the URL from the browser address bar.
@@ -221,6 +249,22 @@ don't need to create or store an OAuth secret. When you select Workload
 identity federation (recommended) on the Access page, the Sign in
 with Microsoft Entra ID card shows the setup for the product that you
 choose.
+Choose the setup that matches both the cloud and the tenant:
+Workspace
+Setup to use
+Client ID on Access
+Databricks on AWS or Google Cloud
+A Databricks service principal with a federation policy. A Databricks account admin runs the script in the following steps.
+The application ID printed by the script, not the service principal's numeric ID.
+Azure Databricks in your Microsoft 365 tenant
+Add M365 App Management Service to the workspace and share Genie agents with it. A workspace admin can do this.
+Leave it empty. Agent 365 signs in directly with Microsoft Entra ID.
+Azure Databricks in another Microsoft Entra tenant
+A Databricks service principal with a federation policy that trusts the values from your Microsoft 365 tenant's card.
+The Databricks service principal's application ID.
+These are Genie connection instructions. Unity Gateway uses its own
+service principal and federation policy setup
+on all supported clouds.
 Databricks platform
 For Databricks on AWS or Google Cloud, Databricks trusts Agent 365's token
 through a federation policy on a Databricks service principal, and
@@ -300,6 +344,16 @@ Share the Genie agents with the service principal, as described in step 3.
 If the Azure Databricks workspace is in another Microsoft Entra tenant, set up
 a service principal with a federation policy instead, as described for
 Databricks platform, and enter its application ID as the Client ID.
+Confirm access before validation
+Whichever setup you use, confirm that the connection's service principal is
+assigned to the target workspace with Workspace access and Databricks
+SQL access. Share at least one Genie agent with it. Can View permits
+discovery; Can Manage is required for conversation activity. Successful
+sign-in with an empty agent list isn't a complete setup.
+For the federation-policy model, see Configure a service principal federation policy.
+Copy the issuer, audience, and subject from Agent 365, and leave Subject
+claim empty to use sub. Don't substitute the Databricks account ID as
+the audience just because it's a default in vendor examples.
 Step 5: Verify the connection
 When the first sync finishes, confirm that Agent 365 found your Genie agents
 and their activity.
@@ -318,7 +372,7 @@ doesn't provide Microsoft Entra user identities, so Active users shows
 N/A. For metric definitions, see Monitor third-party agent activity (preview).
 To manage the connection later, see Manage an existing connection.
 Rotate or revoke access
-Connections that use workload identity federation have no secret to rotate.
+Connections that use workload identity federation don't have a secret to rotate.
 To rotate the OAuth secret for a stored credential:
 In Databricks, generate a new OAuth secret for the service principal. A
 service principal can have up to five secrets, so you can create the new
@@ -372,7 +426,12 @@ The client secret is lost.
 Databricks shows a secret only once.
 Generate a new secret, and update the connection.
 Test the credentials outside Agent 365
-If validation keeps failing, a Databricks admin can test the credentials
+This test is only for Stored credential connections. It tests a client
+secret, not workload identity federation. For workload identity federation,
+use the validation on Access, and compare the trust and workspace
+assignment described in Set up workload identity federation.
+Don't create a secret just to run this test.
+If stored-credential validation keeps failing, a Databricks admin can test the credentials
 directly. Set the DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET
 environment variables, and then request an access token from the workspace.
 Replace <workspace-host> with the host of the workspace URL.

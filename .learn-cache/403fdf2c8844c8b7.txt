@@ -1,0 +1,241 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Connect UiPath to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect UiPath Automation Cloud to Microsoft Agent 365 so that your UiPath
+agents appear in the agent registry, along with their activity. Each
+connection reads the agents in one Orchestrator tenant, or in every tenant in
+your UiPath organization.
+Two people usually share the setup:
+A UiPath administrator creates the external application, assigns its
+Orchestrator roles, and, for workload identity federation, runs the setup
+script that Agent 365 generates.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect UiPath, complete these steps in order:
+Create an external application.
+Assign Orchestrator roles.
+Prepare agents and activity.
+Create the connection.
+Verify the connection.
+What the connection supports
+Capability
+UiPath support
+Agent ID
+Yes.
+Observability
+Yes. Add the Traces.Api scope in step 1. Activity isn't collected for conversational agents yet. The agent map and agent tasks aren't available yet.
+Organizational-level support
+Yes. To discover agents in every tenant in your UiPath organization with one connection, choose Entire organization when you create the connection.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and run the setup script that Agent 365 generates. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the processes (releases) in the Orchestrator folders that the
+external application can access. Each process appears as one agent. For each
+agent, it maps these fields:
+Agent 365 field
+UiPath source
+Name
+The process name.
+Description
+The process description.
+Version
+The package version that the process runs.
+Status
+Active or Inactive, from the process's state in Orchestrator.
+Agent 365 doesn't sync instructions, a model, tools, guardrails, memory,
+created or modified dates, or a publishing status for UiPath agents.
+Before you begin
+Confirm that the Agent 365 AI administrator can create connections in the
+Microsoft 365 admin center.
+Confirm that your agents run in a UiPath Automation Cloud organization. The
+cloud URL must be an Automation Cloud address on uipath.com without a
+path, such as https://cloud.uipath.com. Automation Suite isn't supported.
+Get the organization URL name and the names of the tenants to connect from
+the UiPath administrator. The organization URL name is the segment after
+cloud.uipath.com/ in the browser address bar. It isn't the organization
+display name.
+Deploy the agents to Orchestrator in a shared folder. Agent 365 doesn't
+discover agents in personal workspaces.
+Choose a sign-in method:
+Workload identity federation (recommended): A UiPath administrator
+runs a setup script that adds a federated credential to the external
+application. Agent 365 doesn't store a secret.
+Stored credential: You need the app ID and app secret of the
+external application in step 1.
+For more information, see Step 3: Access.
+Step 1: Create an external application
+A UiPath administrator completes this step. Agent 365 signs in to UiPath with
+a confidential external application. Both sign-in methods use this
+application. By using workload identity federation, the setup script adds a
+federated credential to the application, so you don't need its app secret.
+In UiPath Automation Cloud, go to Admin > External Applications,
+and then select Add application.
+Select Confidential application.
+Select Add scopes, choose the Orchestrator API resource, and then add
+these Application scopes:
+OR.Folders.Read
+OR.Execution.Read
+OR.Jobs.Read
+OR.Robots.Read
+To collect activity, select Add scopes again, choose the resource that
+provides Traces.Api, and then add Traces.Api as an application scope.
+Don't add user scopes.
+Save the application, and copy the app ID. For a stored credential, also
+copy the app secret. UiPath shows the app secret only once. Share the
+values securely with the Agent 365 AI administrator.
+Step 2: Assign Orchestrator roles
+A UiPath administrator completes this step. API scopes alone aren't enough.
+Agent 365 can read only what the roles assigned to the external application
+allow.
+In Orchestrator, go to Tenant > Manage access > Roles, and
+create a tenant role with only these permissions:
+Folders: View
+Robots: View
+Go to Manage access > Access rules, and assign the external
+application the Allow to be Automation User role and the tenant role
+that you created.
+In every top-level folder in the tenant, including Shared, assign the
+external application the Automation User role. Subfolders inherit the
+assignment.
+When someone adds a top-level folder, assign the external application the
+Automation User role in it. Otherwise, Agent 365 doesn't discover the
+folder's agents.
+If you connect the entire organization, complete this step in each tenant
+that you want Agent 365 to read.
+Step 3: Prepare agents and activity
+Agent 365 imports each process that you deploy in a folder that the external
+application can access.
+Deploy each agent once, and run it from the folder that you deployed it to.
+If you deploy a package as a process in more than one folder, it appears
+as more than one agent.
+To generate activity, run the agent in UiPath. Agent 365 collects only
+completed runs. The first collection includes runs from the previous 24
+hours.
+Agent 365 doesn't collect activity for conversational agents yet. Activity
+appears only for autonomous agents.
+Step 4: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
+Open the Microsoft 365 admin center.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select UiPath, and then select Next.
+On Access, under Connect to, choose Single tenant to read
+agents from one UiPath tenant, or Entire organization to read agents
+from every tenant in your UiPath organization. Then enter these values:
+Field
+Value
+Cloud URL
+A UiPath Automation Cloud address on uipath.com, without a path, such as https://cloud.uipath.com.
+Organization
+The organization URL name, not the display name.
+Tenant
+For Single tenant, the tenant name. It's case-sensitive.
+Tenants
+For Entire organization, this field is optional. Leave it empty to sync every tenant that runs Orchestrator, or enter up to 50 tenant names, separated by commas.
+Next, choose a Sign-in method:
+Workload identity federation (recommended): Complete Set up workload identity federation.
+Stored credential: Enter the App ID and App secret of the
+external application from step 1.
+Select Next. Agent 365 validates the access. If validation fails, see
+Troubleshoot.
+On Configuration, enter a connection name, such as UiPath –
+Production tenant. Under Import agents automatically, choose Never
+or On a schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to UiPath with its
+Microsoft Entra ID token. The setup script adds a federated credential to the
+external application from step 1.
+It doesn't create a secret, and Agent 365 doesn't store one.
+Before you start, complete step 1
+and step 2. Then a UiPath administrator
+completes these steps:
+On Access, enter the external application's app ID in App ID.
+Download the setup script.
+The script works only for your Microsoft 365 organization, UiPath
+organization, and external application. If you change the Cloud URL,
+Organization, or App ID, download the script
+again.
+On a computer with bash, curl, and jq, such as macOS, Linux, or Git Bash
+on Windows, run the script with the name of the file that you downloaded:
+bash agent365-uipath-setup-<tenant>.sh
+When the script asks, enter your UiPath organization ID and an access
+token that has the PM.OAuthApp scope. The script then adds a federated
+credential to the external application.
+The organization ID for this setup operation isn't the organization URL
+name that you enter on Access. The access token authorizes the
+administrator's one-time setup operation. Don't paste it into App ID
+or store it in the connection. Don't share it in script output or support
+requests.
+On Access, select Next to check the connection.
+Before validation, confirm that the federated credential is on the external
+application whose App ID you entered. It must match the card's issuer,
+audience, and subject exactly. The app still needs the application scopes
+from step 1 and the tenant and folder roles from step 2. For Entire
+organization, check those role assignments in each included tenant.
+Adding a federated credential doesn't add scopes or Orchestrator roles.
+UiPath manages federated credentials through its API, not the external
+application UI. For details, see Federated identity credentials.
+Use the setup script to add the credential. Don't create an app secret as a
+substitute for a failed federation setup.
+Step 5: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents and
+their activity.
+On the Connected platforms page, select the UiPath connection.
+Check the sync status and the number of agents. Confirm that each
+deployed UiPath process appears once.
+To check activity, run an autonomous agent in UiPath. Wait for the run
+to complete, and then sync the connection on demand.
+Wait 10 to 15 minutes. Then open the agent in Agent 365 and select
+Activity.
+Agent 365 collects activity at each sync. To see new runs, sync on demand or
+wait for the next scheduled sync. To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Connections that use workload identity federation have no secret to rotate.
+To rotate the app secret for a stored credential:
+In UiPath Automation Cloud, go to Admin > External Applications,
+open the application, and generate a new app secret.
+In Agent 365, edit the connection, and replace the app secret.
+Sync the connection on demand to confirm access.
+To revoke access, delete the external application in UiPath, or remove its
+Orchestrator role assignments.
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+Validation fails.
+You entered the organization display name instead of the organization URL name, the tenant name is misspelled, or the app ID or app secret is wrong.
+Enter the organization URL name and the exact tenant name, and check the app ID and app secret.
+Validation fails with workload identity federation.
+The setup script didn't finish, or you changed the Cloud URL, Organization, or App ID after you downloaded it.
+Download the setup script again, and run it.
+The sync finishes with 0 agents.
+The tenant role is missing Folders: View or Robots: View, or the external application isn't assigned to a top-level folder.
+Assign the roles in step 2, and then sync on demand.
+An agent is missing.
+The agent is in a personal workspace, or it isn't deployed as a process.
+Deploy the agent as a process in a shared folder, and then sync on demand.
+An agent appears twice.
+The package is deployed as a process in more than one folder.
+Remove the extra process in Orchestrator, and then sync on demand.
+An agent appears but has no activity.
+The Traces.Api scope is missing, or the agent has no completed runs.
+Add Traces.Api, run the agent, sync on demand, and wait 10 to 15 minutes.
+A conversational agent has no activity.
+Agent 365 doesn't collect activity for conversational agents yet.
+This behavior is expected. Activity appears for autonomous agents.
+For problems that aren't specific to UiPath, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)
+Troubleshoot connected platforms

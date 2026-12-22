@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Configure Global Secure Access MCP firewall to secure MCP traffic (preview)
 As AI agents increasingly rely on external tools, APIs, and data sources to reason and act, the Model Context Protocol (MCP) has emerged as the standard interface for communication between large language models (LLMs) and tools. This shift also introduces new security risks. MCP servers expose powerful capabilities—such as file access, database queries, and tool execution—that create a large attack surface if left unguarded. Without comprehensive controls, malicious or misconfigured agents can exfiltrate sensitive data, trigger unintended side effects, or impersonate trusted services.
 The Global Secure Access MCP firewall is a network-based, identity-centric security control that provides centralized visibility, policy enforcement, and runtime protection for MCP traffic between AI agents and remote MCP servers. It extends the Global Secure Access Security Service Edge (SSE) capabilities—identity-based access, Conditional Access, and Continuous Access Evaluation —to the MCP protocol layer.
@@ -43,10 +44,13 @@ Select + Create policy.
 On the Basics tab, enter the policy Name and Description.
 On the Policy settings tab, pick a Default action of Allow or Block.
 On the Add rules tab, add one or more rules. For each rule, enter the Rule name, Priority, Description, Status, and then configure the matching conditions.
+(Optional) To target specific supported local agent types (preview), under Agent conditions, select Any under Agent types. In the Select agent types pane, choose one or more agent types, then select Add. If you don't select any agent types, the rule isn't restricted by agent type.
+Both the agent type and the configured MCP matching conditions must match. User traffic and traffic from other agent types don't match this rule. Other rules or the policy's default action can still block that traffic.
+For the current list of supported local agent types on Windows, see the Microsoft Defender for Endpoint AI agent support matrix.
 Configure MCP protocol versions to allow or block based on MCP version used for communication.
 You may also configure specific MCP methods, Transport protocol, and Protected resource metadata.
 Configure MCP server primitives based on your requirements:
-Block all MCP traffic. Add a block rule with no server or primitive scoping to disable all MCP protocol traffic across the assigned users.
+Block all MCP traffic. Add a block rule with no server or primitive scoping to disable all MCP protocol traffic across the assigned users, subject to any agent type conditions you selected.
 Match on discovered MCP servers. Scope the rule to a discovered MCP server based on Gen AI insights
 Click on View suggested MCP servers from recent activity.
 Pick one or more servers and tools from suggested MCP servers.

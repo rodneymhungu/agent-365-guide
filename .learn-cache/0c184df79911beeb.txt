@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Overview of Microsoft Agent 365
 Microsoft Agent 365 is the observability platform for AI, bringing together agent management, governance, security, and business value measurement to help organizations scale AI with confidence.
 It gives you one view of the agents in your organization, including agents from Microsoft and from other providers. Your IT, security, and business teams see the same information, each in the tools they already use.

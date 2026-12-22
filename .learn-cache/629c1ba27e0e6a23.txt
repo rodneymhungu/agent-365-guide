@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Secure AI agents at scale using Microsoft Agent 365
 As organizations adopt AI agents at scale, securing them has become a critical concern. Microsoft Agent 365 extends your existing security infrastructure – Microsoft Defender, Microsoft Entra, and Microsoft Purview – to agents, with purpose-built capabilities for securing agents.
 This article outlines how Microsoft Agent 365 secures AI agents.

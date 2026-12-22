@@ -1,16 +1,27 @@
-Shadow AI in Microsoft 365 admin center (Preview)
-Important
-This feature is part of Frontier preview program. Frontier connects you directly with Microsoft's latest AI innovations. Frontier previews are subject to the existing preview terms of your customer agreements. As these features are still in development, their availability and capabilities might change over time.
-The Shadow AI page in the Microsoft 365 admin center helps IT administrators discover, monitor, and govern unmanaged AI agents used within their organization.
-This preview capability provides a dedicated view for detecting and governing unapproved AI agents such as OpenClaw, and enables administrators to take governance actions to maintain security and compliance.
-Shadow AI is currently in public preview. Features, supported agents, and behaviors might change before general availability.
+Documentation index: https://learn.microsoft.com/llms.txt
+Shadow AI in Microsoft 365 admin center
+Shadow AI is agentic activity in your organization that you don't yet understand well enough to govern. The Shadow AI page in the Microsoft 365 admin center shows these unknown agents so you can see where they run, what they connect to, and how much data they send and receive.
+Known agents that Microsoft Defender identifies on devices, such as Claude Desktop, ChatGPT Desktop, and OpenClaw, are local agents. They appear in the Agent registry. For more information, see Local agents in Microsoft 365 admin center.
+What is shadow AI?
+Shadow AI is a discovery and governance state, not a permanent agent type. An agent is shadow AI while its identity, owner, purpose, or governance information is incomplete. Examples include:
+Homegrown agents and internal developer experiments.
+Renamed or repackaged agent runtimes.
+Scripts that orchestrate models and tools.
+Unidentified executables that show agentic behavior.
+These agents can act with the access of the user who runs them, which creates blind spots in your security and compliance posture, such as:
+Data leakage.
+Compliance violations.
+Security vulnerabilities.
+Lack of auditability and governance.
+The Shadow AI page helps you find and investigate these agents without disrupting legitimate business workflows.
 Prerequisites
-To use Shadow AI detection and governance, you need:
-Opt in to the Frontier preview experience in the Microsoft 365 admin center.
-Enable Microsoft Defender for Endpoint on devices for shadow agent detection. For more information, see Local AI agent discovery with Microsoft Defender for Endpoint (Preview).
-Microsoft 365 E5 license to view Shadow AI Agents
-Microsoft Intune enrollment for managed Windows devices.
-Enable Global Secure Access (GSA) for your tenant and enrolled devices to view additional metadata on how detected agents are being used. For more information on GSA, see Tutorial: Enable Internet Access traffic forwarding.
+To discover and govern agents, you need:
+A Microsoft 365 E3 license to view agents.
+Microsoft Defender for Endpoint Plan 2, which is included in Microsoft 365 E5 and Microsoft 365 E7. Devices must be onboarded to Defender for Endpoint. For more information, see Local AI agent discovery with Microsoft Defender for Endpoint.
+Devices that run a supported version of Windows or macOS. Local agent discovery is available in the commercial cloud only. Sovereign and national clouds aren't supported.
+To block agents: Windows devices enrolled in Microsoft Intune.
+To view risk levels: Microsoft 365 E7, or Microsoft Agent 365 together with Microsoft Defender for Endpoint Plan 2.
+To view network traffic and usage metadata, or to restrict network access: Global Secure Access (GSA) enabled for your tenant and devices, with a Microsoft Entra Internet Access, Microsoft Entra Suite, or Microsoft 365 E7 license. For more information, see Tutorial: Enable Internet Access traffic forwarding.
 At least one of the following roles:
 Security Administrator.
 AI Administrator.
@@ -20,81 +31,243 @@ Security Operator.
 Reports Reader.
 User Experience Success Manager.
 Intune Administrator.
-What is Shadow AI?
-Shadow AI refers to consumer-facing AI applications and standalone agents deployed across your organization without IT visibility or approval. These agents can operate autonomously on user devices, creating blind spots in your security and compliance posture. While these agents can boost productivity, unmanaged usage introduces significant risks, such as the following:
-Data leakage.
-Compliance violations.
-Security vulnerabilities.
-Lack of auditability and governance.
-The Shadow AI experience helps administrators identify and manage these risks without disrupting legitimate business workflows.
-Available features
-During public preview, the Shadow AI experience allows admins the following capabilities:
-Agent
-Detection
+Needed services
+Each agent capability depends on a Microsoft service. Use the following table to confirm which services you need for the capabilities you plan to use.
+Capability
+Service
+Purpose
+Agent discovery
+Microsoft Defender for Endpoint (active mode)
+Discover 60+ agents running on devices
+Agent discovery
+Global Secure Access
+Discover agent network traffic for some known agents, and discover unknown agents
 Blocking
-OpenClaw
-Available
-Available
+Microsoft Intune
+Node.js-based blocking, App Control for Business blocking, and VS Code extension blocking
+Restriction: network traffic
+Global Secure Access
+Restrict agent network traffic. Prevent agents from accessing all websites or specific websites.
+Restriction: runtime protection
+Microsoft Defender for Endpoint (active mode)
+Protect against malicious agent activity at runtime
+Restriction: runtime protection
+Microsoft Intune
+Deploy and manage runtime protection policies
+Supported agents
+Agent
+Publisher
+Block
+Restrict network access (preview)
+ChatGPT Classic
+OpenAI
 ChatGPT Desktop
-Available
-Not available
-Ollama Desktop
-Available
-Not available
-Poe Desktop
-Available
-Not available
-Claw/ZeroClaw
-Available
-Not available
-OpenCode
-Available
-Not available
+OpenAI
+Yes, launcher only
 Claude Desktop
-Available
-Not available
-Shadow AI blocking currently apply only to managed Windows devices enrolled with Microsoft Intune.
-Access the Shadow AI (Frontier) agent
-The Shadow AI (Frontier) page in the Microsoft 365 admin center is a dedicated experience separate from the All agents page. It focuses exclusively on unmanaged AI agents that require detection and governance.
-To access the Shadow AI (Frontier) page in the Microsoft 365 admin center, follow these steps:
+Anthropic
+CoCo Desktop
+Snowflake
+Factory App
+Factory
+Foundry Local
+Microsoft
+Yes, launcher only
+Goose Desktop
+Agentic AI Foundation
+Grok Bot
+SpaceXAI
+Yes, launcher only
+Hermes Agent
+Nous Research
+Kimi Work
+Moonshot AI
+LM Studio
+Element Labs
+LM Studio Bionic
+Element Labs
+Nanobot
+Claw
+Ollama Desktop
+Ollama
+OpenClaw
+OpenClaw Foundation
+OpenCode
+Anomaly
+Perplexity Desktop
+Perplexity
+Poe Desktop
+Quora
+QClaw
+Tencent
+Qwen Studio
+Alibaba Cloud
+Yes, launcher only
+ZeroClaw
+Claw
+Launcher only means the block stops the agent's launcher, not every way the agent can run. For details, see How shadow AI agents are blocked.
+Unknown agent discovery (Preview)
+Unknown agent discovery is powered by Global Secure Access, which monitors agentic network traffic from devices. Currently, all agentic network traffic is flagged and grouped under a single Unknown agents entry, so you can see which devices have unknown agentic traffic and which sites that traffic visits most. Unknown agent discovery is in preview. For more information, see AI agent discovery in Global Secure Access (preview).
+Currently, there are no blocking controls for unknown agents.
+View shadow AI agents
+Shadow AI agents appear on the Shadow AI tab of the Agents page.
 Sign in to the Microsoft 365 admin center.
-Select Agents > Shadow AI.
-The Shadow AI (Frontier) page displays a list of known Shadow AI agents that can be detected in your environment.
-View Shadow AI agent details
-To view Shadow AI agent details, such as OpenClaw details, select the Shadow AI agent from the list of agents in the Shadow AI (Frontier) page.
-The details pane opens for the selected Shadow AI agent.
-Confirm Details is selected.
-The Details pane provides the following agent information:
+Select Agents > All agents.
+Select the Shadow AI tab.
+Each shadow AI agent appears once in the list, with the number of instances, devices, and users where Defender discovered it.
+View the details of a shadow AI agent
+Select a shadow AI agent from the list to open its details pane. The Details tab provides the following information:
 Details tile:
-First accessed: Date the agent was first accessed.
-Most recent activity: Date the agent was last used.
-Last scanned: Date the agent was last detected.
-Detections tile:
-Devices: Count of devices that this agent is detected running on.
-Users: Unique count of users that are detected using this agent.
-Security policies tile: Displays if a blocking Intune policy has been applied to prevent this agent from running.
-Total traffic tile:
-Unique endpoints: Number of unique fully qualified domain names (FQDN) the agent accessed.
-Requests: Number of network requests made by the agent.
-Data sent: Network traffic sent by the agent.
-Data received: Network traffic received by the agent.
-The following fields and tiles will only be populated with data if Global Secure Access (GSA) has been enabled:
-Total traffic tile.
-Users field.
-Most recent activity field.
-Last scanned field.
-View detected devices for a Shadow AI agent
-You can view detected devices in the Shadow AI agent details pane by following these steps:
-In the Shadow AI agent details pane, select the Detected devices tab.
-A list of detected devices is displayed.
-In Detected devices, you can search for a specific device name. You can also see the following device data:
-Device name: Name of the device.
-Model: Type of device (Desktop, Virtual Machine, Server, Laptop, etc.)
-Operating system: Operating system installed on the device.
-Last Seen: The last time Microsoft Defender detected the agent on the device.
-Blocking a Shadow AI agent
-After detection is enabled and the Shadow AI agent is identified in your environment, you can block it to prevent execution on managed devices. When a Shadow AI agent is blocked, such as OpenClaw, it blocks common ways of running it by creating a new Microsoft Intune policy that automatically propagates to all managed Windows devices enrolled in Intune.
-To view the policy details, search for the policy name A365 - Block OpenClaw in the article Assign policies in Microsoft Intune. Depending on how Intune is configured in your organization, this Intune policy update could take anywhere from 15 minutes up to 8 hours to apply. Full policy details, including when Intune policy applies, can be found in Intune. Lastly, policies can also be edited in Intune to add additional controls.
-To block a Shadow AI agent, follow these steps:
-In the Shadow AI agent details pane, select Security policies.
-Under Security policies, select Block > Apply Policies.
+First used: Date the agent was first used in your organization.
+Last detected: Date Defender most recently detected the agent on a device.
+Publisher: The company or organization that publishes the agent.
+Agent type identifier: The identifier for this type of agent.
+View instances
+An instance is one occurrence of the agent for a user on a device. Defender counts an agent that runs in several project folders on the same device for the same user as a single instance.
+Select the Instances tab to see each instance with its agent instance ID, device, first and last seen dates, and the MCP servers the instance has configured, including local and remote MCP servers.
+View instance details
+Select an instance name to open its details. The instance details have three tabs: Details, Data and tools, and Security.
+Details tab
+Field
+Description
+Dynamic agent risk
+The current risk level of this instance.
+LLM model
+The large language model the instance uses.
+Last detected
+Date Defender most recently detected the instance.
+Entra agent identifier
+The Microsoft Entra identifier for the agent.
+Device name
+Name of the device the instance runs on.
+Device type
+Type of device, such as Desktop or Laptop.
+Operating system
+Operating system installed on the device.
+Data and tools tab
+Lists the MCP tools available to the instance.
+Security tab
+Dynamic agent risk: Shows the Overall risk level for the instance, broken down into Runtime risk, Exposure risk, and Blast radius risk, along with the number of Security recommendations.
+Related cases: Lists the investigations opened for risks associated with this instance. A case can cover one or more risks. For each case, you see the case name, Source, Severity, Status, Assigned to, and Created on date. Select View all to see every related case.
+Risk details: Expand a category to see its details: Runtime alerts, Exposure indicators, Blast radius indicators, and Security recommendations. Select View details to open a category in Microsoft Defender. You can also select Create case to open a new case, or Export all risks to export the risks for this instance.
+View activity
+Select the Activity tab to see the current number of instances, devices, and users for the agent, along with a graph of instance and user counts over time. When Global Secure Access is enabled, the tab also shows network traffic metadata.
+Understand shadow AI agent risk
+Agent 365 shows a risk level for each shadow AI agent. The risk level comes from dynamic agent risk, which combines runtime signals across identity, access, data, endpoints, cloud, and network with the agent's exposure, and updates as the agent's behavior changes. The same risk level appears in Microsoft Defender, Microsoft Entra, and Microsoft Purview, so IT and security teams work from the same view. To learn more about agent risk, see Risky agents (preview).
+Block a shadow AI agent
+When you block a shadow AI agent, Agent 365 creates a Microsoft Intune policy. Blocking works only on Windows devices enrolled in Intune. VS Code extension and Node.js blocks apply to all managed Windows devices enrolled in Intune. App Control for Business blocks apply only to the Microsoft Entra groups you choose. For example, blocking OpenClaw creates a policy named A365 - Block OpenClaw. To find the policy, see Assign policies in Microsoft Intune. Depending on how Intune is configured in your organization, VS Code extension and Node.js block policies can take up to 8 hours to apply, and App Control for Business block policies can take up to 24 hours. Devices that are turned off or not connected get the policy the next time they check in with Intune. You can review the policy in Intune, including when it applies, and edit it to add more controls. For details on group targeting, see Block agents with App Control for Business.
+How shadow AI agents are blocked
+Agents run in different ways, so Agent 365 uses a different block method for each.
+Block method
+Applies to
+What's blocked
+App Control for Business
+Agents that run as standalone executables, such as Claude Code, Cursor, and Warp
+The agent's executable
+App Control for Business (launcher only)
+Agents such as ChatGPT Desktop, GitHub Copilot CLI, and Windsurf
+The agent's launcher. Other ways of starting the agent might still work.
+VS Code extension policy
+Agents that run as Visual Studio Code extensions
+The extension, enforced by Visual Studio Code
+Node.js block (Intune policy)
+Node.js-based agents: OpenClaw, QClaw, Nanobot, and Gemini CLI
+Node.js, so every agent and process that runs on Node.js
+Block agents with App Control for Business
+Most shadow AI agents are blocked with App Control for Business. Agent 365 creates an App Control for Business block policy in Intune and assigns it to the Microsoft Entra groups you onboard. Intune delivers the policy to the devices in those groups, and Windows then stops the agent's executable, or its launcher, from starting. Unlike the VS Code extension and Node.js blocks, an App Control for Business block doesn't apply to every device.
+Why you must onboard groups first
+An App Control for Business policy turns on user mode code integrity (UMCI) on every device it reaches. UMCI changes how Windows validates every user-mode app and script on the device. Turning it on for the first time can disrupt devices such as kiosks, shared displays, or lab machines. Agent 365 doesn't turn on UMCI for your organization. Before Agent 365 can create a block policy for a group, your organization's own App Control for Business policy must already enforce UMCI on every device in the group. For more information about UMCI, see Understand App Control for Business policy rules and file rules.
+Agent 365 can't create a block policy for a group if:
+The group contains users. The group must contain only devices.
+Any device in the group doesn't have UMCI enforced.
+Step 1: Onboard groups
+You onboard a group once. After a group is onboarded, you can use it for every agent that's blocked with App Control for Business.
+In the Set up App Control agent blocking banner, select View readiness.
+In Device groups, search by group name or paste a group ID, and add each Microsoft Entra device group you want to onboard.
+Select Check readiness.
+Checking readiness assigns a detection-only readiness check to the selected groups in Intune. The check doesn't block apps or turn on App Control enforcement. Devices report results as they check in with Intune, usually within about an hour, but this could take up to 24 hours. Devices that are turned off or not connected report after their next check-in.
+Come back later and then select View readiness to see the results. The banner shows when the last readiness check started and which groups it covers. Agent 365 doesn't notify you when the check is complete.
+Under Readiness by group, each group shows one of the following statuses:
+Status
+Meaning
+Ready
+Every device in the group is enforcing App Control (UMCI). The group can be onboarded.
+Not available
+The group can't be onboarded, for example because it has no devices managed by Intune.
+For each group with devices, the results show the percentage of devices enforcing App Control (UMCI), and the number of devices that are Enforcing, Reported, not configured, Not reported, or Dormant. To see the devices, select the device count link, such as View 1 device.
+Select Onboard to onboard the groups that are ready. To change the groups, select Add or change groups. To run the check again, select Check again.
+If a group isn't ready:
+If the group has no devices managed by Intune, add Intune-managed devices to the group, or select another group. The readiness check stays assigned to the group, so devices you add later are measured after their next Intune check-in.
+If any device in the group doesn't have UMCI enforced, contact your Intune admin. Your Intune admin can turn on App Control for Business for those devices, or remove them from the group. Then select Check again.
+Step 2: Block the agent
+After a group is onboarded, you can apply the App Control for Business block to it.
+Select the agent, and then select Block.
+In Device groups, enter the name of an onboarded group. Add each group you want to apply the block to.
+Select Apply policies.
+Agent 365 creates the block policy in Intune for the groups you chose. The block applies only to devices in these groups. The block policy can take up to 24 hours to reach devices.
+Agent 365 doesn't apply a block automatically after a readiness check finishes. Onboarding and blocking are two separate steps, and you must complete each one.
+Some agents share an App Control for Business rule, so blocking one of them also blocks the others. For example, blocking GitHub Copilot CLI also blocks the GitHub Copilot app.
+Important
+You can't remove an App Control for Business block from the Microsoft 365 admin center. To remove the block, contact your Intune admin.
+Block and unblock VS Code extension agents
+Agents that run as Visual Studio Code extensions are blocked by a VS Code extension policy. The policy is deployed to managed devices and enforced by Visual Studio Code. You can view blocked extensions in Visual Studio Code under the allowed extensions list. For more information, see Manage extensions in enterprise environments.
+To block an agent that runs as a Visual Studio Code extension:
+Select the agent, and then select the Access tab.
+Under Block, select Block agent.
+Select Apply policies.
+To unblock the agent:
+Select the agent, and then select the Access tab.
+Under Block, clear the Block agent checkbox.
+Select Apply policies to remove the block policy.
+To review the policy in Intune, select Manage in Intune.
+Block and unblock Node.js-based agents
+Node.js-based agents share a single run type, so blocking one blocks them all. When you block any of the following agents, you block all of them, along with every other process that runs on Node.js on managed devices:
+OpenClaw
+QClaw
+Nanobot
+Gemini CLI
+Learn more about this Intune policy.
+Warning
+Make sure no legitimate business processes depend on Node.js before you apply the policy. Removing the block from any Node.js-based agent removes it for all of them, not just the one you selected.
+To block a Node.js-based agent:
+Select the agent, and then select the Access tab.
+Under Block, select Block agent.
+Select Apply policies.
+To unblock the agent:
+Select the agent, and then select the Access tab.
+Under Block, clear the Block agent checkbox.
+Select Apply policies to remove the block policy.
+To review the policy in Intune, select Manage in Intune.
+Restrict a shadow AI agent
+Restricting lets a shadow AI agent keep running with guardrails, instead of blocking it. You can apply these restrictions:
+Restriction
+What it does
+Applies to
+Restrict network access (preview)
+Blocks the agent from reaching specific websites, or all websites. Requires Global Secure Access.
+Shadow AI agents that don't run as Visual Studio Code extensions
+Enable runtime protection (preview)
+Microsoft Defender inspects the agent at runtime and stops malicious actions, such as a prompt injection, without blocking the agent.
+Claude Code, Codex CLI, GitHub Copilot app, and GitHub Copilot CLI
+Restrict network access for a shadow AI agent (Preview)
+Before you start, make sure Global Secure Access is enabled for your tenant and devices. For more information, see Prerequisites.
+Sign in to the Microsoft 365 admin center and select Agents > All agents, and then select the Shadow AI tab.
+Select the shadow AI agent to open its details pane.
+Select Restrict.
+Select Restrict network access, and then choose the websites the agent can't reach, or block all of the agent's network access.
+Select Apply policies.
+The agent's status changes to Restricted. The restriction can take up to 8 hours to take effect on devices.
+To change or remove a restriction, open the agent's details pane and select Manage restrictions. If you later block an agent that's restricted, its status shows Blocked, because a block takes precedence over a restriction.
+Enable runtime protection (Preview)
+Runtime protection uses Microsoft Defender to inspect critical points in the agent loop and block malicious instructions, such as a prompt injection, before the agent acts on them. The agent keeps running. Each detection raises an alert in Microsoft Defender. Runtime protection is in preview. For more information, see AI agent runtime protection with Microsoft Defender for Endpoint (Preview).
+Runtime protection is available for Claude Code, Codex CLI, the GitHub Copilot app, and GitHub Copilot CLI. These four agents share one runtime protection policy, so enabling or disabling it for one agent enables or disables it for all four.
+Select the agent, and then select the Access tab.
+Select Block AI agents with Microsoft Defender.
+Select Apply policies.
+To turn off runtime protection, clear the Block AI agents with Microsoft Defender checkbox.
+Related content
+Local agents in Microsoft 365 admin center
+Local AI agent discovery with Microsoft Defender for Endpoint
+Microsoft Defender for Endpoint AI agent support matrix
+Configure the MCP firewall in Global Secure Access
+Tutorial: Enable Internet Access traffic forwarding

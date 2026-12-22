@@ -1,8 +1,10 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Microsoft Defender for Endpoint AI agent support matrix
 The Microsoft Defender for Endpoint AI agent support matrix identifies the local AI agents and related scenarios that Defender supports for discovery and runtime protection. Discovery support and runtime protection support are listed separately because they have different operating system and integration requirements.
 Only supported combinations appear in the matrix. If a combination isn't listed, it isn't currently documented as supported.
 AI agent discovery support
-Local AI agent discovery is generally available on supported Windows and macOS devices, except for the preview scenarios identified in this section. For minimum Defender versions and other requirements, see Discover local AI agents.
+Local AI agent discovery is generally available on supported Windows and macOS devices, except for the preview scenarios identified in this section. Discovery on Linux and Windows Subsystem for Linux (WSL) is available in preview.
+For minimum Defender versions and other requirements, see Discover local AI agents.
 AI agent discovery identifies local AI agents and their configured Model Context Protocol (MCP) servers on onboarded devices. The Name values in these tables correspond to the Name column in the AgentsInfo advanced hunting table. The Vendor values correspond to RawAgentInfo.localAgentMetadata.vendor.
 Discovery depends on the agent type. Defender can identify a running agent process or use installed VS Code extension data that the client periodically collects on Windows and macOS. A running process doesn't imply that the user submitted prompts or successfully accessed an AI service. Extension inventory discovery doesn't require the extension to run. Installing an agent doesn't by itself guarantee an inventory entry. For details, see the discovery prerequisites.
 A checkmark in the Discovers MCP column indicates that Defender reports remote MCP server data in McpServers and local MCP server data in RawAgentInfo.localAgentMetadata.localMcps. A dash indicates that MCP server configuration discovery isn't documented for that combination.
@@ -279,22 +281,138 @@ ZeroClaw
 Claw
 ✓
 ✓
-Windows Subsystem for Linux (preview)
-The following local AI agents are supported when they run in Windows Subsystem for Linux (WSL). WSL support doesn't indicate support for native Linux endpoints.
+Windows Subsystem for Linux (WSL) (preview)
+Microsoft Defender for Endpoint supports discovery of the following local AI agents running in supported Windows Subsystem for Linux (WSL) environments. MCP server discovery isn't currently supported on WSL.
 Name
-Vendor
-Discovers agent
+Discovers Agent
 Discovers MCP
+Amp CLI
+✓
+-
+Antigravity CLI
+✓
+-
+Antigravity Desktop
+✓
+-
+Antigravity IDE
+✓
+-
+Buzz
+✓
+-
+ChatGPT Desktop
+✓
+-
 Claude Code
-Anthropic
+✓
+-
+Claude Desktop
+✓
+-
+Cline CLI
+✓
+-
+CoCo CLI
 ✓
 -
 Codex CLI
-OpenAI
+✓
+-
+Cursor
+✓
+-
+DeepSeek Harness
+✓
+-
+Devin CLI
+✓
+-
+Devin Desktop
+✓
+-
+Gemini CLI
+✓
+-
+GitHub Copilot App
 ✓
 -
 GitHub Copilot CLI
-GitHub
+✓
+-
+Goose CLI
+✓
+-
+Goose Desktop
+✓
+-
+Grok Bot
+✓
+-
+Grok Build
+✓
+-
+Hermes Agent
+✓
+-
+Junie CLI
+✓
+-
+Kilo CLI
+✓
+-
+Kimi Code CLI
+✓
+-
+Kiro CLI
+✓
+-
+Kiro IDE
+✓
+-
+LM Studio
+✓
+-
+Nanobot
+✓
+-
+Oh My Pi
+✓
+-
+Ollama Desktop
+✓
+-
+OpenClaw
+✓
+-
+OpenCode
+✓
+-
+Pi Coder
+✓
+-
+Qwen Code
+✓
+-
+Qwen Code Desktop
+✓
+-
+Trae IDE
+✓
+-
+VSCode GitHub Copilot Extension
+✓
+-
+Warp
+✓
+-
+Windsurf
+✓
+-
+ZCode
+✓
+-
+ZeroClaw
 ✓
 -
 macOS
@@ -598,6 +716,142 @@ ZeroClaw
 Claw
 ✓
 -
+-
+Linux (preview)
+Microsoft Defender for Endpoint supports discovery of the local AI agents listed in the following table on supported Linux devices.
+MCP server configuration discovery is supported for a subset of these agents, as indicated in the Discovers MCP column.
+MCP server configuration discovery on Linux requires devices to be in the Insiders-Slow update channel. Discovery is limited to supported MCP server configuration paths within user home directories. Custom MCP configuration paths aren't currently supported.
+Name
+Discovers Agent
+Discovers MCP
+Amp CLI
+✓
+-
+Antigravity CLI
+✓
+-
+Antigravity Desktop
+✓
+-
+Antigravity IDE
+✓
+-
+Buzz
+✓
+-
+ChatGPT Desktop
+✓
+-
+Claude Code
+✓
+✓
+Claude Desktop
+✓
+✓
+Cline CLI
+✓
+-
+CoCo CLI
+✓
+-
+Codex CLI
+✓
+✓
+Cursor
+✓
+✓
+DeepSeek Harness
+✓
+-
+Devin CLI
+✓
+✓
+Devin Desktop
+✓
+✓
+Gemini CLI
+✓
+✓
+GitHub Copilot App
+✓
+✓
+GitHub Copilot CLI
+✓
+✓
+Goose CLI
+✓
+-
+Goose Desktop
+✓
+-
+Grok Bot
+✓
+-
+Grok Build
+✓
+-
+Hermes Agent
+✓
+-
+Junie CLI
+✓
+-
+Kilo CLI
+✓
+-
+Kimi Code CLI
+✓
+-
+Kiro CLI
+✓
+-
+Kiro IDE
+✓
+-
+LM Studio
+✓
+-
+Nanobot
+✓
+-
+Oh My Pi
+✓
+✓
+Ollama Desktop
+✓
+-
+OpenClaw
+✓
+✓
+OpenCode
+✓
+✓
+Pi Coder
+✓
+✓
+Qwen Code
+✓
+-
+Qwen Code Desktop
+✓
+-
+Trae IDE
+✓
+-
+VSCode GitHub Copilot Extension
+✓
+✓
+Warp
+✓
+-
+Windsurf
+✓
+✓
+ZCode
+✓
+-
+ZeroClaw
+✓
 -
 AI agent runtime protection support
 Support is organized by the method Defender uses to inspect agent activity.

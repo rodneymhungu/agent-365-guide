@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Microsoft Entra Agent IDs for Copilot Studio agents
 This article describes features used in agents or agent flows powered by the standard harness.
 Microsoft Copilot Studio integrates with Microsoft Entra Agent ID.

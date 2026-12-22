@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Get started with Microsoft Agent 365
 Agent 365 addresses the needs of a range of stakeholders. This article provides pointers for how to get started with Microsoft Agent 365, depending on your role in the organization.
 IT admins

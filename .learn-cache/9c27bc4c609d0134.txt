@@ -1,0 +1,206 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Migrate to Microsoft Agent 365 SDK 3.0
+Use this guide to upgrade your Python, JavaScript, or .NET agent to Microsoft Agent 365 SDK 3.0 and update the Agent 365 CLI. This release removes the deprecated observability packages, moves the .NET SDK and the CLI to .NET 10, and changes how the tooling extensions manage Model Context Protocol (MCP) connections across turns.
+The notifications, runtime, and core tooling packages remain supported. If you're upgrading from SDK 1.x, first review Migrate to Microsoft Agent 365 SDK 2.0.
+Summary of breaking changes
+Area
+Languages
+Change
+Action
+Observability packages
+Python, JavaScript, .NET
+SDK 3.0 doesn't publish the Agent 365 observability packages.
+Migrate to the Microsoft OpenTelemetry Distro.
+Semantic Kernel tooling extension
+Python
+SDK 3.0 doesn't publish the Python Semantic Kernel tooling extension.
+Migrate the agent and its tool registration to Microsoft Agent Framework.
+Foundry tooling extension
+Python
+The extension uses named agent versions and delegated project connections instead of classic agents and threads.
+Provision a version at deployment and invoke it for the signed-in user.
+Runtime
+Python, JavaScript
+The runtime package no longer exports the observability authentication scope helpers.
+Use the authentication guidance for the Microsoft OpenTelemetry Distro.
+Node.js runtime
+JavaScript
+The v3 packages require Node.js 22.12.0 or later.
+Update the runtime in development and deployment before installing the SDK.
+.NET target framework
+.NET
+The packages target only net10.0.
+Retarget your application to net10.0 or later.
+Agent 365 CLI
+All
+The CLI requires the .NET 10 runtime.
+Install .NET 10, and then update the CLI.
+Tooling extensions that open MCP connections
+Python, JavaScript, .NET
+Each MCP client uses the credentials for the turn that registered its tools.
+Register MCP tools for each turn, and close the connections when the turn ends.
+Chat history
+Python
+The Agent Framework extension's send_chat_history_from_store requires a session argument.
+Pass the AgentSession that you ran the agent with.
+Update your packages to Agent 365 SDK 3.0
+Update the Agent 365 packages that your project uses together. First migrate any retired packages, then upgrade the remaining packages to version 3.0. For the full list, see Agent 365 SDK packages.
+Python
+JavaScript
+.NET
+python -m pip install --upgrade "microsoft-agents-a365-notifications>=3,<4" "microsoft-agents-a365-tooling>=3,<4" "microsoft-agents-a365-runtime>=3,<4"
+Use the same >=3,<4 range for the tooling extensions listed in Agent 365 SDK packages. If you use the Semantic Kernel extension, replace it before upgrading. Uninstall any microsoft-agents-a365-observability-* packages after you migrate to the Microsoft OpenTelemetry Distro.
+If your app pins Google Agent Development Kit (ADK) 1.x, migrate it to 2.x before upgrading the Google ADK extension. The extension requires google-adk[mcp]>=2.15.1,<3.
+Install Node.js 22.12.0 or later on your development and deployment hosts. Your sample or OpenTelemetry package might require a higher version. Then install the v3 packages:
+npm install @microsoft/agents-a365-notifications@^3 @microsoft/agents-a365-tooling@^3 @microsoft/agents-a365-runtime@^3
+Add any other Agent 365 packages that your agent uses, such as tooling extensions, to the same command. Remove any @microsoft/agents-a365-observability* packages after you migrate to the Microsoft OpenTelemetry Distro.
+Install the .NET 10 SDK and retarget your project to net10.0 or later before you add the packages:
+dotnet add package Microsoft.Agents.A365.Notifications --version 3.0.0
+dotnet add package Microsoft.Agents.A365.Tooling --version 3.0.0
+dotnet add package Microsoft.Agents.A365.Runtime --version 3.0.0
+Run the same command for any other Agent 365 packages that your agent uses, such as tooling extensions. Remove any Microsoft.Agents.A365.Observability and Microsoft.Agents.A365.Observability.* package references after you migrate to the Microsoft OpenTelemetry Distro.
+Observability packages are removed
+SDK 3.0 doesn't build or publish the Agent 365 observability packages. SDK 2.0 is the last version that publishes them. Use the Microsoft OpenTelemetry Distro for observability.
+Language
+Removed packages
+Replacement
+Python
+microsoft-agents-a365-observability-core, microsoft-agents-a365-observability-hosting, microsoft-agents-a365-observability-extensions-semantic-kernel, microsoft-agents-a365-observability-extensions-openai, microsoft-agents-a365-observability-extensions-agent-framework, and microsoft-agents-a365-observability-extensions-langchain
+microsoft-opentelemetry
+JavaScript
+@microsoft/agents-a365-observability, @microsoft/agents-a365-observability-hosting, @microsoft/agents-a365-observability-extensions-openai, and @microsoft/agents-a365-observability-extensions-langchain
+@microsoft/opentelemetry
+.NET
+Microsoft.Agents.A365.Observability.Runtime, Microsoft.Agents.A365.Observability.Hosting, Microsoft.Agents.A365.Observability.Extensions.AgentFramework, Microsoft.Agents.A365.Observability.Extensions.SemanticKernel, and Microsoft.Agents.A365.Observability.Extensions.OpenAI
+Microsoft.OpenTelemetry
+The distro isn't a drop-in replacement, and the package manager doesn't redirect the old packages to it. Migrate initialization, authentication, context propagation, instrumentation, and shutdown by following the migration guide for your language:
+Python migration guide
+JavaScript migration guide
+.NET migration guide
+Keep your existing authentication route when you migrate. If your agent exports with an app-only token on the service-to-service (S2S) route, configure the distro for the same route. For details, see Observability authentication setup.
+Don't register both the earlier observability packages and the distro in the same application. Duplicate tracer providers or span processors might duplicate spans or conflict with each other.
+Runtime observability helpers are removed
+The runtime package no longer includes helpers for the observability authentication scope. Other runtime utilities don't change.
+Python: SDK 3.0 removes get_observability_authentication_scope() from microsoft_agents_a365.runtime, and removes PROD_OBSERVABILITY_SCOPE and PROD_OBSERVABILITY_CLUSTER_CATEGORY from microsoft_agents_a365.runtime.environment_utils.
+JavaScript: @microsoft/agents-a365-runtime no longer exports getObservabilityAuthenticationScope() or PROD_OBSERVABILITY_SCOPE.
+Configure telemetry authentication through the Microsoft OpenTelemetry Distro. For token requirements, see Manually set up authentication.
+Migrate the Python Semantic Kernel tooling extension
+The stable Agent 365 SDK 3.0 release doesn't include microsoft-agents-a365-tooling-extensions-semantickernel. If you're not ready to migrate, keep your current SDK and connector versions. Previously published connector versions, including v3 prereleases, remain available. This change doesn't affect Semantic Kernel itself or the Agent 365 .NET Semantic Kernel tooling extension.
+To move your Python agent to SDK 3.0:
+Migrate your Python agent from Semantic Kernel to Microsoft Agent Framework. The Agent Framework extension creates an agent from a chat client and instructions instead of adding plugins to a Semantic Kernel Kernel.
+Replace microsoft-agents-a365-tooling-extensions-semantickernel in your project's dependencies with microsoft-agents-a365-tooling-extensions-agentframework>=3,<4. To install the replacement with pip, run:
+python -m pip install "microsoft-agents-a365-tooling-extensions-agentframework>=3,<4"
+Register tools for each turn. Pass your Agent Framework OpenAIChatClient, instructions, and the current turn's authorization and context. Run the returned agent, then close the connections even if the turn fails:
+from microsoft_agents_a365.tooling.extensions.agentframework import McpToolRegistrationService
+async def run_turn(chat_client, instructions, auth, auth_handler_name, turn_context, message):
+service = McpToolRegistrationService()
+try:
+agent = await service.add_tool_servers_to_agent(
+chat_client=chat_client,
+agent_instructions=instructions,
+initial_tools=[],
+auth=auth,
+auth_handler_name=auth_handler_name,
+turn_context=turn_context,
+)
+return await agent.run(message)
+finally:
+await service.cleanup()
+Port your own Semantic Kernel plugins to Agent Framework tools. The adapter doesn't convert plugins or stored conversations. For a complete example, see the Python Agent Framework sample.
+Migrate the Python Foundry tooling extension
+The microsoft-agents-a365-tooling-extensions-azureaifoundry package requires azure-ai-projects>=2.11.0,<3. The classic add_tool_servers_to_agent call raises NotImplementedError. Instead of changing the agent's tools on each turn, use a named prompt agent:
+In a public Azure Foundry project, configure a delegated connection for each supported Agent 365 MCP server you need. Use a saved RemoteTool connection with UserEntraToken authentication. Match its target, audience, and delegated scope to the server. Use connection names from trusted deployment configuration, not chat input.
+At deployment, call provision_agent with the prompt definition and the saved connections. Store the returned agent name and version.
+On each turn, call create_response with that name and version, a conversation ID bound to the signed-in user and tenant, and a fresh OnBehalfOfCredential for that user. Foundry obtains the downstream MCP credentials. Don't put bearer tokens in agent definitions, tool overrides, or messages.
+The adapter doesn't support custom or development endpoints, unrecognized workloads, V2 per-server audiences, agent-blueprint-only or app-only authentication, or structured inputs that override tools or credentials. It doesn't fall back to app-only access.
+Use conversations and responses instead of classic threads and runs. Foundry doesn't migrate existing threads, messages, or runs automatically. See Migrate to the new Foundry Agent Service.
+Before switching users over, verify the saved connection fields, effective delegated scopes, and consent in your project. Test the same tool with two users who have different access. Confirm that the denied user can't access the other user's data and that missing consent blocks the call. For a provisioning and invocation example, see the Python Foundry adapter README.
+.NET SDK requires .NET 10
+The Microsoft.Agents.A365.Notifications, Microsoft.Agents.A365.Runtime, and Microsoft.Agents.A365.Tooling packages, and the Agent Framework, Semantic Kernel, and Azure AI Foundry tooling extensions, target only net10.0. The packages no longer include a net8.0 build, so applications that target net8.0 or net9.0 can't reference them.
+To migrate, install the .NET 10 SDK, and then set the target framework of your application to net10.0 or later:
+<TargetFramework>net10.0</TargetFramework>
+Agent 365 CLI requires .NET 10
+The Agent 365 CLI 3.0 requires .NET 10 or later. Install the .NET 10 SDK before you update the CLI:
+dotnet tool update --global Microsoft.Agents.A365.DevTools.Cli
+Run a365 --version and confirm that the CLI reports a 3.0 version without a prerelease suffix. The CLI patch version can differ from the SDK patch version. For other installation options, see Install and use the Agent 365 CLI.
+Tooling extensions manage MCP connections per turn
+If your tooling extension opens MCP connections, each client sends the request headers, including the Authorization token, of the turn that registered it. Use your extension's cleanup method to close those connections. The Python Foundry extension uses saved project connections instead.
+Update your agent to follow this pattern:
+Register MCP tools for each turn, and use the resulting agent, kernel, or tool set only for that turn.
+Don't share an agent, kernel, or tool set between turns that run at the same time.
+Close the turn's MCP connections when the turn ends, for example in a finally block.
+If your .NET Foundry agent also has non-MCP tools, use the mixed-tool update described in the .NET tab to keep them.
+Python
+JavaScript
+.NET
+Use a separate McpToolRegistrationService for each turn and call the cleanup method for your extension when the turn ends:
+Extension
+Cleanup method
+OpenAI
+cleanup_all_servers()
+Google ADK
+cleanup()
+Agent Framework
+cleanup()
+The following example uses the OpenAI extension. Create the base agent once, and add MCP tools to it for each turn:
+from microsoft_agents_a365.tooling.extensions.openai import McpToolRegistrationService
+tool_service = McpToolRegistrationService()
+try:
+agent = await tool_service.add_tool_servers_to_agent(
+base_agent, auth, auth_handler_name, context
+)
+# Run the agent for this turn.
+finally:
+await tool_service.cleanup_all_servers()
+The OpenAI extension returns a copy of the agent when the MCP servers change. Use the returned agent only for the current turn.
+LangChain
+addToolServersToAgent returns an agent with the current turn's MCP tools. Use the returned agent for that turn, then pass it to closeToolServers to end the sessions and close the connection. Pass "" as authToken if you don't use a bearer token:
+const agent = await toolService.addToolServersToAgent(
+baseAgent,
+authorization,
+authHandlerName,
+turnContext,
+authToken,
+);
+try {
+// Run the agent for this turn.
+} finally {
+await toolService.closeToolServers(agent);
+}
+OpenAI
+addToolServersToAgent modifies and returns the agent you pass in. Create a separate agent for each turn. The extension adds MCP servers but doesn't connect them. Call connect() on each newly added server before you run the agent. Use a finally block around connection and execution to call closeToolServers(agent) even if a connection fails.
+Claude
+Build the options for each turn. Don't share an options object between concurrent turns or deep-copy one that already contains registered MCP servers.
+In @microsoft/agents-a365-tooling, getMcpClientTools now ends the MCP server session before it closes the connection.
+Agent Framework
+Register AddHttpClient() and the extension's AddMcpServices() at startup. Use GetMcpToolSetAsync to get the MCP tools for the current turn as an McpToolSet, and dispose it when the turn ends. GetMcpToolsAsync and AddToolServersToAgent don't dispose the MCP clients that they create.
+await using var mcpTools = await toolService.GetMcpToolSetAsync(
+agentUserId, userAuthorization, authHandlerName, turnContext);
+var agent = chatClient.AsAIAgent(instructions: instructions, tools: [.. localTools, .. mcpTools]);
+// Run the agent for this turn.
+Semantic Kernel
+Start each turn with a clone of a base kernel that has no user-specific MCP plugins. AddToolServersToAgentAsync removes previously registered MCP plugins, including ones inherited from a clone. Only the kernel that registered a plugin disposes its MCP client. Call RemoveToolServersAsync on the same clone when the turn ends. Overlapping registration or cleanup calls on the same kernel throw InvalidOperationException.
+var turnKernel = _kernel.Clone();
+try
+{
+await _toolsService.AddToolServersToAgentAsync(turnKernel, userAuthorization, authHandlerName, turnContext);
+// Run the agent for this turn.
+}
+finally
+{
+await _toolsService.RemoveToolServersAsync(turnKernel);
+}
+Azure AI Foundry
+The .NET update helpers AddToolServersToAgent and AddToolServersToAgentAsync replace the agent's entire tool list, including non-MCP tools. When discovery returns no servers, the helpers clear the tools and previous MCP headers. If you need to keep other tools, use GetMcpToolDefinitionsAndResourcesAsync and combine the returned definitions with your other tools before updating the agent. See the Foundry adapter usage guide.
+If you derive from McpToolServerConfigurationService and override EnumerateToolsFromServersAsync or GetMcpClientToolsAsync, also override GetMcpToolSetAsync. The Semantic Kernel and Azure AI Foundry extensions now load MCP tools through GetMcpToolSetAsync. If your tests mock IMcpToolServerConfigurationService for these extensions, set up GetMcpToolSetAsync.
+For instructions on configuring which servers your agent can use, see Configure MCP servers.
+Python: Agent Framework chat history requires a session
+In the Agent Framework tooling extension, McpToolRegistrationService.send_chat_history_from_store now requires a keyword-only session argument. Pass the AgentSession that you ran the agent with. The method reads the session's messages from the history provider by using session.session_id and the state that the agent keeps for the provider in session.state.
+await tool_service.send_chat_history_from_store(history_provider, turn_context, session=session)
+With current versions of Agent Framework, earlier versions of the method failed with a TypeError because they didn't pass the required session ID to the history provider. In SDK 3.0, calls that don't pass session fail with a TypeError for the missing argument.
+Related content
+Microsoft Agent 365 SDK overview
+Microsoft OpenTelemetry Distro
+Add and manage tools
+Install and use the Agent 365 CLI
+Migrate to Microsoft Agent 365 SDK 2.0

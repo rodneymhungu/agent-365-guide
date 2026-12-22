@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What is Windows 365 for Agents?
 Windows 365 for Agents provides a brand-new class of Cloud PCs for agent use, built on top of the same Windows 365 platform that powers Windows 365 for Enterprise and Business. At the heart of the platform is the Cloud PC, a virtual Windows desktop hosted in the Microsoft Cloud.
 To efficiently manage and allocate these resources, you create provisioning policies for Cloud PCs for Agents. Provisioning policies (agents) allow organizations and partners to group Cloud PCs for Agents for different teams or workloads, which ensures consistent Microsoft Intune policy enforcement and cost control.

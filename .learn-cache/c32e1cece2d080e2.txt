@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 What's new in the Microsoft 365 admin center
 Some of the information in this article might not apply to Microsoft 365 operated by 21Vianet.
 Microsoft continuously adds new features to the Microsoft 365 admin center, fixes problems, and makes changes based on your feedback. Some features roll out at different speeds to customers. If you don't see a feature yet, try adding yourself to targeted release.

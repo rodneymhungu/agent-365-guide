@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Manage agent instances in Microsoft 365 admin center
 Once an admin or AI admin activates an agent, requestor can create instances of that agent. The Microsoft 365 admin center provides a centralized view for managing these instances:
 Agent Registry - Navigate to Agents > All agents > Registry. You can view agents with the AI teammate tag. You'll also see the number of instances that have been created for the specific agent.

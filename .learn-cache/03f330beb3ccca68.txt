@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Create agentic user instances on behalf of managers
 AI-powered agents are built on templates that your organization can deploy to automate business processes. As a Global Admin or AI Admin, you can create agentic users on behalf of end users directly from the Microsoft 365 admin center, giving your organization full governance and control over agent deployment.
 This article walks you through the end-to-end process of creating an agentic user instance from an activated agent.

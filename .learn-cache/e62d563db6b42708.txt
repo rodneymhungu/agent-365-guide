@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Understand MCP server options in Agent 365
 Microsoft Agent 365 supports MCP servers from different sources. You can surface and govern servers registered with Agent 365 through a common administrative experience. This article helps you understand the main MCP server options that might be available to agents in your organization and where to find the authoritative guidance for managing or connecting them.
 The Tools registry in the Microsoft 365 admin center is the source of truth for the MCP servers currently available in your tenant. What appears in the registry and in agent-building experiences can vary by tenant, region, rollout status, licensing, administrator approval, and organizational policy.

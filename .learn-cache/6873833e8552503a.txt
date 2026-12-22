@@ -1,3 +1,4 @@
+Documentation index: https://learn.microsoft.com/llms.txt
 Choose an Agent 365 integration option
 Compare the three Agent 365 integration options and choose the right mechanism based on the capabilities your platform provides and what you need to configure in code.
 Compare Agent 365 integration mechanisms

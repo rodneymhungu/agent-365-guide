@@ -1,0 +1,435 @@
+Documentation index: https://learn.microsoft.com/llms.txt
+Connect OpenAI to Microsoft Agent 365 (preview)
+Important
+This is a preview feature.
+Preview features aren't meant for production use and might have restricted functionality. These features are subject to supplemental terms of use, and are available before an official release so that customers can get early access and provide feedback.
+Preview features are rolling out gradually and might not yet be available in your region.
+Connect OpenAI to Microsoft Agent 365 so that your OpenAI agents appear in
+the agent registry, along with their session activity. Agent 365 syncs the
+saved agents that you build with the OpenAI Agents API. A connection reads
+the saved agents in one OpenAI API Platform project, or in every project in
+an OpenAI organization.
+A saved agent is an agent that someone creates in the OpenAI dashboard or
+by using the OpenAI Agents API. Agents that a session defines inline aren't
+saved, so Agent 365 doesn't sync them. Agent 365 also doesn't sync ChatGPT
+workspace agents, custom GPTs, or Assistants API assistants.
+The OpenAI Agents API is in beta.
+The OpenAI Agents API supports data residency only in the United States.
+Agent 365 reads agents from https://api.openai.com/v1.
+Two people usually share the setup:
+An OpenAI organization owner creates a service account in the project,
+and sets up workload identity federation or gets an API key.
+An Agent 365 AI administrator creates the connection in the Microsoft
+365 admin center.
+To connect OpenAI, complete these steps in order:
+Create a service account.
+Create the connection.
+Verify the connection.
+To connect every project in an OpenAI organization, also see Connect a whole organization.
+What the connection supports
+Capability
+OpenAI support
+Agent ID
+Yes.
+Observability
+Yes. Agent 365 tracks activity and usage, and agents appear on the agent map. Trace export must be on for your OpenAI organization.
+Organizational-level support
+Yes. Choose Whole organization when you create the connection. See Connect a whole organization.
+Secretless authentication
+Yes. Choose Workload identity federation (recommended) when you create the connection, and set up a workload identity provider in OpenAI. See Set up workload identity federation.
+What Agent 365 syncs
+Agent 365 syncs the saved agents that the OpenAI Agents API returns. For each
+agent, it maps these fields:
+Agent 365 field
+OpenAI source
+Name
+The agent's name, or its ID when the agent has no name.
+Description
+The description key in the agent's metadata. The Agents API has no description field.
+Instructions
+The agent's instructions.
+Model
+The agent's model.
+Tools
+The agent's tools, such as functions, web search, and MCP servers. Web search and programmatic tool calling are left out when they're turned off for the agent.
+MCP servers
+The agent's MCP tools, with each server's label, allowed tools, and URL.
+Triggers
+Active scheduled automations that start a new session with the agent.
+Created and Last modified
+The agent's created_at and updated_at.
+Tip
+To show a description in Agent 365, add a description key to the agent's
+metadata in OpenAI.
+Agent 365 also reads each agent's latest session. An agent with at least one
+session is Published, and an agent without one is Draft. If Agent 365
+can't read the agent's sessions, the publishing status is blank until the
+next sync. When activity collection is on, Agent 365 reads each agent's
+sessions, turns, and traces, and shows them on the agent's Activity tab.
+Every synced OpenAI agent shows the status Active and the location
+United States.
+You can delete OpenAI agents from Agent 365. Agent 365 calls OpenAI's
+Delete an agent endpoint, which needs
+Write access to agents (api.agents.write). If the connection can only
+read agents, sync works but delete fails. OpenAI has no setting that turns
+an agent off, so Agent 365 can't suspend or resume OpenAI agents. Security and
+cost capabilities aren't available for OpenAI.
+Before you begin
+Confirm that the Agent 365 AI administrator can create connections in the
+Microsoft 365 admin center.
+Get the ID of the OpenAI project that contains your agents:
+Sign in to the OpenAI platform.
+Open the project, and then open its Settings.
+Copy the Project ID. It starts with proj_.
+Confirm that the Agents API is available to the project. If the project
+doesn't have a saved agent yet, create one.
+Confirm that an OpenAI organization owner can help with the setup. Only
+owners can create service accounts, and only organization owners can create
+Admin API keys and workload identity providers.
+If your OpenAI organization uses an IP allow list, make sure that it
+doesn't block Agent 365.
+Each project can have only one connection, and each OpenAI organization can
+have only one whole-organization connection.
+Choose a sign-in method:
+Workload identity federation (recommended): An OpenAI organization
+owner sets up a workload identity provider in the OpenAI organization
+settings while you create the connection. Agent 365 doesn't store a
+secret.
+Stored credential: You need an API key of the project's service
+account.
+For more information, see Step 3: Access.
+Step 1: Create a service account
+An OpenAI organization owner completes this step. Agent 365 reads agents as
+this service account. A dedicated service account lets you audit and revoke
+Agent 365's access separately from other integrations.
+In the OpenAI platform, open the settings of the project that contains
+your agents.
+Create a service account for Agent 365, with a descriptive name such as
+agent365-connector.
+Make sure that the service account's project role allows reading agents
+(api.agents.read). To delete agents from Agent 365, the role must also
+allow writing agents (api.agents.write).
+Note the service account's ID. It might start with user- instead of
+svc_acct_. You need it for workload identity federation.
+If you use a stored credential, copy the service account's secret key, and
+share it securely with the Agent 365 AI administrator. OpenAI shows the
+key only once.
+To follow least privilege, open the project's API keys settings, edit
+the key, select Restricted, and grant Read access to agents
+(api.agents.read). To delete agents from Agent 365, grant Write
+access to agents (api.agents.write) instead. Agent 365 can read agents
+only if both the key's permissions and the service account's role allow
+api.agents.read.
+Important
+Use the key of a service account in the project. Admin API keys
+(sk-admin-...) can't read agents, and user-owned keys act with a person's
+access.
+The Default project can't have service accounts. To sync agents in the
+Default project, use the API key of a project member, or move the agents to
+another project. A member's key stops working when the member leaves the
+project.
+For more information, see API keys in the OpenAI
+documentation.
+Step 2: Create the connection
+The Agent 365 AI administrator completes this step in the Microsoft 365 admin
+center. For a description of each page in the Add a connection pane, see
+Create a platform connection.
+Open the Microsoft 365 admin center.
+Select Agents > All agents, and then select Manage connected
+platforms.
+Select + Add connection.
+On Connect, select Platform, and then select Next.
+On Platform, select OpenAI. Under Connection scope, select
+One project, and then select Next. To connect every project in the
+organization, see Connect a whole organization.
+On Access, choose a Sign-in method:
+Workload identity federation (recommended): This option is selected
+by default. Complete Set up workload identity federation.
+Stored credential: Enter the OpenAI API key of the service
+account from step 1.
+For either method, enter the OpenAI project ID, which starts with
+proj_.
+Select Next. Agent 365 signs in to OpenAI, lists the project's agents,
+and confirms that no other connection syncs the project. If validation
+fails, see Troubleshoot.
+On Configuration, enter a connection name, such as OpenAI – Support
+agents. Under Import agents automatically, choose Never or On a
+schedule. For details, see Synchronize agents. Select
+Next.
+On Review, check the details, and then select Connect.
+Agent 365 creates the connection and starts the first sync right away.
+You can't change a connection's project, organization, or sign-in method
+after you create it. You can convert a one-project connection to a
+whole-organization connection. See Convert a project connection.
+Set up workload identity federation
+By using workload identity federation, Agent 365 signs in to OpenAI with a
+short-lived token from your organization's Microsoft Entra tenant. OpenAI
+exchanges the token for an access token of the project's service account,
+which lasts at most an hour, so Agent 365 doesn't store an API key. OpenAI
+accepts the token only when it matches a workload identity provider and an
+enabled service account mapping in your OpenAI organization.
+This setup uses an OpenAI API Platform provider and a project service
+account. It isn't the Codex or ChatGPT workspace federation setup. Confirm that the
+service account belongs to the project whose proj_... ID you enter.
+When you select Workload identity federation (recommended) on the
+Access page, the Sign in with Microsoft Entra ID card appears. It
+shows the values that OpenAI must trust: Issuer URL, Audience,
+Application ID, and Tenant ID. None of them is a secret. To copy a
+value, select the copy button next to it. Keep the page open while you set up
+OpenAI.
+OpenAI doesn't provide a setup script for these steps. An OpenAI organization owner
+completes them in the OpenAI platform:
+Go to Organization settings > Security > Workload Identity Provider.
+If your organization doesn't have a provider for Agent 365 yet, create an
+OIDC provider:
+OpenAI setting
+Value
+OIDC Issuer URL
+The Issuer URL from the card, exactly as shown. It has the form https://sts.windows.net/<tenant-id>/.
+Audience
+The Audience from the card, exactly as shown. It's a GUID without an api:// prefix.
+Use uploaded JWKS for token verification
+Off.
+Use custom URL for OIDC discovery
+Off.
+OpenAI's examples for Microsoft Azure use a login.microsoftonline.com
+issuer, which doesn't match the tokens that Agent 365 uses. With both
+options off, OpenAI reads Microsoft Entra ID's signing keys from the
+issuer, and follows their rotation.
+Note the provider's ID, which starts with idp_. Your organization needs
+only one provider for Agent 365. Reuse it for every project that you
+connect.
+On the provider's details page, add a service account mapping:
+OpenAI setting
+Value
+Key/Value matches
+The key appid with the Application ID from the card, and the key tid with the Tenant ID from the card. Enter exact values, without wildcards.
+Project
+The project to connect.
+Service account
+The service account from step 1.
+Permissions
+Optional. To limit the token, select only api.agents.read. To also delete agents from Agent 365, add api.agents.write.
+Make sure that the mapping is enabled. OpenAI issues a token only when
+exactly one enabled mapping matches, so don't create a second mapping with
+the same matches for the project.
+Back on the Access page, enter the Identity provider ID
+(idp_...) and the Service account ID. Enter the OpenAI project
+ID, and then select Next to check the connection.
+Before validation, confirm that the provider and exactly one matching
+service account mapping are enabled for the selected service account.
+The provider ID (idp_...), service account ID, project ID (proj_...),
+and Microsoft Entra Application ID are different values. Don't
+interchange them. A valid trust doesn't grant api.agents.read if the
+service account's project role or the mapping's permission restriction
+excludes it.
+For activity, confirm that trace export is on for the OpenAI organization.
+After a new session is recorded at the source, sync again and check
+Activity. Don't change a working provider to fix disabled trace export.
+The Application ID is the same in every tenant, and the issuer limits the
+provider to your tenant. Because the mapping matches both appid and tid,
+only Agent 365 in your tenant can act as the service account. Tokens for other
+applications in your tenant, or from other tenants, don't match it.
+For more information, see Workload identity federation
+in the OpenAI documentation.
+Connect a whole organization
+A whole-organization connection syncs the saved agents of every project in an
+OpenAI organization, except projects that you exclude. It also finds projects
+that you add later.
+Important
+Workload identity federation removes the project API key, not the
+organization-level Admin API key. Keep the Admin API key valid even if
+every project uses federation. Successful organization setup doesn't prove
+that every project can sync. Check each project's status, and repair any
+Not set up or failed entry.
+The connection uses an Admin API key only to list the organization's
+projects, workload identity providers, and service account mappings. It
+doesn't change anything in the organization, and it can't read agents with
+the Admin API key. Agent 365 still reads each project's agents with workload
+identity federation or a project API key.
+Create an Admin API key
+An OpenAI organization owner completes this step.
+In the OpenAI platform, go to Organization settings > Admin keys.
+Create an Admin API key for Agent 365 alone, with an expiration date. Its
+scopes must include reading projects, workload identity providers, and
+their service account mappings.
+Copy the key. It starts with sk-admin-. Project API keys and ChatGPT
+workspace admin keys don't work.
+Set up sign-in for each project
+For each project, Agent 365 uses the first of these credentials that it
+finds:
+An API key that you entered for the project in the connection.
+An identity provider ID and service account ID that you entered for the
+project in the connection.
+A service account mapping that Agent 365 finds by using the Admin API key.
+For workload identity federation, complete steps 1 through 3 of Set up workload identity federation for each project, on your
+organization's one provider. You don't need to enter anything in the
+connection. Agent 365 finds a mapping when all of these conditions are true:
+The provider is enabled, and its issuer URL and audience match the card.
+The mapping is enabled, and it's for the project.
+The mapping matches appid (or azp) to the Application ID exactly,
+without wildcards. A mapping that matches the subject (sub or oid) of
+Agent 365's service principal in your tenant also works.
+If the mapping matches tid, it matches your tenant ID.
+If the mapping restricts permissions, they include api.agents.read, and
+api.agents.write if you delete agents from Agent 365.
+If a project has both an API key and a mapping, Agent 365 uses the API key.
+To switch the project to workload identity federation, remove its API key
+from the connection.
+A project without a credential is listed as Not set up, and isn't
+synced. You don't have to set up every project before you save the
+connection. Agent 365 picks up a project's new credential at the next sync.
+Create the connection
+Follow Step 2: Create the connection
+through the Platform page. Under Connection scope, select Whole
+organization, and then select Next.
+On Access, enter the Admin API key, and then select Show
+projects. Agent 365 lists the organization's projects.
+Projects with a mapping that Agent 365 can find need nothing more. For
+other projects, enter the project's Identity provider ID and Service
+account ID, or an API key, in the list. To skip a project, exclude it.
+Continue to Configuration and Review, and then select Connect.
+Agent 365 confirms that no other whole-organization connection covers the
+organization, and signs in to each project. A project that fails doesn't
+block the connection.
+Keep these limits in mind:
+A connection can hold up to 100 project API keys, 100 sets of identity
+provider and service account IDs, and 100 excluded projects.
+A project that Agent 365 can't sign in to keeps its previously synced
+agents, and the other projects continue to sync.
+If a project loses its credential, for example because its mapping was
+turned off or deleted, Agent 365 keeps its agents for 7 days. It then
+removes them from the registry at the next sync.
+When you exclude a project, Agent 365 removes its agents from the registry
+at the next sync. You can include the project again after that sync
+finishes.
+If another connection already syncs a project, the whole-organization
+connection skips that project without an error. The project doesn't appear
+in the connection's Organization projects list. To include it, delete
+the other connection, and then sync the whole-organization connection.
+Convert a project connection
+To extend a one-project connection to every project in the organization,
+edit the connection, and on Access, select Convert to whole
+organization. Agent 365 keeps the existing project and its credential. You
+can't convert the connection back to one project.
+Step 3: Verify the connection
+When the first sync finishes, confirm that Agent 365 found your agents.
+On the Connected platforms page, select the OpenAI connection.
+On the Overview tab, check the Sync status and, under Synced
+data, the number of agents. A whole-organization connection also lists
+its Organization projects, with each project's sign-in method.
+Compare the agents with the saved agents in the OpenAI project. To find
+them in the registry, select View in Registry.
+To check activity:
+In OpenAI, start a session with a synced agent and send it a few
+messages. Skip this step if the agent already has recent sessions.
+Wait until the turn finishes and the source trace is available, and then
+sync the connection on demand.
+In the agent registry, open the agent, and then select the Activity
+tab. When activity is collected, Sessions shows one or more.
+OpenAI builds a trace only after a turn ends, so activity can take some time
+to appear. Trace export must be on for your OpenAI organization. For more
+information, see Monitor third-party agent activity (preview).
+To manage the connection later, see Manage an existing connection.
+Rotate or revoke access
+Project sign-in through workload identity federation has no API key to
+rotate. Agent 365 requests a new OpenAI access token each time it signs in.
+Whole-organization connections still require rotation of their Admin API
+key, even if every project uses federation.
+To rotate an API key:
+In OpenAI, create a new API key for the service account.
+In Agent 365, edit the connection. On Access, enter the new key in the
+box that shows Enter a new value to replace the stored one, and then
+save. Saving starts a sync with the new key.
+In OpenAI, delete the old API key.
+Rotate the Admin API key of a whole-organization connection the same way.
+To revoke access:
+For workload identity federation, turn off or delete the service account
+mapping. To stop Agent 365 from signing in to every project in your OpenAI
+organization, delete the workload identity provider.
+For a stored credential, delete the service account's API key.
+To stop all access to the project, delete the service account.
+A connection's project can't change. To sync another project, create a new
+connection for it.
+Troubleshoot
+Symptom
+Likely cause
+Resolution
+The OpenAI project ID isn't valid.
+The value isn't a project ID.
+Copy the project ID from the project's settings. It starts with proj_.
+OpenAI didn't accept the API key.
+The key has a space or line break, wasn't copied in full, or was revoked.
+Copy the key again, or create a new one for the service account.
+OpenAI Admin API keys can't read agents.
+An Admin API key was entered as the project's key.
+Use an API key of a service account in the project.
+OpenAI refused to list the project's agents.
+The service account's role, the key's permissions, or the mapping's permissions don't include api.agents.read, or an IP allow list blocks Agent 365.
+Add api.agents.read, and check your OpenAI organization's IP allow list.
+Sync works, but deleting an agent from Agent 365 fails.
+The service account's role, the key's permissions, or the mapping's permissions allow only api.agents.read.
+Grant Write access to agents (api.agents.write) in all three places that apply, and then try again.
+The Agents API isn't available to this OpenAI project.
+The project can't use the Agents API beta.
+Confirm that the project can use the Agents API, for example by creating a saved agent.
+The API key belongs to another OpenAI project or The service account belongs to another OpenAI project.
+The credential and the project ID don't match.
+Check the project ID, and use a service account in that project.
+OpenAI couldn't verify Agent 365's token.
+The provider's issuer URL or audience doesn't match the card, for example because it uses a login.microsoftonline.com issuer or an api:// audience, or Use uploaded JWKS for token verification is on.
+Enter the Issuer URL and Audience exactly as the card shows them, and turn off both JWKS and OIDC discovery options.
+OpenAI didn't find a Workload Identity Provider and service account mapping that fit.
+The identity provider ID or service account ID is wrong, no enabled mapping matches appid and tid, or more than one enabled mapping matches.
+Check both IDs, and make sure that exactly one enabled mapping for the service account matches the Application ID and Tenant ID from the card.
+OpenAI issued an access token but didn't accept it.
+The service account mapping is turned off.
+Turn on the mapping, and try again.
+Another OpenAI connection already syncs this project.
+Each project can have only one connection. With workload identity federation, each service account can also have only one connection.
+Use the existing connection, or delete it first.
+Saving fails with The OpenAI project ID can't be changed after the connection is created.
+A connection's project can't change after you create it.
+Keep the existing project ID, or create a new connection for the other project.
+OpenAI didn't accept the Admin API key.
+The key isn't an API Platform Admin API key, or it expired or was revoked.
+Enter an Admin API key that starts with sk-admin-.
+OpenAI refused to list the organization's projects or Workload Identity Providers.
+The Admin API key's scopes are too narrow.
+Use an Admin API key whose scopes include reading projects and workload identity providers.
+A project of a whole-organization connection is Not set up.
+Agent 365 found no API key, IDs, or mapping for the project.
+Set up a mapping that Agent 365 can find, as described in Set up sign-in for each project, or enter IDs or an API key for the project.
+A project of a whole-organization connection shows that permission was denied.
+The project's mapping restricts permissions without api.agents.read.
+Add api.agents.read to the mapping's permissions.
+A whole-organization connection succeeds but shows no agents, and Organization projects is empty.
+Another connection already syncs the organization's projects.
+Delete the other connection, and then sync the whole-organization connection.
+Validation fails with OpenAI didn't answer in time, or says that OpenAI is limiting requests.
+OpenAI or Microsoft Entra ID is slow, or OpenAI is limiting requests.
+Try again in a few minutes.
+An agent doesn't appear.
+The agent isn't a saved agent, or it's in a project that the connection doesn't cover.
+Save the agent in the connected project, and then sync on demand.
+Agents sync without a description.
+The agent has no description metadata key.
+Add a description key to the agent's metadata, and then sync again.
+Agents sync, but Activity shows no sessions.
+Trace export isn't on for the OpenAI organization, nobody has used the agent, or processing is still in progress.
+Turn on trace export, use the agent, and check again later.
+Test an API key outside Agent 365
+If validation keeps failing for a stored credential, an OpenAI administrator
+can test the API key directly. Set the OPENAI_API_KEY environment variable
+to the service account's key, and then list the project's agents:
+curl "https://api.openai.com/v1/agents?limit=1" \
+--header "Authorization: Bearer $OPENAI_API_KEY" \
+--header "OpenAI-Beta: agents=v1"
+A successful response is a JSON object whose object value is list. Don't
+save or share the key.
+For problems that aren't specific to OpenAI, see Troubleshoot connected platforms.
+Related content
+Connected platforms in Microsoft Agent 365
+Create and manage connected platform connections
+Monitor third-party agent activity (preview)
+Troubleshoot connected platforms

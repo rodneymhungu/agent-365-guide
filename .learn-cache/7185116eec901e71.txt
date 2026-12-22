@@ -24,7 +24,8 @@ Get started ->
     Grant observability permissions for Foundry agents -> /azure/foundry/agents/how-to/grant-agent-365-permissions
     Configure data collection for Foundry agents -> /azure/foundry/agents/how-to/configure-agent-365-data-collection
   Preview features in Frontier -> frontier
-  Agent 365 Admin plugin for Copilot (preview) -> admin/administer-ai-estate
+  Agent 365 administration overview -> admin/administer-ai-estate
+  Connect to the Agent 365 Admin MCP server (preview) -> admin/connect-agent-365-admin-mcp-server
 Discover and monitor agents ->
   Agent registry ->
     Overview -> admin/agent-registry-overview
@@ -52,7 +53,7 @@ Discover and monitor agents ->
     Monitor third-party agent activity (preview) -> admin/third-party-agent-observability
     Troubleshoot connected platforms (preview) -> admin/troubleshoot-connected-platforms
   Agent map ->
-    Overview -> /microsoft-365/admin/manage/agent-map
+    Overview -> admin/agent-map
     Use case classification (preview) -> admin/business-use-case-for-agents
   Agent requests -> admin/agent-requests
   Local agents (preview) -> admin/agent-local
@@ -72,9 +73,13 @@ Manage agents ->
   Manage agent instances -> admin/manage-agent-instances
   Create agentic user instances -> admin/create-agentic-user-instances
   Manage connected agents -> admin/manage-connected-agents
+  Agent policies (preview) ->
+    Policies overview -> admin/agent-policies-overview
+    Agent protections -> admin/agent-policies-default-protection
+    Security policies -> admin/agent-policies-security
+    Manage agent policies -> admin/agent-policies-manage
   Settings ->
     Agent settings -> admin/agent-settings
-    Policy templates -> admin/policy-template
   Shadow AI (preview) -> admin/agent-shadow-ai
 Manage tools ->
   Agent tools overview -> admin/agent-tools-overview
@@ -168,7 +173,7 @@ Extend agents for Agent 365 ->
         .NET reference -> /dotnet/api/opentelemetry-dotnet/opentelemetry-overview
       Attribute reference -> developer/observability-attribute-reference
       Integrate using direct OTel -> developer/direct-open-telemetry-integration
-      Troubleshoot direct OTel -> developer/direct-open-telemetry-troubleshooting
+      Troubleshoot integration -> developer/direct-open-telemetry-troubleshooting
     Tooling servers ->
       Add and manage tools -> developer/tooling
       Mock tooling server -> developer/mock-tooling-server
