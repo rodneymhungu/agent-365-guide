@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "21 December 2026",
+  reviewed: "22 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,11 +41,11 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
-    { date: "21 December 2026", section: "s5-5", text: "Defender for Endpoint local agent discovery now lists Linux and Windows Subsystem for Linux (43 tools each) in preview, and MCP discovery on Linux needs the Insiders-Slow channel (Learn: ai-agent-support-matrix, local-agent-discovery-overview, whats-new-in-microsoft-defender-endpoint)." },
-    { date: "21 December 2026", section: "s5-5", text: "The Shadow AI and Local agents Learn pages dropped the Preview title and the Frontier notice. Their notes say the label moved and the tiers stay Frontier preview (Learn: agent-shadow-ai, agent-local)." },
-    { date: "21 December 2026", section: "s7-3", text: "The default real-time protection rule audits and raises alerts without blocking, and only custom block rules write BehaviorInfo behaviours (Learn: ai-agent-real-time-protection)." },
-    { date: "21 December 2026", section: "s6-3", text: "Agent management rules are four, not five: Learn no longer lists the rule that applies a policy template (Learn: agent-settings)." },
-    { date: "21 December 2026", section: "s5-2", text: "The agent map is opened from Agent Map in the left navigation, not Agents, All agents, Map (Learn: agent-map)." },
+    { date: "22 December 2026", section: "s5-5", text: "Defender for Endpoint local agent discovery now lists Linux and Windows Subsystem for Linux (43 tools each) in preview, and MCP discovery on Linux needs the Insiders-Slow channel (Learn: ai-agent-support-matrix, local-agent-discovery-overview, whats-new-in-microsoft-defender-endpoint)." },
+    { date: "22 December 2026", section: "s5-5", text: "The Shadow AI and Local agents Learn pages dropped the Preview title and the Frontier notice. The board notes record it, and both stay Frontier preview until a release note confirms the change (Learn: agent-shadow-ai, agent-local)." },
+    { date: "22 December 2026", section: "s7-3", text: "The default real-time protection rule audits and raises alerts without blocking; custom rules block and log the blocked actions as behaviours in BehaviorInfo (Learn: ai-agent-real-time-protection)." },
+    { date: "22 December 2026", section: "s6-3", text: "Agent management rules are four, not five: Learn no longer lists the rule that applies a policy template (Learn: agent-settings)." },
+    { date: "22 December 2026", section: "s5-2", text: "The agent map is opened from Agent Map in the left navigation, not Agents, All agents, Map (Learn: agent-map)." },
     { date: "15 December 2026", section: "s10", text: "Four statuses follow Learn's labels: Connected platforms moves from GA to preview, third-party agent observability from Frontier preview to preview, and agent identifiers for connected platforms and Dynamic agent risk from early preview to preview (Learn: connected-platforms, third-party-agent-observability, concept-risky-agents)." },
     { date: "15 December 2026", section: "s6-6", text: "Agent ID lifecycle policies added: reconfirmation, sponsor and inactivity rules, the default inactivity policy with its 60, 90 and 455 day stages, hard deletion protection (preview) and eligible Azure resource roles for agents in Privileged Identity Management (preview) (Learn: agent-lifecycle-policies, agent-default-inactivity-policy, configure-hard-deletion-protection, pim-resource-roles-assign-roles)." },
     { date: "15 December 2026", section: "s7-1", text: "Conditional Access policy plans (preview) and Dynamic permissions (preview) added. Dynamic permissions has a Learn page, which leaves Dynamic Conditional Access as the one announced direction without one (Learn: concept-conditional-access-policy-plans, dynamic-permissions-overview)." },
