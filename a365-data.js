@@ -41,6 +41,10 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
+    { date: "22 December 2026", section: "s5-5", text: "Defender for Endpoint local agent discovery now lists Linux and Windows Subsystem for Linux (43 tools each) in preview, and MCP discovery on Linux needs the Insiders-Slow channel (Learn: ai-agent-support-matrix, local-agent-discovery-overview, whats-new-in-microsoft-defender-endpoint)." },
+    { date: "22 December 2026", section: "s5-2", text: "Single Agent Map shows up to fifty connected agents beside fifty users and fifty tools; Learn places the tools and agent-to-agent views in the Frontier public preview (Learn: agent-map)." },
+    { date: "22 December 2026", section: "s5-4", text: "Oracle connections and OpenAI connections for a whole organisation are not fully secretless (Learn: connected-platforms)." },
+    { date: "22 December 2026", section: "s7-5", text: "An MCP firewall rule can be limited to supported local agent types, in preview (Learn: how-to-configure-mcp-firewall)." },
     { date: "22 December 2026", section: "s5-5", text: "The Shadow AI and Local agents Learn pages dropped the Preview title and the Frontier notice. The board notes record it, and both stay Frontier preview until a release note confirms the change (Learn: agent-shadow-ai, agent-local)." },
     { date: "22 December 2026", section: "s7-3", text: "The default real-time protection rule audits and raises alerts without blocking; custom rules block and log the blocked actions as behaviours in BehaviorInfo (Learn: ai-agent-real-time-protection)." },
     { date: "22 December 2026", section: "s6-3", text: "Learn lists four agent management rules, not five: the rule that applies a policy template is no longer among them (Learn: agent-settings)." },
@@ -174,7 +178,7 @@ window.A365 = {
     { key: "defender-nrt",       name: "Defender near-real-time detection", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-mcs",   name: "Defender real-time protection for Copilot Studio agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
     { key: "defender-rtp-foundry", name: "Defender real-time protection for Foundry agents", tier: "preview", sec: "s7-3", where: "Defender XDR" },
-    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; WSL and the macOS VS Code extension entries stay preview", sec: "s5-5", where: "Defender for Endpoint" },
+    { key: "mde-discovery",      name: "Defender for Endpoint local agent discovery", tier: "ga", note: "GA for Windows and macOS in the October 2026 what's new; Linux, WSL and the macOS VS Code extension entries are in preview", sec: "s5-5", where: "Defender for Endpoint" },
     { key: "mde-runtime",        name: "Defender for Endpoint runtime protection", tier: "preview", note: "Microsoft's Ignite post of 17 November 2026 calls it GA on Windows; the Learn overview and configuration pages still carry the preview title, and the Defender what's new has no GA entry", sec: "s7-4", where: "Defender for Endpoint" },
     { key: "gsa-copilot-studio", name: "Global Secure Access for Copilot Studio agents, prompt injection protection", tier: "ga", note: "Device and prompt-injection paths need Entra Internet Access", sec: "s7-5", where: "Global Secure Access" },
     { key: "gsa-shadow-ai",      name: "Global Secure Access Shadow AI discovery", tier: "ga", sec: "s5-5", where: "Global Secure Access" },
