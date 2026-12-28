@@ -24,7 +24,7 @@ Microsoft Defender correlates AI agent alerts into incidents and surfaces the re
 Investigate incidents and alerts
 Microsoft Defender correlates AI agent alerts from near‑real‑time detections into incidents. Real‑time protection block events are recorded as behaviors in the BehaviorInfo table, which you can correlate with alerts during investigation.
 Security analysts can use the incident graph and investigation experience to understand the full context of a potential attack, including relationships between involved entities and the blast radius of AI agent threats. For more information, see Incidents and alerts in the Microsoft Defender portal.
-Block events from Microsoft Prompt Shields for Foundry and Microsoft Copilot Agent Builder are also recorded as behaviors. This isn't yet supported for agents built with Microsoft Copilot Studio.
+Block events from Microsoft Prompt Shields for Foundry, Copilot Studio and Microsoft Copilot Agent Builder are also recorded as behaviors.
 Correlate alerts and Agent 365 observability data and hunt for risks using Advanced Hunting
 Advanced Hunting in Microsoft Defender enables security teams to query Agent 365 observability data alongside other security data by using Kusto Query Language (KQL). This supports proactive threat hunting, incident investigation, and root‑cause analysis for agents, applications, identities, and devices.
 For example, use Advanced Hunting to:

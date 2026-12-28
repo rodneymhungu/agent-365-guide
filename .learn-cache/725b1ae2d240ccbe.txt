@@ -11,7 +11,6 @@ A checkmark in the Discovers MCP column indicates that Defender reports remote M
 A checkmark in the Discovers agent column indicates that Defender supports discovery of that local AI agent.
 Use the values in the Name and Vendor columns in your advanced hunting queries. For examples, see Get an inventory of local AI agents and Review the MCP servers and tools that local AI agents use.
 For runtime protection support, see AI agent runtime protection support.
-1 The marked VS Code extensions on Windows and macOS use the onboarded Defender for Endpoint client for agent inventory discovery. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. MCP server configuration discovery still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
 Windows
 Name
 Vendor
@@ -60,15 +59,15 @@ Microsoft
 Cline CLI
 Cline
 ✓
--
+✓
 CoCo CLI
 Snowflake
 ✓
--
+✓
 CoCo Desktop
 Snowflake
 ✓
--
+✓
 Codex CLI
 OpenAI
 ✓
@@ -132,11 +131,11 @@ SpaceXAI
 Grok Build
 SpaceXAI
 ✓
--
+✓
 Hermes Agent
 Nous Research
 ✓
--
+✓
 Junie CLI
 JetBrains
 ✓
@@ -144,11 +143,11 @@ JetBrains
 Kilo CLI
 Kilo Code
 ✓
--
+✓
 Kimi Code CLI
 Moonshot AI
 ✓
--
+✓
 Kimi Work
 Moonshot AI
 ✓
@@ -164,11 +163,11 @@ Amazon
 LM Studio
 Element Labs
 ✓
--
+✓
 LM Studio Bionic
 Element Labs
 ✓
--
+✓
 Microsoft Scout
 Microsoft
 ✓
@@ -193,6 +192,10 @@ OpenCode
 Anomaly
 ✓
 ✓
+Osaurus
+Osaurus
+✓
+-
 Perplexity Desktop
 Perplexity
 ✓
@@ -212,11 +215,11 @@ Tencent
 Qwen Code
 Alibaba Cloud
 ✓
--
+✓
 Qwen Code Desktop
 Alibaba Cloud
 ✓
--
+✓
 Qwen Studio
 Alibaba Cloud
 ✓
@@ -228,42 +231,46 @@ Replit
 Trae IDE
 ByteDance
 ✓
+✓
+Unsloth Desktop
+Unsloth AI
+✓
 -
 VS Code AI Foundry Extension
 Microsoft
-✓1
+✓1,2
 -
 VS Code Windows AI Studio Extension
 Microsoft
-✓1
+✓1,2
 ✓
 VSCode Claude Code Extension
 Anthropic
-✓1
+✓1,2
 ✓
 VSCode Cline Extension
 Cline
-✓1
+✓1,2
 ✓
 VSCode Codex Extension
 OpenAI
-✓1
+✓1,2
 ✓
 VSCode Gemini Code Assist Extension
 Google
-✓1
+✓1,2
 ✓
 VSCode GitHub Copilot Extension
 GitHub
-✓1
+✓1,2
 ✓
 VSCode Kimi Code Extension
 Moonshot AI
-✓1
--
+✓1,2
+✓
 VSCode Roo Code Extension
 Roo Code
-✓1
+✓1,2
 ✓
 Warp
 Warp
@@ -281,140 +288,143 @@ ZeroClaw
 Claw
 ✓
 ✓
+1 The marked VS Code extensions on Windows and macOS use the onboarded Defender for Endpoint client for agent inventory discovery. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. MCP server configuration discovery still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
+2 Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see Integration with Microsoft Entra Agent ID.
 Windows Subsystem for Linux (WSL) (preview)
 Microsoft Defender for Endpoint supports discovery of the following local AI agents running in supported Windows Subsystem for Linux (WSL) environments. MCP server discovery isn't currently supported on WSL.
 Name
 Discovers Agent
 Discovers MCP
 Amp CLI
-✓
+✓2
 -
 Antigravity CLI
-✓
+✓2
 -
 Antigravity Desktop
-✓
+✓2
 -
 Antigravity IDE
-✓
+✓2
 -
 Buzz
-✓
+✓2
 -
 ChatGPT Desktop
-✓
+✓2
 -
 Claude Code
-✓
+✓2
 -
 Claude Desktop
-✓
+✓2
 -
 Cline CLI
-✓
+✓2
 -
 CoCo CLI
-✓
+✓2
 -
 Codex CLI
-✓
+✓2
 -
 Cursor
-✓
+✓2
 -
 DeepSeek Harness
-✓
+✓2
 -
 Devin CLI
-✓
+✓2
 -
 Devin Desktop
-✓
+✓2
 -
 Gemini CLI
-✓
+✓2
 -
 GitHub Copilot App
-✓
+✓2
 -
 GitHub Copilot CLI
-✓
+✓2
 -
 Goose CLI
-✓
+✓2
 -
 Goose Desktop
-✓
+✓2
 -
 Grok Bot
-✓
+✓2
 -
 Grok Build
-✓
+✓2
 -
 Hermes Agent
-✓
+✓2
 -
 Junie CLI
-✓
+✓2
 -
 Kilo CLI
-✓
+✓2
 -
 Kimi Code CLI
-✓
+✓2
 -
 Kiro CLI
-✓
+✓2
 -
 Kiro IDE
-✓
+✓2
 -
 LM Studio
-✓
+✓2
 -
 Nanobot
-✓
+✓2
 -
 Oh My Pi
-✓
+✓2
 -
 Ollama Desktop
-✓
+✓2
 -
 OpenClaw
-✓
+✓2
 -
 OpenCode
-✓
+✓2
 -
 Pi Coder
-✓
+✓2
 -
 Qwen Code
-✓
+✓2
 -
 Qwen Code Desktop
-✓
+✓2
 -
 Trae IDE
-✓
+✓2
 -
 VSCode GitHub Copilot Extension
-✓
+✓2
 -
 Warp
-✓
+✓2
 -
 Windsurf
-✓
+✓2
 -
 ZCode
-✓
+✓2
 -
 ZeroClaw
-✓
+✓2
 -
+2 Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see Integration with Microsoft Entra Agent ID.
 macOS
 A checkmark in Preview means discovery of that agent is in preview.
 Name
@@ -664,38 +674,38 @@ ByteDance
 -
 VSCode Claude Code Extension
 Anthropic
-✓1
+✓1,2
 ✓
 ✓
 VSCode Cline Extension
 Cline
-✓1
+✓1,2
 ✓
 ✓
 VSCode Codex Extension
 OpenAI
-✓1
+✓1,2
 ✓
 ✓
 VSCode Gemini Code Assist Extension
 Google
-✓1
+✓1,2
 ✓
 ✓
 VSCode GitHub Copilot Extension
 GitHub
-✓1
+✓1,2
 ✓
 ✓
 VSCode Kimi Code Extension
 Moonshot AI
-✓1
+✓1,2
 -
 ✓
 VSCode Roo Code Extension
 Roo Code
-✓1
--
+✓1,2
+✓
 ✓
 Warp
 Warp
@@ -717,6 +727,8 @@ Claw
 ✓
 -
 -
+1 The marked VS Code extensions on Windows and macOS use the onboarded Defender for Endpoint client for agent inventory discovery. The client must be running and reporting. It periodically collects installed extension data; the extension doesn't need to run, and antivirus active mode isn't required for this inventory collection. MCP server configuration discovery still requires antivirus active mode and real-time protection. This footnote doesn't indicate runtime protection support or change the preview status shown in the tables.
+2 Microsoft Entra Agent ID tagging isn't supported for VS Code extensions or agents running in WSL. Agent discovery is still supported as shown in the tables. For details, see Integration with Microsoft Entra Agent ID.
 Linux (preview)
 Microsoft Defender for Endpoint supports discovery of the local AI agents listed in the following table on supported Linux devices.
 MCP server configuration discovery is supported for a subset of these agents, as indicated in the Discovers MCP column.
