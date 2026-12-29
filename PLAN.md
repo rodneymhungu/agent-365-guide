@@ -9,17 +9,17 @@ Started 21 September 2026. Reviewed every Monday alongside the weekly digest.
 
 ## Latest unattended run, 29 December 2026
 
-- **Ready for Rodney to merge, #109.** The 28 December drift had one edit, in 5.5:
-  the Defender support matrix lists sixty-eight tools on Windows. Kept, and the
-  second statement of that count, above the tool table, corrected with it. The same
-  sentence gave three tools for Windows Subsystem for Linux; Learn lists forty-three.
-- **Waits for Rodney, #106.** Still open, and it edits the same 5.5 paragraph, so it
-  needs rebasing on #109. This week's decisions are a comment there: Entra Agent ID
-  for discovered agents, Copilot Studio block events in 7.3, Service Agent, the
-  23 December date in 7.3 that has passed, and a tool table row Learn does not list.
-- **Not verified.** The three Microsoft Security blog posts the drift run found were
-  not opened. Step 0.3 of the runbook stopped this run because #106 changes
-  `a365-data.js`; Rodney said to go ahead in the session.
+- **Published, #109 and #106.** Rodney had both merged in the session. #109 is the
+  28 December drift: sixty-eight tools on Windows in 5.5, and the Windows Subsystem
+  for Linux count corrected to forty-three. #106 is four edits held since
+  22 December, read again on live Learn before the merge: Linux discovery in 5.5,
+  connected agents on the Single Agent Map, two connections that still need a
+  secret in 5.4, MCP firewall rules by local agent type in 7.5.
+- **Automation is on, #112.** Rodney, 29 December: the weekly run now merges its own
+  verified pull request when the gate prints PUBLISH. A `needs-rodney` pull
+  request no longer stops a run (#110).
+- **Waits for Rodney, #111.** Thirteen open decisions; the 5.5 blocking rewrite first.
+- **Not verified.** The live site could not be opened from the session.
 
 ## Where Rodney left off, 15 December 2026
 
@@ -447,6 +447,8 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 29 December 2026 | 3 | Rodney switched the weekly verification from shadow to on: from the next run it merges its own verified pull request when `publish_gate.py` prints PUBLISH. Step 0.3 of the runbook now lets a run go ahead when the only pull request in its way is a `needs-rodney` one from a `hold/` branch. | #110, #112 |
+| 29 December 2026 | 3 | The four edits held since 22 December, merged on Rodney's word after a second reading on live Learn, review clean. 5.5: Defender discovery covers Linux in preview, forty-three tools, and Linux MCP discovery needs the Insiders-Slow channel. 5.2: the Single Agent Map shows up to fifty connected agents. 5.4: Oracle and OpenAI whole-organisation connections are not fully secretless. 7.5: an MCP firewall rule can be limited to local agent types, in preview. The four changes entries dated 29 December. The decisions #106 left open moved to issue #111. No tier moved. | #106 |
 | 29 December 2026 | 3 | Weekly verification of the 28 December drift run (#107), started by the schedule and finished in a session with Rodney after step 0.3 stopped it on #106. The one drafted edit was read on the live Learn support matrix. Kept: 5.5, sixty-eight tools on Windows, with Osaurus and Unsloth Desktop in the table, and fifty-nine on macOS. Corrected: the second statement of the Windows count above the 5.5 tool table, which the drift run left at sixty-six; the Windows Subsystem for Linux count in the same sentence, three to forty-three; the changes entry, extended and dated 29 December. Dropped: none. Left in #106: Linux discovery in 5.5. No tier moved. | #109 |
 | 22 December 2026 | 3 | First unattended verification, of the 21 December drift run (#103). Each drafted edit read on the live Learn page. Kept: 5.2, the agent map opens from Agent Map in the left navigation; the board notes on the Shadow AI and Local agents pages. Corrected: 6.3, the count of four rules is attributed to Learn and a changelog aside went; 7.3, the default rule alerts without blocking, and the clause that put agent, user and tool in `BehaviorInfo` went, because Learn keeps them in `BehaviorEntities`; three changes entries reworded. Dropped: none. Moved to #106: the 5.5 edit on Defender discovery for Linux and WSL, which still had a must-fix after two review rounds. No tier moved. | #105 |
 | 15 December 2026 | 3 | Four statuses follow Learn's labels, in their own pull request as the guard asks: `registry-sync` GA to preview, `third-party-observability` Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early preview to preview. Two sentences in 5.4 trimmed to match. None moves to GA. Prepared for Rodney, who decides by merging. | #101 |
