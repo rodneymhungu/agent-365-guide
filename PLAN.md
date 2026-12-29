@@ -7,16 +7,19 @@ the section "How an agent picks this up" at the bottom.
 
 Started 21 September 2026. Reviewed every Monday alongside the weekly digest.
 
-## Latest unattended run, 22 December 2026
+## Latest unattended run, 29 December 2026
 
-- **Ready for Rodney to merge, #105.** Three corrections from the 21 December
-  drift: the way to the agent map (5.2), four management rules (6.3), the default
-  real-time protection rule (7.3). Two board notes on the Shadow AI and Local agents pages.
-- **Waits for Rodney, #106.** The 5.5 rewrite comes first: Learn now blocks far more
-  tools than the guide says. Also Defender discovery on Linux, three sentence
-  proposals and the open questions, one row each. #106 sits on top of #105.
-- **Not verified.** Whether Microsoft's post of 30 September still names the rule that
-  applies a policy template: the fetch returned no article text.
+- **Ready for Rodney to merge, #109.** The 28 December drift had one edit, in 5.5:
+  the Defender support matrix lists sixty-eight tools on Windows. Kept, and the
+  second statement of that count, above the tool table, corrected with it. The same
+  sentence gave three tools for Windows Subsystem for Linux; Learn lists forty-three.
+- **Waits for Rodney, #106.** Still open, and it edits the same 5.5 paragraph, so it
+  needs rebasing on #109. This week's decisions are a comment there: Entra Agent ID
+  for discovered agents, Copilot Studio block events in 7.3, Service Agent, the
+  23 December date in 7.3 that has passed, and a tool table row Learn does not list.
+- **Not verified.** The three Microsoft Security blog posts the drift run found were
+  not opened. Step 0.3 of the runbook stopped this run because #106 changes
+  `a365-data.js`; Rodney said to go ahead in the session.
 
 ## Where Rodney left off, 15 December 2026
 
@@ -444,6 +447,7 @@ Newest first. One line per item shipped, with the pull request.
 
 | Date | Focus | Shipped | Evidence |
 |---|---|---|---|
+| 29 December 2026 | 3 | Weekly verification of the 28 December drift run (#107), started by the schedule and finished in a session with Rodney after step 0.3 stopped it on #106. The one drafted edit was read on the live Learn support matrix. Kept: 5.5, sixty-eight tools on Windows, with Osaurus and Unsloth Desktop in the table, and fifty-nine on macOS. Corrected: the second statement of the Windows count above the 5.5 tool table, which the drift run left at sixty-six; the Windows Subsystem for Linux count in the same sentence, three to forty-three; the changes entry, extended and dated 29 December. Dropped: none. Left in #106: Linux discovery in 5.5. No tier moved. | #109 |
 | 22 December 2026 | 3 | First unattended verification, of the 21 December drift run (#103). Each drafted edit read on the live Learn page. Kept: 5.2, the agent map opens from Agent Map in the left navigation; the board notes on the Shadow AI and Local agents pages. Corrected: 6.3, the count of four rules is attributed to Learn and a changelog aside went; 7.3, the default rule alerts without blocking, and the clause that put agent, user and tool in `BehaviorInfo` went, because Learn keeps them in `BehaviorEntities`; three changes entries reworded. Dropped: none. Moved to #106: the 5.5 edit on Defender discovery for Linux and WSL, which still had a must-fix after two review rounds. No tier moved. | #105 |
 | 15 December 2026 | 3 | Four statuses follow Learn's labels, in their own pull request as the guard asks: `registry-sync` GA to preview, `third-party-observability` Frontier to preview, `connected-agent-id` and `dynamic-agent-risk` early preview to preview. Two sentences in 5.4 trimmed to match. None moves to GA. Prepared for Rodney, who decides by merging. | #101 |
 | 15 December 2026 | 3 | Drift runs of 30 November, 7 and 14 December reviewed as one, each edit checked on the live Learn page and kept, with nine corrections. 2.1: Learn's sentence says extending Microsoft security features to agents requires Microsoft 365 E7, then that Agent 365 is included in E7 and sold as an add-on; the run had written "E7 or Agent 365". 5.3: the one-hour lag is no longer on Learn and went. 5.4: the sentence saying the badge follows Learn's preview label went, because the guard had put the tier back; the observability page's name and the Frontier wording corrected; changelog asides about what Learn used to say removed. 7.1: the ninety-day retention of detections is no longer on Learn and went; the registry page asks for E7 or Agent 365 to view agent risk where the Entra page asks for E7, and the section now says so. 7.3: the indicator list followed the retired page and now follows Learn's examples by dimension. Review date 15 December. Checked and unchanged: the agent map page, which the run could not reach, loads. No tier moved; four wait on Rodney. | #100, which supersedes #96 |
