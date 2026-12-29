@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "22 December 2026",
+  reviewed: "29 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,6 +41,7 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
+    { date: "29 December 2026", section: "s5-5", text: "The support matrix grew to sixty-eight Windows tools (Osaurus, Unsloth Desktop); the macOS count is unchanged at fifty-nine. The Windows Subsystem for Linux count is corrected from three to forty-three (Learn: ai-agent-support-matrix)." },
     { date: "22 December 2026", section: "s5-5", text: "Defender for Endpoint local agent discovery now lists Linux and Windows Subsystem for Linux (43 tools each) in preview, and MCP discovery on Linux needs the Insiders-Slow channel (Learn: ai-agent-support-matrix, local-agent-discovery-overview, whats-new-in-microsoft-defender-endpoint)." },
     { date: "22 December 2026", section: "s5-2", text: "Single Agent Map shows up to fifty connected agents beside fifty users and fifty tools; Learn places the tools and agent-to-agent views in the Frontier public preview (Learn: agent-map)." },
     { date: "22 December 2026", section: "s5-4", text: "Oracle connections and OpenAI connections for a whole organisation are not fully secretless (Learn: connected-platforms)." },

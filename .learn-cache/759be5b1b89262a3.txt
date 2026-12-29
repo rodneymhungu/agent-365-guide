@@ -42,6 +42,23 @@ Detect and investigate threats to AI agents using Microsoft Defender
 Identity compromise detection in trusted agent workflows
 Detects identity-based attack patterns in trusted agent workflows by correlating communication, identity, authorization, and resource signals to support high-confidence SOC investigation and disruption.
 Protect AI agents from trusted-identity attacks
+Integration with Microsoft Entra Agent ID
+Integration with Microsoft Entra Agent ID for discovered local agents is in preview.
+Microsoft Entra Agent ID gives AI agents an identity. Defender links discovered agents to this identity. This link brings agents into a shared framework for risk and governance.
+For the additional Windows, antivirus, and licensing requirements for discovered agents, see Microsoft Entra Agent ID for discovered agents (preview).
+Agent discovery and identity
+When Defender discovers a supported local agent, it creates the agent's identity in Microsoft Entra Agent ID. The identity links the agent to its user and device. It gives Defender and Entra a common way to refer to the agent.
+Agent ID tagging links an agent's activity to its identity. An agent can support discovery without tagging. For example, Defender discovers supported VS Code extensions, but those extensions don't support Agent ID tagging.
+For details, see Local AI agent discovery and the AI agent support matrix.
+Agent risk and governance
+The shared identity connects the agent to risk and governance tools. Defender assesses risk using agent settings, device and user context, and active alerts. Use this context to review risk and decide which controls the agent needs. For details, see AI agent posture risk in Microsoft Defender.
+Defender runtime signals help assess dynamic agent risk. These include detections of malicious prompts and risky actions. This applies to supported local agents on Windows. Microsoft Entra Conditional Access can evaluate this risk. A policy can then block access through a high-risk assistive agent.
+These policies target the human user, not an agent user account. Existing user policies still apply.
+For setup steps, see Secure assistive agents with Conditional Access (preview).
+Coverage and access controls
+An identity alone doesn't turn on tagging or enforce a policy. Assistive-agent policies need a supported sign-in flow. The flow must pass the agent's identity to Entra. Not every agent or request meets this requirement.
+Keep existing user access policies in place. Test new policies in report-only mode before you enforce them. Blocking a new token request doesn't guarantee that existing tokens or sessions end at once.
+License needs also differ for discovery, posture risk, and access controls. See Discovery licenses and Policy prerequisites.
 Protect AI infrastructure using Microsoft Defender
 It’s critical to protect the generative AI models, services, and infrastructure that AI applications and agents depend on. Compromised models, insecure configurations, or exposed dependencies can introduce supply‑chain risks that affect multiple AI workloads.
 For information on enabling threat protection for AI infrastructure, see Enable threat protection for AI services.

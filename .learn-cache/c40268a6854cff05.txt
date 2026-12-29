@@ -11,6 +11,7 @@ What's new in Microsoft Sentinel
 What's new in Microsoft Purview
 You can also get product updates and important notifications through the message center.
 December 2026
+(Preview) The new SOCHealth table in advanced hunting brings health records from supported Microsoft Defender workloads into one place. The first supported workload is automation: actions and playbooks that run in Microsoft Defender, including what ran, whether it succeeded, and why it failed. Use it to find failed automation, actions waiting for approval, and failing integrations. For more information, see Monitor SOCHealth in the Microsoft Defender portal.
 (Preview) The DisruptionAndResponseEvents table in advanced hunting now records the outcome of each automatic attack disruption action request (succeeded, failed or skipped) and links it to the alert that triggered the action. New columns include AlertId and FailureReason.
 November 2026
 Domain filter in device inventory portal: You can now filter devices by their Active Directory domain in the device inventory. This makes it easier to narrow the inventory to devices belonging to a specific domain for investigation and device management. For more information, see Device inventory field and filter reference.
