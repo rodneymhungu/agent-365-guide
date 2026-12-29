@@ -28,7 +28,7 @@
   ==========================================================================
 */
 window.A365 = {
-  reviewed: "28 December 2026",
+  reviewed: "29 December 2026",
   gaDate: "1 May 2026",
   transitionDate: "1 July 2026",
   trial: "25 seats for 30 days",
@@ -41,7 +41,7 @@ window.A365 = {
     roadmap:  { label: "Early preview",    phrase: "in early preview" }
   },
   changes: [
-    { date: "28 December 2026", section: "s5-5", text: "The support matrix grew to sixty-eight Windows tools (Osaurus, Unsloth Desktop); the macOS count is unchanged at fifty-nine (Learn: ai-agent-support-matrix)." },
+    { date: "29 December 2026", section: "s5-5", text: "The support matrix grew to sixty-eight Windows tools (Osaurus, Unsloth Desktop); the macOS count is unchanged at fifty-nine (Learn: ai-agent-support-matrix)." },
     { date: "22 December 2026", section: "s5-5", text: "The Shadow AI and Local agents Learn pages dropped the Preview title and the Frontier notice. The board notes record it, and both stay Frontier preview until a release note confirms the change (Learn: agent-shadow-ai, agent-local)." },
     { date: "22 December 2026", section: "s7-3", text: "The default real-time protection rule audits and raises alerts without blocking; custom rules block and log the blocked actions as behaviours in BehaviorInfo (Learn: ai-agent-real-time-protection)." },
     { date: "22 December 2026", section: "s6-3", text: "Learn lists four agent management rules, not five: the rule that applies a policy template is no longer among them (Learn: agent-settings)." },
