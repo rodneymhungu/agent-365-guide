@@ -48,6 +48,8 @@ Windows 365 Agent
 What is Windows 365 for Agents?
 Sales Development agent
 Configure spending policies for the Sales Development agent
+Service Agent in Microsoft 365 (preview)
+Service Agent in Microsoft 365 overview (preview)
 Estimate Cowork usage: Use the Copilot Credit Estimator to model potential credit usage for your organization.
 Spending policies can automatically apply to future supported Microsoft Copilot services and agents. The Auto-apply new services setting is enabled by default for spending policies. Administrators can turn off the setting for policies where future services and agents should be reviewed before they're added. For more information, see Managing AI experiences enabled by usage-based billing.
 Important

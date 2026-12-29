@@ -3,6 +3,7 @@ Local AI agent discovery with Microsoft Defender for Endpoint
 Local AI agents run with user-level permissions and can access files, tools, and services on the devices where they operate. Without visibility into which agents are running and what they can reach, security teams can't assess exposure, enforce governance, or respond to agent-related incidents.
 Microsoft Defender discovers local AI agents and their configured MCP servers on onboarded devices. It surfaces these agents in the Microsoft Defender portal. This gives security teams a centralized view of AI agents present in the organization.
 Local AI agent discovery is available in preview on Linux and Windows Subsystem for Linux (WSL).
+For how discovery connects supported agents to identity, risk, and governance, see Integration with Microsoft Entra Agent ID.
 Learn how local AI agent discovery works, review coverage for agents and MCP server configurations, and view discovered agents in the Microsoft Defender portal.
 Tip
 Defender also provides AI agent runtime protection for local agents. When enabled, runtime protection monitors activity in the agentic loop and blocks malicious instructions before the agent can act on them. For more information, see AI agent runtime protection.
